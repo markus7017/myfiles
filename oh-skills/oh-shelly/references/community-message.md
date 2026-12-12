@@ -8,7 +8,7 @@
 2. OH version from `pom.xml` (e.g. `5.2.0-SNAPSHOT`)
 3. JAR URL: `https://github.com/markus7017/myfiles/blob/master/shelly/org.openhab.binding.shelly-{OH_VERSION}-SNAPSHOT-{X}.jar`
 4. Verify file exists at `https://github.com/markus7017/myfiles/tree/master/shelly` before posting
-5. Draft only — user pastes manually to https://community.openhab.org/t/169418
+5. Draft only — user pastes manually to https://community.openhab.org/t/shelly-binding/56862 (public "Shelly Binding" thread; 169418 is a private message, never post there)
 
 **Post format** (bold section captions, one blank line after each section):
 

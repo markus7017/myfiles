@@ -30,6 +30,10 @@ Moved out of `unimplemented.md` because the topic now has its own design notes.
 | Generation         | Gen3 RPC API (always-on, USB-C 5 V/1 A — no sleep handling needed)          |
 | Thing type ID      | `shellypluscamera` (mDNS `shellycamera-…` maps to it)                       |
 
+Shelly Window Camera (KB `shelly-window-camera`, verified 2026-12-12): model `S1CM-0DXW10`, SSID `ShellyCamWindow-…` → mDNS `shellycamwindow`, BLE `0x5002`.
+API doc `Devices/Gen3/ShellyWindowCamera.md`: same components as the Camera, but no `night_vision` config and no `vision` status (no IR, colour low-light sensor).
+Mapped to the same thing type `shellypluscamera`; the night-vision channels are simply not created because they depend on the config field.
+
 Hardware: 1920x1080, 110°/70° FOV, B/W IR night vision, mic + speaker (two-way audio), manual pan/tilt, microSD up to 512 GB (FAT32), dual-band Wi-Fi, BLE 4.2, scripting + MQTT.
 
 ## Components
@@ -133,3 +137,31 @@ Out of scope: Shelly-app player controls (client side), AI detection/translation
 - Do-Not-Repeat (2026-10-04): auto-update only *predicts* ON for a Switch command (`ItemStatePredictedEvent`), so the item never changes and a later OFF from the binding is OFF→OFF with no change event; the UI stays ON. For a momentary Switch publish ON forced in the command handler, then OFF forced after the device round trip (`takeSnapshot`). `meter#resetTotals` may need the same.
 - Do-Not-Repeat (2026-10-04): the camera can report motion through NotifyStatus (`camera:0.motion=true`) without a `camera.motion` NotifyEvent. Don't hang behaviour that must follow motion (the `lastEventImage` fetch) on the event path alone. Use the motion rising edge in `updateDeviceStatus`, which both paths reach.
 - Do-Not-Repeat (2026-10-04): the camera sends motion, arm and privacy changes only as NotifyStatus, never NotifyEvent. lastEvent/lastEventTimestamp and the `sensors#event` trigger are derived from status edges (`detectEvent`, compares with the cached OnOffType so init with NULL raises nothing). Zone events go through `onCameraZoneEvent` and only set the zone channel plus `lastEventZone`.
+
+## PR 1 preparation (branch shelly_camera_pr1, 2026-12-12)
+
+- `shelly_camera`'s 3 commits squashed into one and rebased onto origin/main f8d24491d0 as `shelly_camera_pr1`, then split into 5 reviewable commits (tip 537e0e79c0, each one built and tested), full build 1673 tests green. Draft PR #22788, test jars under build id `camera` (5.3.0 and 5.2.5).
+- main had split `Shelly2ApiJsonDTO` into `dto/Shelly2ConfigJsonDTO` / `dto/Shelly2StatusJsonDTO` and merged the WD Media component (`CHANNEL_GROUP_MEDIA`, `CHANNEL_MEDIA_VOLUME`, `media#volume` = `system:volume`), so the camera reuses those instead of its own duplicates.
+- Camera RPCs moved off `ShellyApiInterface` (no default stubs) to public methods on `Shelly2ApiRpc`; the handler checks `api instanceof Shelly2ApiRpc`.
+- The status-edge event trigger (`detectEvent`) moved from PR 2 into PR 1, because the device never sends NotifyEvent for motion/arm/privacy and the PR 1 trigger would otherwise never fire. `handleCameraEvent` no longer triggers itself (no double events). PR 2 must be rebased onto this and only add the lastEvent* updates inside `detectEvent`.
+- Do-Not-Repeat: `ShellyComponentMedia.updateChannels` removes all `media#*` channels when `status.media` has no playback. It runs for every Gen2 device from `ShellyComponents.updateDeviceStatus`, so it removed the camera's `media#volume` on every poll and the camera handler re-created it. Guarded with `status.camera != null`. Any future device that reuses a channel id of a component class must check that component's remove path.
+- Camera XML switched to the `<point>`/`<property>` tag format (plain `<tag>` is deprecated and warns at build).
+- Open API gaps from the 2026-12 doc review (not in PR 1): `onvif.enable/user/pass` (RTSP can't be disabled while ONVIF is on, so `rtspEnabled` OFF then fails), `vision.state` (effective day/night), `errors[]` (`streamer_fs_bad`), `sounds[]` in GetCapabilities (playSound options are hardcoded), `night_vision.light_threshold/sensitivity`, `video.*`, `osd.*`, `restart_required` of SetConfig ignored, `media_ready`/`upload_*` events only logged at debug. RTSP auth is now documented (device account digest, or the ONVIF account for Basic/MD5-only clients).
+
+## PR 2 rebase onto PR 1 (2026-12-12)
+
+- `shelly_camera_pr2` rebased onto `shelly_camera_pr1` as one commit d1c63d9af3; full build 1685 green, force-pushed.
+- main's `Shelly2ApiClient.parseAuthChallenge` is now regex-based (any parameter order, case-insensitive), so PR 2 no longer moves the old split-based version to `ShellyHttpClient`. The snapshot download (`getCameraSnapshot` + `newBinaryRequest`) lives in `Shelly2ApiRpc` (Gen2-only, Jetty 12 `request.headers(h -> h.add(...))`), `ShellyHttpClient` only gains the `buildAuthResponse(HttpMethod, ...)` overload for the GET HA2. `ShellyHttpClientTest` was dropped (main's `Shelly2ApiClientAuthChallengeTest` covers the parser).
+- `detectEvent` came in twice after the auto-merge (PR 1 void version + PR 2 boolean version with lastEvent*); only the PR 2 version is kept.
+- PR #22788 body got `## Closing` / `- Closes #21865` once PATCH on api.github.com was allowed (2026-12-12); GitHub lists #21865 as closing issue, so merging PR 1 closes #21865 although PR 2 is still open.
+
+## First field test PR 1 (scheuerer, 2026-12-12)
+
+- Setup: Shelly Camera `S1CM-0DXW00`, fw `2.3.99-cam14`, openHAB 5.2.5 on RPi 5, jar `5.2.5-SNAPSHOT-camera` (DEV/TEST/PROD). No regressions on WS90, H&T and other Shelly Things.
+- PASS: online, armed/disarmed, privacy on/off (stream stops/resumes after ~8-9 s), night vision Auto/Day, motion sensitivity, status LED, RTSP, restoring config.
+- Not yet tested: real motion + MOTION/MOTION_END, `motionTimestamp`, volume, mute, Window Camera (no hardware; tester offered to buy one, user has none either).
+- Armed state "not immediately apparent in the UI" although items updated correctly in the log: watch whether this is a UI refresh issue or a delayed NotifyStatus.
+- Free RAM fell 2,957,312 → 2,723,840 bytes during the observation; tester keeps monitoring, no leak claim yet.
+- 5.2.5 jar reports bundle version `5.3.0.<timestamp>`: expected, the DEV build compiles 5.3 code against 5.2.5 core (user already answered this in the PR).
+- EOFException on `GET /shelly` and `POST /rpc` plus `Connection reset by peer` ("43 discovery-related"): analysis from code, not yet confirmed by a log. `ShellyMDNSDiscoveryParticipant.createResult` probes the device over HTTP on every announcement (GET /shelly, then POST /rpc for `getDeviceProfile`), also for devices that already have a Thing. The camera (RTSP + WebSocket open, <3 MB free) drops the extra connection; `ShellyApiException.isConnectionError()` counts EOF as connection error, so discovery doesn't retry and only logs at debug. No functional impact, the Thing stays online. Not camera-specific and not changed by PR 1 → BACK-080. TRACE log requested in the PR (does each exception follow a `Shelly device discovered` line?).
+

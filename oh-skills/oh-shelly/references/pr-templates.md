@@ -8,7 +8,7 @@
 
 ## Community Forum
 
-Main Shelly binding thread: https://community.openhab.org/t/169418
+Main Shelly binding thread: https://community.openhab.org/t/shelly-binding/56862 (topic 169418 "RE: Shelly Binding" is a private message, never link or post there)
 
 Use for community testing announcements, breaking-change heads-up, and device request tracking.
 Link this in the PR/issue body when relevant (Shelly-specific — not part of the generic template).

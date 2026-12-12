@@ -90,6 +90,8 @@ Note: `shellyplus*` thing type IDs are used across all generations. mDNS service
 | Duo Bulb E27 (Gen3) | `S3BL-D010009AEU` | `shellyduobulbg3`, `shellyplusduobulb` | `shellyplusduobulb` |
 | Multicolor Bulb E27 (Gen3) | `S3BL-C010007AEU` | `shellypluscolorbulb` | `shellypluscolorbulb` |
 | Presence (Gen4) | `S4SN-0U61X` | `shellypluspresence`, `shellypresenceg4`, `shellypresence` (older firmware) | `shellypluspresence` |
+| Camera (Gen3) | `S1CM-0DXW00` | `shellycamera`, `shellypluscamera` | `shellypluscamera` |
+| Window Camera (Gen3) | `S1CM-0DXW10` | `shellycamwindow` | `shellypluscamera` |
 
 ---
 

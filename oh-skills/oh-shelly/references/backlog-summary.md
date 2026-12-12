@@ -72,6 +72,7 @@ Quick-scan overview. For full research notes, API sources, and implementation de
 | BACK-077 | RuntimeException in status poll cancels polling silently | P2 | C2 | Gen1 Sense `tmp.units` NPE + `refreshStatus()` catches only `ShellyApiException`; found in #20386 review |
 | BACK-078 | Plus Smoke (fw 2.0.3) never connects outbound WebSocket | P2 | C2 | `Ws.GetStatus connected:false`, no TCP to :8080, no NotifyStatus → ONLINE Thing never refreshed, OFFLINE after ~27h; root-cause via `Ws.GetConfig` before any poll-on-wake workaround |
 | BACK-079 | Gen2 announcements handled twice (`_http._tcp` + `_shelly._tcp`) | P3 | C1 | Two participants → two discovery HTTP calls + two `onDeviceWakeup` per wake-up; dedupe at the source |
+| BACK-080 | mDNS discovery probes already-added Things over HTTP on every announcement | P3 | C2 | EOFException/connection reset on busy devices (Camera, PR #22788 field test); skip probe when the Thing exists, still call `onDeviceWakeup`; combine with BACK-079 |
 
 ---
 

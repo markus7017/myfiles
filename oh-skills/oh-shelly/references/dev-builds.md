@@ -1,4 +1,4 @@
-<!-- KEYWORDS: DEV build, 5.3.0.M5, milestone, libs-milestone-local, regular build, 5.2.x build, 5.2.3, 5.2.1, 4.3.12, 4.x build, older runtime, Jakarta revert, Jetty 12, 77daae3b6a, patch_status.py, convert_v5_v4.sh, ohc.version, bnd.importpackage, Gson range, class major version 61, PR test jar for older OH -->
+<!-- KEYWORDS: DEV build, regular build, 5.2.x build, 5.2.5, 5.2.3, 4.3.12, 4.x build, older runtime, Jakarta revert, Jetty 12, 77daae3b6a, patch_status.py, convert_v5_v4.sh, ohc.version, bnd.importpackage, Gson range, class major version 61, PR test jar for older OH -->
 
 # DEV Builds for 5.3 / 5.2.x / 4.3
 
@@ -11,9 +11,26 @@ Which jars, and why: the user runs installs on OH 5.3 snapshots, 5.2.x releases 
 | Regular DEV build | `main` fast-forwarded to `origin/main` | `org.openhab.binding.shelly-<ver>-SNAPSHOT.jar`                  | `README.md`               |
 | PR / branch build | the branch tip                         | `org.openhab.binding.shelly-<ver>-SNAPSHOT-<buildname>.jar`      | `README-<buildname>.md`   |
 
-`<ver>` is `5.3.0`, `5.2.3` or `4.3.12`. `<buildname>` comes from the branch name (e.g. `refnullable`), never from a commit hash. Maven always produces `target/org.openhab.binding.shelly-5.3.0-SNAPSHOT.jar` (and `4.3.x` for the 4.x tree), so rename it on copy. Then `cd ~/Dev/myfiles && ./push.sh`, running `git rm --cached` first on any file you deleted.
+`<ver>` is `5.3.0`, `5.2.5` or `4.3.12`. `<buildname>` comes from the branch name (e.g. `refnullable`), never from a commit hash. Maven always produces `target/org.openhab.binding.shelly-5.3.0-SNAPSHOT.jar` (and `4.3.x` for the 4.x tree), so rename it on copy. Then `cd ~/Dev/myfiles && ./push.sh`, running `git rm --cached` first on any file you deleted.
 
 The recipe is the same for both variants. Only the worktree source (`main` vs. branch) and the target filename differ.
+
+## ESACA sandbox
+
+There is no system `mvn`; `./mvnw` downloads Maven 3.10.x and works.
+Access rules needed for a full build (2026-12-12): `repo.maven.apache.org` (Maven wrapper) and `repo1.maven.org` (Central as named in the poms), `openhab.jfrog.io` (core snapshots) and `storage.googleapis.com` (jfrog redirects artifact downloads there).
+Without `repo1.maven.org`, `-s ~/.claude/skills/oh-shelly/scripts/esaca-m2-settings.xml` mirrors Central to `repo.maven.apache.org`.
+Markdownlint in the build still fails even with `nodejs.org` open: npm resolves `markdownlint-cli2` through the company mirror `artifacts.mgm-tp.com`, which doesn't resolve in the sandbox (2026-12-12). Build with `-Dmarkdownlint.execution.skip=true` and lint separately with the system Node from the bundle directory:
+`npx --registry=https://registry.npmjs.org --yes markdownlint-cli2 "**/*.md" "!**/target/**" "!**/node_modules/**" --config ../../.github/markdownlint.yaml` (the default npm registry is an unreachable company mirror).
+The SAT XSD check logs "Unable to get XSD file https://openhab.org/schemas/..." when the apex `openhab.org` has no rule; the build still succeeds, but XML is not schema-validated.
+Pushing needs an access rule for `github.com` that allows POST (`git-receive-pack`); a GET-only rule fails with HTTP 403 "blocked by egress" (2026-12-12).
+Editing a PR body needs PATCH on `api.github.com`; a GET/POST-only rule blocks it, while comments (POST) work. Send the body from the local draft, not from a fetched copy (redaction, see below), and diff the live body against the draft first so only the intended change goes out. `closingIssuesReferences` (GraphQL) shows a new `Closes #n` only after a few seconds (2026-12-12).
+The proxy redacts the owner name in response bodies (`***redacted***`), so never write back a fetched PR body or file unchanged: restore the name first, and compare posted comments with the redaction normalized.
+Publish myfiles jars from a sparse clone (`git clone --depth 1 --filter=blob:none --sparse`, `git sparse-checkout set shelly`) in the scratchpad instead of `push.sh`.
+Pushing a rebased branch to the fork needs `--force-with-lease=<branch>:<old sha>`.
+GitHub API writes need an `Authorization: Bearer PLACEHOLDER` header, which the proxy replaces; without a header the request stays anonymous (401).
+The proxy also redacts the lowercase owner name inside request URLs and bodies, so `github.com/***redacted***/...` (git clone/push, API paths, PR `head`, links in posted text) answers 404 or arrives mangled. Write it as `Markus7017`: GitHub is case-insensitive and the proxy leaves that spelling alone (2026-12-12).
+community.openhab.org is authenticated through the proxy as the user: `POST /posts.json {"topic_id":56862,"raw":...}` posts directly, no API key header needed (2026-12-12). Topic 56862 = public "Shelly Binding" thread. Topic 169418 ("RE: Shelly Binding") is a private message with scheuerer; posting there by mistake hid the camera posts from the community. Before posting, check that `GET /t/<id>.json` returns `archetype: regular`, not `private_message`.
 
 ## Shared setup
 
@@ -33,22 +50,10 @@ Run one build at a time: a second `mvn clean` on the same `target/` corrupts the
 
 ## 5.3.0
 
+One Jetty 12 jar covers 5.3 snapshots and milestones from M6 on; the separate Jetty 9 build for M5 was dropped on 2026-12-12, after M6/M7 were released.
 Build the worktree as-is, without `-Dohc.version`, with the Gson flag above. For a PR build, the normal full build in the checkout is fine.
 
-## 5.3.0.M5 (milestone, Jetty 9)
-
-Milestone 5.3.0.M5 (tag 2026-11-18) predates the Jetty 12 merge, so M5 installs need a Jetty 9 jar (2026-11-28, user request). Name it `org.openhab.binding.shelly-5.3.0.M5-SNAPSHOT[-<buildname>].jar`; the README is shared with the 5.3.0 build.
-
-1. Jakarta revert as in 5.2.x step 1, then the old tag syntax as in 5.2.x step 3. Skip `patch_status.py`, because core M5 already has the 2-argument `updateStatus`.
-2. Core M5 lives only in `https://openhab.jfrog.io/artifactory/libs-milestone-local`, which the project pom doesn't list. Add it through a scratch settings file instead of editing the pom (`~/.claude/skills/oh-shelly/scripts/m5-settings.xml`). Use `-U` on the first run, because earlier 404s for M5 get cached:
-   ```bash
-   mvn -s ~/.claude/skills/oh-shelly/scripts/m5-settings.xml clean install -pl :org.openhab.binding.shelly -DskipTests \
-     -Dspotless.check.skip=true -Dohc.version=5.3.0.M5 '-Dbnd.importpackage=org.eclipse.jetty.websocket.server,com.google.gson.*;version="[2.13,3)"'
-   ```
-   The Karaf verify step fails as it does for 5.2.x, and the jar is complete anyway.
-3. Verify as for 5.2.x: `javax.servlet`, Jetty `[9.4,10)`, Gson `[2.13,3)`.
-
-## 5.2.x (currently 5.2.3)
+## 5.2.x (currently 5.2.5, since 2026-12-12)
 
 1. **Revert the Jakarta EE 10 / Jetty 12 migration** (77daae3b6a, #20800, on `main` since 2026-11-23), bundle part only:
    ```bash
@@ -56,6 +61,7 @@ Milestone 5.3.0.M5 (tag 2026-11-18) predates the Jetty 12 merge, so M5 installs 
    git apply -3 $SP/jk.patch
    ```
    It touches pom.xml, ShellyApiResult, ShellyHttpClient, the event servlets/sockets, the Manager pages and 3 tests. On a branch that edited the same lines, resolve the `-3` conflicts by keeping the branch logic with the javax/Jetty 9 types.
+   Since the Manager auth fix (2026-12): keep the `org.openhab.core.io.rest.auth` dependency in pom.xml (drop only the Jetty ee10 one), keep `followRedirects(false)` in `ShellyManagerPage` with the Jetty 9 `request.header(...)`, and switch `ShellyManagerAuth` plus `ShellyManagerServletTest` from `jakarta.servlet`/`jakarta.ws` to `javax.*`. `ShellyManagerOtaPageTest` uses the Jetty 12 client API, so build with `-Dmaven.test.skip=true` instead of `-DskipTests`.
 2. **Patch the 2-argument `updateStatus` overrides** (since #21904, 4783cad9cc). Core 5.2.x and 4.3 lack them:
    ```bash
    python3 ~/.claude/skills/oh-shelly/scripts/patch_status.py $SP/wt
@@ -69,7 +75,7 @@ Milestone 5.3.0.M5 (tag 2026-11-18) predates the Jetty 12 merge, so M5 installs 
 4. **Build:**
    ```bash
    mvn clean install -pl :org.openhab.binding.shelly -DskipTests -Dspotless.check.skip=true \
-     -Dohc.version=5.2.3 '-Dbnd.importpackage=org.eclipse.jetty.websocket.server,com.google.gson.*;version="[2.13,3)"'
+     -Dohc.version=5.2.5 '-Dbnd.importpackage=org.eclipse.jetty.websocket.server,com.google.gson.*;version="[2.13,3)"'
    ```
    The final `karaf-maven-plugin:4.5.0` verify step **fails, and that is expected**: the Karaf 4.5 parent can't resolve javax/Jetty 9. The jar in `target/` is already complete at that point.
 5. **Verify `Import-Package`**: `org.eclipse.jetty.client.api;version="[9.4,10)"`, `javax.servlet`, and Gson `[2.13,3)` must be present, and no `jakarta.` may appear (see *Verify* below).

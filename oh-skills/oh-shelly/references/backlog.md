@@ -1571,3 +1571,12 @@ Any `RuntimeException` therefore suppresses all further runs silently; the Thing
 **Context:** PR #21960. Gen2 devices announce under `_http._tcp` and `_shelly._tcp`, each with its own participant, so `createResult` runs twice per announcement: two discovery HTTP calls and two `onDeviceWakeup()` calls (the second refresh is dropped by `statusRefreshRunning`).
 
 **Fix:** handle the announcement in one participant only, or dedupe per service name within a short window.
+
+### BACK-080 · mDNS discovery probes already-added Things on every announcement · P3 · C2
+
+`created: 2026-12-12`
+
+**Context:** PR #22788 field test (scheuerer, Shelly Camera fw 2.3.99-cam14): repeated `EOFException` on `GET /shelly` / `POST /rpc` and `Connection reset by peer` during discovery, camera Thing stays online. `ShellyMDNSDiscoveryParticipant.createResult` → `ShellyBasicDiscoveryService.createResult` runs `getDeviceInfo()` + `getDeviceProfile()` for each announcement, also when a Thing for the service name already exists; the inbox ignores that result anyway. Busy devices with little RAM (camera with RTSP + WebSocket) close the extra connection. EOF is classified by `isConnectionError()` and never retried. Analysis from code; tester's TRACE log pending.
+
+**Fix idea:** when `thingTable` already has a Thing for the service name, skip the HTTP probe and only call `handleAnnouncement()`/`onDeviceWakeup()` (today it runs only when a result was built). Check that core doesn't need the result for known Things. Handle together with BACK-079 (double announcement). Separate PR, not camera scope; wait for user go.
+
