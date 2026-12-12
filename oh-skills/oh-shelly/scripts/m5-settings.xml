@@ -1,0 +1,14 @@
+<settings>
+  <profiles>
+    <profile>
+      <id>oh-milestone</id>
+      <repositories>
+        <repository><id>openhab-milestone</id><url>https://openhab.jfrog.io/artifactory/libs-milestone-local</url><snapshots><enabled>false</enabled></snapshots></repository>
+      </repositories>
+      <pluginRepositories>
+        <pluginRepository><id>openhab-milestone</id><url>https://openhab.jfrog.io/artifactory/libs-milestone-local</url><snapshots><enabled>false</enabled></snapshots></pluginRepository>
+      </pluginRepositories>
+    </profile>
+  </profiles>
+  <activeProfiles><activeProfile>oh-milestone</activeProfile></activeProfiles>
+</settings>
