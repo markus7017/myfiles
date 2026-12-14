@@ -165,3 +165,11 @@ Out of scope: Shelly-app player controls (client side), AI detection/translation
 - 5.2.5 jar reports bundle version `5.3.0.<timestamp>`: expected, the DEV build compiles 5.3 code against 5.2.5 core (user already answered this in the PR).
 - EOFException on `GET /shelly` and `POST /rpc` plus `Connection reset by peer` ("43 discovery-related"): analysis from code, not yet confirmed by a log. `ShellyMDNSDiscoveryParticipant.createResult` probes the device over HTTP on every announcement (GET /shelly, then POST /rpc for `getDeviceProfile`), also for devices that already have a Thing. The camera (RTSP + WebSocket open, <3 MB free) drops the extra connection; `ShellyApiException.isConnectionError()` counts EOF as connection error, so discovery doesn't retry and only logs at debug. No functional impact, the Thing stays online. Not camera-specific and not changed by PR 1 → BACK-080. TRACE log requested in the PR (does each exception follow a `Shelly device discovered` line?).
 
+
+## PR plan after first field test (2026-12-14, posted in issue #21865 comment 7707761858)
+
+- PR 2 (local only until #22788 is merged): snapshot/activity/zones + planned additions `vision.state`, `errors[]`, `sounds[]` → playSound options, night vision `light_threshold`/sensitivity, `osd.*`, `restart_required` after SetConfig.
+- PR 3 (live view/talk) + `video.*`, `onvif.*`. PR 4 (microSD media) + `media_ready`/`upload_*`. PR 5 AudioSink blocked. Separate PR: mDNS BACK-079/080.
+- Zone `config_changed` must not go to `onCameraZoneEvent` (it would reset the zone motion channel to OFF); it takes the common refresh path like `camera:0`.
+- Do-Not-Repeat (2026-12-14): "create PR 2" in a multi-step request was withdrawn by the user right after — the user keeps follow-up PRs local while the base PR is open. Before opening a dependent PR, confirm it should go public now.
+- Sandbox: markdownlint step needs artifacts.mgm-tp.com (blocked) → build with `-Dmarkdownlint.skip=true` and lint with the cached `~/.npm/_npx/*/node_modules/markdownlint-cli2/markdownlint-cli2-bin.mjs`.
