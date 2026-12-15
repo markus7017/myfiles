@@ -195,7 +195,10 @@ Current plan (posted in issue #21865, 7707761858): PR 1 basic+storage (#22788) �
 - Security decision: oh-video calls the URL without openHAB auth → random 24-byte URL token per handler instance (constant-time compare), regenerated on handler re-creation; README tells users to bind the widget src to the item state. Anyone who can read the item can open the live view.
 - Servlet registration: use `@Component(service = Servlet.class)` + `@HttpWhiteboardServletName/Pattern` (like ShellyManagerServlet). `@WebServlet` + `service = HttpServlet.class` (as on the event servlets) produces no whiteboard pattern property in the DS descriptor — verify `OSGI-INF/*Servlet.xml` shows `osgi.http.whiteboard.servlet.pattern`.
 - Talk (oh-video "send audio") not verified against the device — not claimed in README; ask testers.
-- Still open for PR 3: `video.*` (brightness, contrast, flip/mirror, antiflicker, …) and `onvif.*` (enable/user/pass) as separate commits.
+- Channel trade-off (user decision 2026-12-15): only settings that make sense to change at runtime get channels; one-time setup and occasional tuning stay in the Shelly app, so the Thing isn't overloaded. Therefore no channels for `video.*` (image tuning, flip/mirror, antiflicker), `osd.*`, `streams.*`, `night_vision.light_threshold/sensitivity`, `onvif.*` (enable + account). README lists them as app settings.
+- be6b2c6f9e `camera#visionState` (read-only day/night from status `vision.state`; moved here from the PR 2 plan). Created when status and `night_vision` config exist (Window Camera has none). `mergeStatus` keeps the last vision, so `getVisionState` returns UNDEF unless streamer=running and privacy off.
+- a1122241db `onvif.enable` parsed only (never user/pass); `isRtspLocked`: rtspEnabled OFF while ONVIF on → warn + restore ON, no RPC.
+- Full build 1714 green. Candidates still open: `streams` count (active viewers), `errors[]`.
 - API doc 2026-12: `Storage.UploadSound` exists (opus files under `sounds/`, played with `Camera.PlaySound file`) → PR 5 AudioSink is no longer blocked by a missing upload RPC (needs transcoding to Opus).
 
 ## Commit layout for cherry-picking (user request 2026-12-15)
