@@ -188,3 +188,17 @@ Stack: `main` ← `shelly_camera_pr1` (#22788) ← `shelly_camera_pr2` (local) �
 - Test jar from the top branch (contains everything), keep only the top build in myfiles (`camerapr2`, later `camerapr3`).
 
 Current plan (posted in issue #21865, 7707761858): PR 1 basic+storage (#22788) · PR 2 snapshot/activity/zones (+ vision.state, errors[], sounds[], night-vision threshold, osd.*, restart_required) · PR 3 live view + talk (WebRTC proxy servlet → `Streamer.GetAnswer`, `webrtc-url` channels; + video.*, onvif.*) · PR 4 microSD media (+ media_ready/upload_*) · PR 5 AudioSink (blocked) · separate mDNS PR (BACK-079/080).
+
+## PR 3 implementation (branch shelly_camera_pr3, 2026-12-15)
+
+- Commit d571be6153: `ShellyCameraStreamServlet` (api2) at `/shelly/camera/<token>/<stream>` (POST; form field `data` = base64 offer as sent by Main UI `oh-video` webrtc → base64 answer; raw `application/sdp` → 201 + SDP), `ShellyComponentCameraStream` (token, URL channels, `Streamer.GetAnswer` with `ice_servers: []`, stream 0/1), DTO `ShellyStreamerJsonDTO`, channels `camera#webrtcUrlMain/Sub` (types cameraWebRtcUrlMain/Sub). 64 KiB offer limit, device error → 502.
+- Security decision: oh-video calls the URL without openHAB auth → random 24-byte URL token per handler instance (constant-time compare), regenerated on handler re-creation; README tells users to bind the widget src to the item state. Anyone who can read the item can open the live view.
+- Servlet registration: use `@Component(service = Servlet.class)` + `@HttpWhiteboardServletName/Pattern` (like ShellyManagerServlet). `@WebServlet` + `service = HttpServlet.class` (as on the event servlets) produces no whiteboard pattern property in the DS descriptor — verify `OSGI-INF/*Servlet.xml` shows `osgi.http.whiteboard.servlet.pattern`.
+- Talk (oh-video "send audio") not verified against the device — not claimed in README; ask testers.
+- Still open for PR 3: `video.*` (brightness, contrast, flip/mirror, antiflicker, …) and `onvif.*` (enable/user/pass) as separate commits.
+- API doc 2026-12: `Storage.UploadSound` exists (opus files under `sounds/`, played with `Camera.PlaySound file`) → PR 5 AudioSink is no longer blocked by a missing upload RPC (needs transcoding to Opus).
+
+## Commit layout for cherry-picking (user request 2026-12-15)
+
+- A fix for a lower stack branch (e.g. PR 2 zone issue) is its own small commit on that branch — never folded into the feature commit while upper branches exist — so it can be cherry-picked into the upper branch (`git cherry-pick <fix>` on pr3) without conflicts. Squash into the feature commit only when the PR is opened.
+- Upper-branch code stays in its own classes/commits and does not edit lines the lower PR owns, so lower fixes apply cleanly.
