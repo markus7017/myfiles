@@ -175,3 +175,16 @@ Out of scope: Shelly-app player controls (client side), AI detection/translation
 - Sandbox: markdownlint step needs artifacts.mgm-tp.com (blocked) → build with `-Dmarkdownlint.skip=true` and lint with the cached `~/.npm/_npx/*/node_modules/markdownlint-cli2/markdownlint-cli2-bin.mjs`.
 - Test build PR 2 (2026-12-14): build id `camerapr2`, contains PR 1 (users replace the `camera` jar). 5.2.5 needs, on top of dev-builds.md 5.2.x steps, the snapshot download in `Shelly2ApiRpc` moved to Jetty 9: imports `org.eclipse.jetty.client.api.ContentResponse/Request`, `request.header(HTTP_HEADER_AUTH, authHeader)` instead of `headers(h -> h.add(...))`. The `-3` revert left a duplicate `org.eclipse.jetty.client.ContentResponse` import in `ShellyManagerOtaPage` → delete it.
 - Zone rename: `updateThingChannels` only adds missing channels, so a renamed zone keeps its old channel label (lastEventZone uses the new name). Candidate fix for PR 2: replace zone channels whose label differs.
+
+## Stacked branch workflow (user decision 2026-12-15)
+
+Stack: `main` ← `shelly_camera_pr1` (#22788) ← `shelly_camera_pr2` (local) ← `shelly_camera_pr3` (local). Development continues on the upper branches while PR 1 is in review; the user expects no major PR 1 review changes, PR 2/3 extend the existing structure, and accepts extra rebase effort if a bigger change comes.
+- Order is always bottom-up. Before each rebase tag the old tips (`cam-pr1-base`, `cam-pr2-base`, lightweight tags in the main repo).
+- Review change on PR 1: `git rebase --onto shelly_camera_pr1 cam-pr1-base shelly_camera_pr2`, then `git rebase --onto shelly_camera_pr2 cam-pr2-base shelly_camera_pr3` (or `git rebase --update-refs` from pr3 when pr3 contains pr2). Re-tag afterwards.
+- PR 1 merged (openHAB squash-merges): `git rebase --onto origin/main <final pr1 tip> shelly_camera_pr2` — drops PR 1's commits; then PR 2 becomes a normal PR against main. Same for PR 3 after PR 2 merges.
+- `rerere.enabled=true` globally (2026-12-15), so repeated conflict resolutions carry over through the stack.
+- Keep each PR's code in its own classes (PR 3: servlet + `ShellyComponentCameraStream`-style class), only one-line calls in shared files → fewer rebase conflicts.
+- Full build after every rebase of each branch; force-push only with `--force-with-lease=<branch>:<old sha>` (pr2/pr3 are local only until the PR below is merged — no PR before that, user decision 2026-12-14).
+- Test jar from the top branch (contains everything), keep only the top build in myfiles (`camerapr2`, later `camerapr3`).
+
+Current plan (posted in issue #21865, 7707761858): PR 1 basic+storage (#22788) · PR 2 snapshot/activity/zones (+ vision.state, errors[], sounds[], night-vision threshold, osd.*, restart_required) · PR 3 live view + talk (WebRTC proxy servlet → `Streamer.GetAnswer`, `webrtc-url` channels; + video.*, onvif.*) · PR 4 microSD media (+ media_ready/upload_*) · PR 5 AudioSink (blocked) · separate mDNS PR (BACK-079/080).
