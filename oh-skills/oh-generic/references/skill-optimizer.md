@@ -34,6 +34,7 @@ cd <myfiles> && git status --short          # only the intended oh-skills files 
 git add oh-skills && git commit -m "oh-<skill>: <what changed>" && git push
 ```
 
+`myfiles` is a **public** repo: never commit tokens or keys, real device MACs/IDs, GPS coordinates, private SSIDs, company data or private security notes (those live in the bundle's untracked `.claude/` folder). Allowed personal data: GitHub id, name, private email.
 Commit only `oh-skills` paths with a topic message, not via `push.sh` (it stages everything and commits "updated"); verify with `git log -1 --stat`.
 
 ---
