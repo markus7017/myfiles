@@ -1,0 +1,82 @@
+# Active Branches
+
+<!-- KEYWORDS: open branches, open issues, issue follow-up, open PRs, branch status, shelly_camera_pr1, shelly_camera_pr2, shelly_camera_pr3, shelly_fix_alarm, shelly_fix_relaycha, shelly_fix_trv_targettemp, shelly_fixlowbat, shelly_vcomponents, shelly_pill, shelly_unipc, xsense-pr1, fork branches, branch clean-up -->
+
+Last verified 2026-12-30 (`main` = 5.4.0-SNAPSHOT, 5.3 in upstream `5.3.x`).
+**Re-verify before acting on a row:** PR state with `gh pr view <N> --json state,mergeable`, content with `git diff origin/main...<branch> --stat -- bundles/org.openhab.binding.shelly`.
+Keep only current, actionable state here; history lives in git and the PR threads.
+
+**Rebased onto `main` f802c002c1 and pushed 2026-12-29:** `shelly_camera_pr1..pr3`, `shelly_fix_alarm`, `shelly_fix_relaycha`, `shelly_pill`, `shelly_vcomponents`, `shelly_unipc`. Later commits are on top, see the rows below. The published 5.4.0 + 5.2.6 jars match these tips; testers were asked in each issue. No new PRs until the user says so.
+All other branches are still on the 5.3 line and identical to the fork; rebase before the next push (seime's #22905 changed the init path in `ShellyBaseHandler`, expect conflicts).
+
+## Open PRs
+
+| Branch | PR (issue) | State 2026-12-30 | Next step |
+|---|---|---|---|
+| `shelly_camera_pr1` | #22788 (#21865) | Draft; dk8pn confirmed part 1 (2026-12-29), body describes the part 1 scope only | Mark ready for review on the user's go. Part 1 results belong into the PR, part 2 into #21865 |
+| `shelly_fix_alarm` | #22487 (#20467) | Smoke/flood events handled, wake-up reasons no longer trigger; jars `fixalarm` published | Waiting for matmai's retest |
+| `shelly_fix_relaycha` | #22486 (#21205) | alaub81 confirmed; ready for review, jars `fixrelaycha` published | Waiting for review |
+| `shelly_fix_trv_targettemp` | #22488 (#16410) | No tester feedback since 2026-11-28; jars `fixtrv_targettemp` published | Find a TRV tester |
+| `20313-battery-level-unit` | #23114 (#20313) | Draft, documentation only | Author feedback, then review |
+
+## Issues needing action
+
+| Issue | Topic | Open point |
+|---|---|---|
+| #21865 | Camera part 2 | `camerapr2` jars with the zone fix published; dk8pn tests multiple zones |
+| #23109 / #23103 | BLU gateway script removed or failing | Fix on `shelly_fix_blugwscript`, confirmed by scheuerer and tomilsb (jars `fixblugwscript`); PR once new PRs are allowed. `combined` jars posted for scheuerer |
+| #23116 | BLU messages missing | tomilsb keeps observing with device debug logging |
+| #16727 | Plus UNI pulse counter | 5.4.0 + 5.2.6 `unipc` jars posted 2026-12-29, waiting for test results from ajaysanan / hal295; then PR (once new PRs are allowed) |
+| #22429 | H&T low battery | dk8pn confirmed; rebase `shelly_fixlowbat`, open PR |
+| #21874 | The Pill | `pill` jars with the re-plug fix posted 2026-12-30, matmai retests |
+| #19007 | Virtual Components | `vcomponents` jars with Wall Display XL `sensors#motion` posted 2026-12-30, ThaDaVos tests; later unify `Shelly.GetComponents` DTOs with camera zone DTOs |
+| #20351 | getTimestamp | alaub81 confirmed; rebase `shelly_fixtimestamp`, open PR |
+| #21166 | X-Sense | See `oh-xsense/pr-plan.md` |
+| #23096 | Gen2+ firmware update / local install | webcharlyx asks whether you work on it, else he writes a PR; answer (relates to #21272) |
+| #21620 | mDNS probes | GraV1337y measured socket leaks from repeated probes on 5.1.3 (BACK-079/080); planned mDNS PR also fixes scheuerer's discovery load |
+| #22130 | IP change | `shelly_dyniprestart`, field test of the offline symptom missing |
+| #15403 | Pro Dual Cover PM | Compare seimenb's `Shelly.GetStatus` (2026-11-11) with `shelly_procover2pm` |
+| #21915 | "RPC connection closed abnormally" | Analyse ErikDB87's logs in community thread t/170650 |
+| #22496 | Plug-S no consumption | Reporter: OK after restart → close |
+| #20953 | LoRa | lsiepel asks to confirm #19006 covers everything or say what's missing |
+
+**Default jar set** when publishing: 5.4.0 + 5.2.6; 5.3.1 and 4.x only on explicit request (`dev-builds.md`).
+
+## Fork branches without a PR (code kept on purpose)
+
+| Branch | Issue | State | Note |
+|---|---|---|---|
+| `shelly_camera_pr2` | #21865 | On top of pr1: snapshot, activity, motion zones (updated from device status), microSD storage channels | No PR until #22788 is merged (user decision). Jars `camerapr2` published |
+| `shelly_camera_pr3` | #21865 | On top of pr2: WebRTC live view, `visionState`, RTSP/ONVIF guard; 1738 tests green; no jar yet | Stacked workflow in `devices/camera.md` |
+| `shelly_fix_blugwscript` | #23109, #23103 | BLU gateway script is only removed when the option changes from on to off | Confirmed by testers, open PR when allowed |
+| `shelly_camera` | #21865 | Pre-PR state of the camera (2026-10-09), superseded by `shelly_camera_pr1` | Candidate for deletion once #22788 is merged |
+| `shelly_fixlowbat` | #22429 | Gen1 CoIoT battery update re-evaluates `lowBattery`; dk8pn confirmed on Gen1 H&T (2026-12-15) | Rebase on 5.4 main, open PR |
+| `shelly_unipc` | #16727 | Plus UNI pulse counter; rebased and reviewed 2026-12-29, pushed (e126d94930) | Wait for test results, open PR |
+| `shelly_pill` | #21874 | The Pill, re-plugged sensors get their channels back; 1690 tests green, pushed 2026-12-30 | Wait for matmai's retest |
+| `shelly_vcomponents` | #19007 | Virtual Components + Wall Display XL motion; 1694 tests green, pushed 2026-12-30 | Wait for test results; follow-ups #21851, #21852 |
+| `shelly_dyniprestart` | #22130 | Reconnect a Thing when its device reports a new IP, 4 commits | Field test of the offline symptom still open |
+| `shelly_fix_pollingstop` | BACK-077 | Keep retrying when a status update fails unexpectedly | Review, open PR |
+| `shelly_fixshutdown` | BACK-074 | Keep the thread interrupt, don't retry Gen1 after interrupt | Reviewed, open PR |
+| `shelly_fixtimestamp` | #20351 | Motion timestamp UTC, Gen1 meter local epoch DST-safe; alaub81 confirmed BLU Motion (2026-10-10) | Rebase, open PR; supersedes fork branch `shelly_fixtz` |
+| `shelly_thermostat_schedule` | — | Wall Display thermostat schedule and profile, 3 commits | Continue or open PR |
+| `shelly_procover2pm` | #15403 | Pro Dual Cover PM; seimenb posted `Shelly.GetStatus` (2026-11-11) | Check the posted data, confirm UID/mDNS |
+| `shelly_extaddon` | #20355 | Sensor/Plus Addon channels for Dimmers | Rebase, open PR |
+| `shelly_fixfw20` | — | Carve-out source; only unique commit: dedicated thread pool | Pick the thread pool commit or drop |
+| `shelly_local_ip_subnet` | — | Per-device local IP on multi-homed hosts (PR #20322 was closed unmerged) | Design reference only |
+| `xsense-pr1` | #21166 | X-Sense PR 1, open as #23104 | See the oh-xsense skill |
+| `xsense_beta` | #21166 | Full X-Sense feature set (security, manager view) | Source for later X-Sense PRs |
+
+Local only (not mine): `pr21444` = review checkout of Nadahar's open PR #21444, delete when that PR is done.
+
+## Old fork branches without PR (from before 2026-09)
+
+Kept on the fork because they have no PR and their code is not in `main`; check with the user before deleting any of them:
+`shelly_cachemdns`, `shelly_channeldef`, `shelly_fix_sleepreinit`, `shelly_fixblubtn0`, `shelly_fixbuttonactivate`, `shelly_fixem50totalkwh`, `shelly_fixgetconfig`, `shelly_fixpro3em`, `shelly_fixtz` (superseded by `shelly_fixtimestamp`), `shelly_newoffline`, `shelly_plusrgbw`, `shelly_refrpcsocket2`, `shelly_rpc2socketsync`, `shelly_vcomponents_vgroups_backup`, `mqtt_fix_rollershutter_formatbeforepublish`, and the pre-PR variants `shelly_fixalarm`, `shelly_fixrelaycha`, `shelly_fixtrv_targettemp` (older versions of the PR branches with an underscore).
+Non-Shelly leftovers from 2019–2022 (`appletv_snapshot`, `connectedcar_*`, `dreamscreen_snapshot3`, `rachio_pr6345`, `master`) are untouched.
+
+## Clean-up rule
+
+Delete a local or fork branch only when its PR is merged or closed **and** its tip equals the PR head SHA (`gh pr view <N> --json headRefOid`), or when `git cherry origin/main <branch>` shows no `+` commit.
+GitHub keeps `refs/pull/<N>/head` for every PR, so the code stays reachable after the branch is deleted.
+openHAB squash-merges, so `git cherry` shows merged PR commits as unique; use the PR head SHA for those.
+Remove the matching myfiles jars and READMEs in the same pass.
