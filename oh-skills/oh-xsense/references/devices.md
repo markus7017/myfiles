@@ -44,30 +44,25 @@ Station arm/disarm: `Station.safeMode` ("Disarmed"/"Home"/"Away") read from 1030
 AWS IoT shadow REST `POST https://{mqttRegion}.x-sense-iot.com/things/SBS50{sn}/shadow?name=2nd_appmode`
 (SigV4, `XSenseAwsSigV4`/`XSenseShadowRequests`), unverified live — 403 ⇒ defer to MQTT phase.
 
-### Mute (write), added 2026-07-12
+### Mute (write), aligned with the HA client on 2026-12-31
 
-Per-device `control#mute` + home-level cascading `control#muteAll`, wired the same way as
-safeMode (shadow REST on the parent station's AWS IoT thing — no per-device shadow thing exists),
-using `XSenseShadowRequests.muteTopic()`/`muteDesiredState()`. Payload shape mirrors the X-Sense
-app verbatim (`Jarnsen/ha-xsense-component_test` `entity_map.py`/`async_xsense.py`):
+Per-device `control#mute` and home-level `control#muteAll` (mutes every muteable device of the home from the inventory, also without a thing), shadow REST on the parent station's AWS IoT thing via `XSenseShadowRequests.mute()`.
+Payload as HA `async_xsense.py` `set_state`: `deviceSN, shadow, stationSN, userId, time` (`yyyyMMddHHmmss` UTC; XC0M-MR none), then the model fields in HA order.
 
-| Model(s) | topic (shadow name) | shadow field | extra fields |
+| Models | topic | shadow | fields |
 |---|---|---|---|
-| XS01-M, XS0B-MR, XS0D-MR | `2nd_appmute` | `appMute` | none |
-| XC01-M | `2nd_appmute` | `appCoMute` | `muteType=1` |
-| SC07-MR | `2nd_appmute` | `appSc07mrMute` | `muteType=1` |
-| XP0A-MR | `2nd_appmute` | `appXp0amrMute` | `muteType=1`, `userParam=source=1` |
-| XH02-M | `2nd_appmute` | `appXh02mMute` | `muteType=1`, `userParam=source=1` |
+| XS01-M, XS0D-MR, XP02S-MR, SD11-MR | `2nd_appmute` | `appMute` | `muteType=0` |
+| XS0B-MR, XS0F-PMA, XS0X-MN, SD19-MN, SK0Z-3S, XP0H-MR, XP0P-MR, SC01-MN/MR, CB0Z-3S | `2nd_appmute` | `app2ndMute` | `userParam=source=1`, `muteType=0` |
+| XP0A-MR, CB0T-3B | `2nd_appmute` | `appXp0amrMute` (smoke edition >= 9: `app2ndMute`) | `userParam`, `muteType=0` |
+| SC07-MR / XH02-M | `2nd_appmute` | `appSc07mrMute` / `appXh02mMute` | `userParam`, `muteType=0` |
+| XC01-M / XC0C-MR / XC0M-MR | `2nd_appmute` | `appCoMute` / `app2ndMute` / `app2ndMute` (no time) | `muteType=0` |
 | SWS51, SWS54 | `2nd_appwater` | `appWater` | `silenceTime=""`, `setType=0` |
-| SAL51, SAL100 | `2nd_appmute` | `appListener` | `muteType=1` |
+| SAL51, SAL100 | `2nd_appmute` | `appListener` | `muteType=0` |
 | SDA51 | `2nd_driveway` | `appDriveway` | `mute=1` |
-| SMA51, SMA11 | `2nd_appmailmute` | `appMailMute` | `muteType=1` |
+| SMA51, SMA11, SMA0A | `2nd_appmailmute` | `appMailMute` | `muteType=1` |
 
-Door/motion/keypad/strobe/thermo-hygro have no mute channel and no entry in
-`XSenseShadowRequests`'s mute table — `muteIfSupported()` skips them by checking whether the
-thing has a `control#mute` channel before calling `sendMute()`. Both mute channels are momentary
-Switches (bounce back to OFF on command, no cloud readback state) and unverified live, same
-experimental status as safeMode.
+`muteType` is 1 in the app only for a CO alarm above 210 ppm by the "0" standard; the binding does not know the standard and always sends 0.
+Not muteable remotely: SWS0A, XS0AD-MN (app checks proximity). Unverified live.
 
 ## Station-attached, later phases
 
