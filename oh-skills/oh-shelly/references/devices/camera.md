@@ -225,3 +225,15 @@ From the Shelly API docs (Camera, CameraZone, Storage) and aioshelly/HA; mirrore
 - **Config fields not mapped yet:** `night_vision.light_threshold` and `.sensitivity` (0–100), `video.{brightness,contrast,saturation,sharpness}` (0–100), `video.{tint,temperature}` (-256–256), `video.{flip,mirror}`, `video.antiflicker` (`50Hz`/`60Hz`), `osd.datetime.{enable,position,format}` (Go layout, no time zones, ≤ 59 chars), `osd.name.{enable,position}` (stream 0 only), `onvif.{user,pass}` (extra account for NVRs, `pass` write-only, stored in the clear), `streams.N.{resolution,bitrate}` (limits from `GetCapabilities`). `SetConfig` returns `restart_required`.
 - **Sounds:** `Camera.GetCapabilities.sounds` lists the built-in names (`alert`, `ding-dong`, `notification`); `PlaySound` needs `sounds.enable` and no privacy mode; `file` is a path relative to the card root, no `..`, Opus only.
 - **NFS:** camera runs as UID/GID 1000, export needs a writable `DCIM/`; not planned.
+
+## Open Questions (device needed, clarify during implementation)
+
+- Part 4: Does `Camera.PlaySound` block for the playback duration (RPC timeout for long files)? `Storage.UploadSound` limits (chunk/file size, Opus sample rate/channels)? Validity of the pre-signed URLs from `Storage.List`? Is a disabled `camerazone` listed in the component list with `enable`, and is a change of `enable` pushed?
+- Part 5: `CaptureImage`/`StartRecording` without card and without cloud (is `media_ready` sent, is the media retrievable)? `Storage.List` without card? Are `recordings` and `vision` pushed with NotifyStatus or only visible on polling? `StopRecording` without id vs. `recordOnMotion`? `upload_complete`/`upload_failed` without cloud subscription?
+- All parts: which settings return `restart_required`; which settings are missing on the Window Camera.
+- Part 6: Opus parameters the speaker accepts, maximum sound length.
+
+## Audio Sink and Opus (checked 2026-01-01)
+
+- openHAB core `AudioTranscoder` (`org.openhab.core.audio.transcode`, used by `AudioManagerImpl` and the voice dialog) is pure Java and handles only WAV, PCM (signed/unsigned/A-law/µ-law) and FLAC as source and target. `AudioFormat` has no Opus codec (MP3, Vorbis, AAC only as labels). So core can't produce the Opus the camera plays.
+- ffmpeg or any external encoder is not an option (user decision). The remaining route is a pure Java Opus encoder plus an Ogg writer as new binding dependencies (not verified: library choice, license, size, openHAB dependency rules); not moderate, so no part 7 is planned.
