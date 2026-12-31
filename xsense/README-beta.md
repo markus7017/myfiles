@@ -196,29 +196,30 @@ The thing status reflects the inventory: a home, base station or sensor that is 
 
 These channels depend on the thing type, where "sensors with states" are `smoke`, `co`, `smokeco`, `heat`, `water`, `listener`, `driveway`, `mailbox`, `door`, `motion`, `keypad` and `thermohygro`:
 
-| Channel              | Thing Types                 | Type                 | Read/Write | Description                                                              |
-|----------------------|-----------------------------|----------------------|------------|--------------------------------------------------------------------------|
-| `device#battery`     | sensors with states         | Number               | R          | Battery level in percent (the sensors report four steps: 0, 33, 67, 100) |
-| `device#lowBattery`  | sensors with states         | Switch               | R          | `ON` if the battery is low                                               |
-| `device#signal`      | sensors with states         | Number               | R          | RF signal strength between sensor and base station (0-3)                 |
-| `alarm#smoke`        | `smoke`                     | Switch               | R          | `ON` during a smoke alarm                                                |
-| `alarm#co`           | `co`                        | Switch               | R          | `ON` during a carbon monoxide alarm                                      |
-| `alarm#alarm`        | `smokeco`                   | Switch               | R          | `ON` during a smoke or CO alarm, the station does not report which one   |
-| `alarm#alarm`        | `listener`                  | Switch               | R          | `ON` while the listener hears the alarm sound of another detector        |
-| `alarm#alarm`        | `driveway`, `mailbox`       | Switch               | R          | `ON` while the driveway or mailbox alarm reports a detection             |
-| `alarm#coPpm`        | `co`, `smokeco`             | Number:Dimensionless | R          | Carbon monoxide concentration in ppm                                     |
-| `alarm#heat`         | `heat`                      | Switch               | R          | `ON` during a heat alarm                                                 |
-| `alarm#water`        | `water`                     | Switch               | R          | `ON` while a water leak is detected                                      |
-| `sensor#contact`     | `door`                      | Contact              | R          | `OPEN` if the door or window is open                                     |
-| `sensor#motion`      | `motion`                    | Switch               | R          | `ON` while motion is detected                                            |
-| `sensor#armed`       | `keypad`                    | Switch               | R          | `ON` if the keypad reports the security system as armed                  |
-| `sensor#temperature` | `thermohygro`               | Number:Temperature   | R          | Temperature, see [Temperature and Humidity](#temperature-and-humidity)   |
-| `sensor#humidity`    | `thermohygro`               | Number:Dimensionless | R          | Relative humidity in percent                                             |
-| `security#safeMode`  | `station`                   | String               | R/W        | Security mode, see [Arming and Disarming](#arming-and-disarming)         |
-| `control#mute`       | sensors with an alarm       | Switch               | W          | Mutes an active alarm, see [Muting Alarms](#muting-alarms)               |
-| `control#muteAll`    | `home`                      | Switch               | W          | Mutes the active alarms of all sensors in the home                       |
-| `events#event`       | `home`                      | Trigger              | R          | Events of the home, see [Live Updates](#live-updates)                    |
-| `control#selfTest`   | see [Self Test](#self-test) | Switch               | W          | Starts the self test of the device                                       |
+| Channel                  | Thing Types                 | Type                 | Read/Write | Description                                                              |
+|--------------------------|-----------------------------|----------------------|------------|--------------------------------------------------------------------------|
+| `device#battery`         | sensors with states         | Number               | R          | Battery level in percent (the sensors report four steps: 0, 33, 67, 100) |
+| `device#lowBattery`      | sensors with states         | Switch               | R          | `ON` if the battery is low                                               |
+| `device#signal`          | sensors with states         | Number               | R          | RF signal strength between sensor and base station (0-3)                 |
+| `alarm#smoke`            | `smoke`                     | Switch               | R          | `ON` during a smoke alarm                                                |
+| `alarm#co`               | `co`                        | Switch               | R          | `ON` during a carbon monoxide alarm                                      |
+| `alarm#alarm`            | `smokeco`                   | Switch               | R          | `ON` during a smoke or CO alarm, the station does not report which one   |
+| `alarm#alarm`            | `listener`                  | Switch               | R          | `ON` while the listener hears the alarm sound of another detector        |
+| `alarm#alarm`            | `driveway`, `mailbox`       | Switch               | R          | `ON` while the driveway or mailbox alarm reports a detection             |
+| `alarm#coPpm`            | `co`, `smokeco`             | Number:Dimensionless | R          | Carbon monoxide concentration in ppm                                     |
+| `alarm#heat`             | `heat`                      | Switch               | R          | `ON` during a heat alarm                                                 |
+| `alarm#water`            | `water`                     | Switch               | R          | `ON` while a water leak is detected                                      |
+| `sensor#contact`         | `door`                      | Contact              | R          | `OPEN` if the door or window is open                                     |
+| `sensor#motion`          | `motion`                    | Switch               | R          | `ON` while motion is detected                                            |
+| `sensor#armed`           | `keypad`                    | Switch               | R          | `ON` if the keypad reports the security system as armed                  |
+| `sensor#temperature`     | `thermohygro`               | Number:Temperature   | R          | Temperature, see [Temperature and Humidity](#temperature-and-humidity)   |
+| `sensor#humidity`        | `thermohygro`               | Number:Dimensionless | R          | Relative humidity in percent                                             |
+| `security#safeMode`      | `station`                   | String               | R/W        | Security mode, see [Arming and Disarming](#arming-and-disarming)         |
+| `control#mute`           | sensors with an alarm       | Switch               | W          | Mutes an active alarm, see [Muting Alarms](#muting-alarms)               |
+| `control#muteAll`        | `home`                      | Switch               | W          | Mutes the active alarms of all sensors in the home                       |
+| `events#event`           | `home`                      | Trigger              | R          | Events of the home, see [Live Updates](#live-updates)                    |
+| `control#selfTest`       | see [Self Test](#self-test) | Switch               | W          | Starts the self test of the device                                       |
+| `control#selfTestResult` | see [Self Test](#self-test) | String               | R          | `PASSED` or `FAILED`, result of the last self test                       |
 
 ### Sensor States
 
@@ -311,8 +312,10 @@ Send `ON` to `control#selfTest` to start the self test of a device, as the test 
 The device sounds its alarm briefly, so warn the people in the house before using it in a rule.
 The channel exists for `smoke`, `co`, `smokeco`, `heat`, `water`, `listener`, `keypad` and `thermohygro` things and returns to `OFF` immediately.
 It is supported for all models of these thing types except the SWS54 water leak detector and the SKP01 keypad; for those a warning is logged.
-The result is shown in the X-Sense app, the cloud does not report it.
-Like muting, the self test has not been verified with all models yet.
+The result is published to `control#selfTestResult` as `PASSED` or `FAILED`, also if the test was started with the button of the device.
+It is only received with [Live Updates](#live-updates) and stays `NULL` until the first test after a restart of openHAB.
+An unknown result is not published but logged at debug level, please report it.
+Like muting, the self test and its result have not been verified with all models yet.
 
 ## X-Sense Manager
 
