@@ -13,11 +13,11 @@ All other branches are still on the 5.3 line and identical to the fork; rebase b
 
 | Branch | PR (issue) | State 2026-12-30 | Next step |
 |---|---|---|---|
-| `shelly_camera_pr1` | #22788 (#21865) | dk8pn confirmed part 1 (2026-12-30); ready-for-review steps drafted 2026-12-31 (token can't write upstream) | After the user posted: wait for lsiepel's review |
-| `shelly_fix_alarm` | #22487 (#20467) | 2026-12-31: alarms from the device status (Flood Gen4, repeated Gen1 alarms), clear resets the matching (lsiepel's 2nd finding); PR head f08aa49bec, jars `fixalarm` updated | matmai retest; scheuerer to post the `STATUS_UPDATE` startup alarm log; Flood Gen4 buttons → separate issue |
-| `shelly_fix_relaycha` | #22486 (#21205) | lsiepel approved, alaub81 confirmed the latest build (2026-12-30) | Ready-for-review comment drafted; wait for merge |
-| `shelly_fix_trv_targettemp` | #22488 (#16410) | No tester feedback since 2026-11-28; jars `fixtrv_targettemp` published | Find a TRV tester |
-| `20313-battery-level-unit` | #23114 (#20313) | Draft, documentation only | Author feedback, then review |
+| `shelly_camera_pr1` | #22788 (#21865) | dk8pn confirmed part 1 (2026-12-30); CodeRabbit-reviewed, marked ready, lsiepel re-requested 2026-12-31 (head 882c5a5066) | Wait for lsiepel's review; rebase `shelly_camera_pr2/pr3` onto the new pr1 tip |
+| `shelly_fix_alarm` | #22487 (#20467) | 2026-12-31: alarms from the device status (Flood Gen4, repeated Gen1 alarms), clear resets the matching (lsiepel's 2nd finding); CodeRabbit fixes, PR head e62b623170, jars `fixalarm` updated | matmai retest; scheuerer to post the `STATUS_UPDATE` startup alarm log; Flood Gen4 buttons → separate issue |
+| `shelly_fix_relaycha` | #22486 (#21205) | lsiepel approved, alaub81 confirmed the latest build (2026-12-30) | CodeRabbit clean; LGTM comment posted, lsiepel re-requested 2026-12-31; wait for merge |
+| `shelly_fix_trv_targettemp` | #22488 (#16410) | CodeRabbit fix 2026-12-31 (head 7082d1dbe9, pending target sent before the status poll); no tester since 2026-11-28 | Find a TRV tester; rebuild `fixtrv_targettemp` jars before asking |
+| `20313-battery-level-unit` | #23114 (#20313) | Draft, documentation only; CodeRabbit fixes (head e1d1af68f0) | Author feedback, then review |
 
 ## Issues needing action
 
