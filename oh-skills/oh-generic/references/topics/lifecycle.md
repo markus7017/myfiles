@@ -5,7 +5,7 @@
 ## Thread Safety
 
 - Fields written on callback threads (e.g. WebSocket) and read on the scheduler thread must be `volatile`.
-- Shared state maps/collections must be accessed under `synchronized (this)`.
+- Shared state maps/collections must be accessed under one private lock object, never `this` (see §Stale Work, Re-Init and Shutdown).
 - Runtime config objects must be `volatile` in the handler factory to guarantee safe publication after `@Modified` callbacks.
 - Hold locks as short as possible — never call outbound network/IO inside a synchronized block.
 - Use the handler's `scheduler`, no own threads or pools. It is shared, so no long blocking I/O or endless loops on it, nor on event callbacks.
@@ -18,7 +18,7 @@
 - `@Activate` receives config as `Map<String, Object>` — parse immediately into a local config POJO.
 - `@Deactivate` must cancel all scheduled jobs and close all network resources before returning.
 - `@Modified` callbacks update runtime config in-place; downstream state depending on the config must be invalidated.
-- Never start a network connection in the constructor — defer to `@Activate` or the first `initialize()` call.
+- Never start a network connection in the constructor or in `@Activate`; defer it to `initialize()`, `startScan()` or a scheduled job.
 
 ## ThingHandlerService Registration
 

@@ -10,7 +10,7 @@ metadata:
 <!-- KEYWORDS: developer identity, working directory, personal, GitHub handle, fork repo, gh/git push usage -->
 
 > **Developer identity** (name, GitHub handle, emails, fork repo, `gh`/git push usage) is shared
-> across all bindings in [`oh-generic/references/personal.md`](../../../oh-generic/references/personal.md).
+> across all bindings in [`oh-generic/references/personal.md`](../../oh-generic/references/personal.md).
 
 | Field | Value |
 |---|---|

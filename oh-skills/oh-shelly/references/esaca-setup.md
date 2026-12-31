@@ -38,7 +38,7 @@ Health check without Claude Code: POST a JSON-RPC `initialize` with `curl`; it a
 ## Community Forum
 
 community.openhab.org is authenticated through the proxy as the user: `POST /posts.json {"topic_id":56862,"raw":...}` posts directly, no API key header needed (2026-12-12).
-Topic 56862 is the public "Shelly Binding" thread; topic 169418 ("RE: Shelly Binding") is a private message with scheuerer, and posting there by mistake hid the camera posts from the community.
+Topic 56862 is the public "Shelly Binding" thread; topic 169418 is not public, never post there.
 Before posting, check that `GET /t/<id>.json` returns `archetype: regular`, not `private_message`.
 
 ## Real Devices

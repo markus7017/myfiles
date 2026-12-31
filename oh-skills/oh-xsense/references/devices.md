@@ -28,7 +28,7 @@ product pages/manuals, HA integration (`api/mapping.py`, entity code), SBS50 FAQ
 ## Station-attached security line (need SBS50) — in binding scope since 2026-07-12
 
 Thing types: listener, driveway, mailbox, door, motion, strobe, keypad. Data points are the
-HA property names; live values arrive with the MQTT phase (channels declared now).
+HA property names; live values are on `xsense_beta`, unverified on real devices.
 
 | Model | Thing type | Kind | Data points (HA) |
 |---|---|---|---|

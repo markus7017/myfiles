@@ -4,7 +4,7 @@
 
 Binding-agnostic recipe for test jars that run on more than one openHAB runtime line.
 Binding-specific legacy patches (e.g. reverting a Jakarta migration) live in the binding skill's `dev-builds.md`.
-Naming, myfiles folder and `push.sh` hand-off → `dev-builds.md §Publish Test Jars`.
+Naming, myfiles folder and `push.sh` hand-off → §Publish Test Jars below.
 
 ## Lines
 
@@ -49,13 +49,13 @@ Gson comes from the core BOM, so `-Dgson.version` has no effect: relax the impor
 
 ## 5.3.x
 
-Build the branch tip as-is with `-Dohc.version` from the table and the Gson flag, so the core `Import-Package` ranges start at 5.3.
+Build the branch tip as-is with `-Dohc.version` from the table and without the Gson flag, so the core `Import-Package` ranges start at 5.3.
 When a 5.4-only core API appears (check `git log origin/5.3.x..origin/main -- bundles/<bundle>` and compile errors), patch it in the worktree and record the step in the binding's `dev-builds.md`.
 Bugfixes for 5.3.x are cherry-picked by the maintainers; mark backport candidates in the PR body (*Backport assessment*).
 
 ## 4.3.x
 
-OH 4 runs on Java 17: build with `JAVA_HOME=<jdk17> mvn clean install -pl :<module> -Pj17 -Dohc.version=4.3.11 -DskipTests` (`4.3.0` is too old).
+OH 4 runs on Java 17: build with `JAVA_HOME=<jdk17> mvn clean package -pl :<module> -Pj17 -Dohc.version=4.3.11 -DskipTests` (`4.3.0` is too old).
 On the Mac use `/opt/homebrew/opt/openjdk@17`, not `/usr/libexec/java_home -v 17` (returns JDK 24).
 Check the class major version is 61: `unzip -p <jar> <some>.class | head -c 8 | xxd`, byte 7 = `0x3d`.
 
@@ -66,7 +66,7 @@ unzip -p <jar> META-INF/MANIFEST.MF | tr -d '\r\n ' | grep -oE 'com.google.gson[
 unzip -p <jar> META-INF/MANIFEST.MF | tr -d '\r\n ' | grep -oE '(jakarta|javax)\.servlet[^,]*|org.eclipse.jetty.client[^,]*'
 ```
 
-The Gson ranges must not show `2.14`.
+The Gson ranges of a 5.2.x or 4.3 jar must not show `2.14`.
 Jars for 5.2.x and 4.3 must show `javax.servlet` and Jetty `[9.4,10)` (if the bundle uses them); 5.4 and 5.3.x jars show `jakarta.servlet`, and the core imports of a 5.3.x jar start at `5.3`.
 
 ## Cleanup

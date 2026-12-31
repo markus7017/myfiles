@@ -1,6 +1,6 @@
 # Firmware 2.0 — Breaking Changes & Compatibility
 
-<!-- KEYWORDS: firmware 2.0, FW2, BLE.SetConfig, HTTP HTTPS redirect, TLS, enhanced_security, OTA, breaking changes, beta, unreleased -->
+<!-- KEYWORDS: firmware 2.0, FW2, BLE.SetConfig, HTTP HTTPS redirect, TLS, enhanced_security, OTA, breaking changes -->
 
 Status: **stable, released 2026-07-13** (rolling out in phases — not all devices receive it immediately). Previously beta1/beta2 as of 2026-06-22.
 Source: `https://shelly-api-docs.shelly.cloud/gen2/changelog/`, `https://community.shelly.cloud/announcement/44-firmware-200-for-gen2-shelly-devices-released-firmware-200-f%C3%BCr-gen2-shelly-ger%C3%A4te-ver%C3%B6ffentlicht/`
@@ -9,7 +9,7 @@ Source: `https://shelly-api-docs.shelly.cloud/gen2/changelog/`, `https://communi
 
 ## Breaking Changes
 
-These require binding code or configuration changes when 2.0 reaches stable.
+These require binding code or configuration changes with firmware 2.0.
 
 | Area | Change | Binding impact |
 |---|---|---|

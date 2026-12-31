@@ -127,7 +127,7 @@ Example (one 8m × 3m segment): `[[-4, 3, 4, 0]]`
 
 ---
 
-## Binding Implementation (PR #20992, `shelly_presence` — open, not yet merged)
+## Binding Implementation (PR #20992, merged 2026-09-13)
 
 ### Thing Type & Discovery
 

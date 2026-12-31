@@ -61,7 +61,7 @@ first, in addition to the rebase itself:
 
 Implement/fix immediately if the context is clear; ask the user if it's unclear. **Keep bug fixes
 and feature/enhancement work in separate PRs — don't mix them**; openHAB maintainers prefer small,
-dedicated, independently backportable PRs (see [[Large Contributions]] below and the extraction
+dedicated, independently backportable PRs (see `git-history.md §Large Contributions` and the extraction
 methodology used for openhab-addons#21226: confirm a candidate "bug fix" actually exists and is
 reachable on `main` today — via `git grep`/call-graph tracing — before extracting it; if the buggy
 code path only exists because of new code the same PR adds, it isn't backportable and shouldn't be
@@ -130,8 +130,7 @@ labeled a "bug fix").
   another's (e.g. a bugfix PR carved out of a larger feature PR, feature PR now needs the fixes to
   make sense), keep both PRs' base at `main` and communicate the dependency via PR body text
   (`**Depends on #NNNN** — please merge that one first.`) plus a matching PR comment, rather than
-  trying to link them structurally. See `oh-shelly` skill → `branches.md` for the worked
-  `shelly_fixrgbwpm` (#21256) / `shelly_rgbw` (#19227) precedent.
+  trying to link them structurally. Precedent: #21256 / #19227.
 - **Vary PR-reply wording across multiple review-comment threads.** Replying to several inline
   review comments (e.g. multiple Copilot findings on the same PR) with the same boilerplate opener
   ("Confirmed, thanks" on every single one) reads as templated/AI-generated and was flagged as such

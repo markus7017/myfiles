@@ -147,7 +147,7 @@ live device data to the wrong channel; `MINOR` for a poll/push coverage gap that
 a UX/latency issue but never produces wrong data.
 
 ## 5. Label/description/category/tags quality (Shelly-specific additions to
-`openhab-base.md §9`)
+`oh-generic/references/review/openhab-base.md §9`)
 
 - Compare the channel-type being changed against its **immediate siblings in the
   same XML file** (e.g. `meterVoltage`/`meterCurrent`/`meterFrequency`,
@@ -160,7 +160,7 @@ a UX/latency issue but never produces wrong data.
   omits the unit) is a common regression introduced when only one side of the pair
   is edited.
 - **`DIGITS_xxx` ⟷ display pattern ⟷ source resolution, three-way check
-  (`openhab-base.md §9`'s precision rule, Shelly-specific mechanics):** every
+  (`oh-generic/references/review/openhab-base.md §9`'s precision rule, Shelly-specific mechanics):** every
   `toQuantityType(value, DIGITS_X, unit)` call site has a `DIGITS_X` constant in
   `ShellyBindingConstants.java` that must match the `<state pattern="%.Nf ...">`
   decimal count for that same channel-type, and both must in turn match the real

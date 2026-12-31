@@ -42,11 +42,11 @@ In the worktree from `oh-generic/references/dev-builds.md §Shared Setup`:
    Check that the jar's `OH-INF/thing/*.xml` has no `<point>`/`<property>` left.
 4. **Build:**
    ```bash
-   mvn clean package -pl :org.openhab.binding.shelly -DskipTests -Dspotless.check.skip=true \
+   mvn clean package -pl :org.openhab.binding.shelly -Dmaven.test.skip=true -Dspotless.check.skip=true \
      -Dohc.version=5.2.6-SNAPSHOT '-Dbnd.importpackage=org.eclipse.jetty.websocket.server,com.google.gson.*;version="[2.13,3)"'
    ```
    The final `karaf-maven-plugin` verify step fails as expected (generic note).
-5. **Verify `Import-Package`**: `org.eclipse.jetty.client.api;version="[9.4,10)"`, `javax.servlet`, and Gson `[2.13,3)` must be present, and no `jakarta.` may appear (see *Verify* below).
+5. **Verify `Import-Package`**: `org.eclipse.jetty.client.api;version="[9.4,10)"`, `javax.servlet`, and Gson `[2.13,3)` must be present, and no `jakarta.` may appear (`oh-generic/references/dev-builds.md §Verify (every jar)`).
 
 ## 4.3.x (4.3.12)
 
@@ -65,7 +65,7 @@ OH 4 lacks the Jakarta migration, the Lighting model and the 2-argument `updateS
 8. **Branch-specific leftovers:** delete test files whose classes the reverts removed. On refnullable, that is `src/test/.../handler/ShellyLightModelToGen2RpcContractTest.java`, a modify/delete leftover that otherwise causes about 94 test-compile errors.
 9. **Build:**
    ```bash
-   JAVA_HOME=/opt/homebrew/opt/openjdk@17 mvn clean install -pl :org.openhab.binding.shelly -Pj17 -Dohc.version=4.3.11 -DskipTests
+   JAVA_HOME=/opt/homebrew/opt/openjdk@17 mvn clean package -pl :org.openhab.binding.shelly -Pj17 -Dohc.version=4.3.11 -DskipTests
    ```
    Skip tests because `ShellyMDNSDiscoveryParticipantTest` needs static mocks that 4.3's Mockito lacks; test compilation must still pass.
 10. **Check** the class major version (generic recipe).

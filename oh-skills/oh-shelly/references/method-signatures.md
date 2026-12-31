@@ -6,7 +6,7 @@ Verified signatures for Shelly-internal classes. Use these instead of reading fr
 re-reading full source files.
 
 > **openHAB core `Units`/`QuantityType`/`MetricPrefix` signatures** are canonical in
-> [`oh-generic/references/method-signatures.md`](../../../oh-generic/references/method-signatures.md).
+> [`oh-generic/references/method-signatures.md`](../../oh-generic/references/method-signatures.md).
 
 If a method you need is missing, ask the user to add it here before proceeding.
 

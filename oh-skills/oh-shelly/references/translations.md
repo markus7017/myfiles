@@ -3,7 +3,7 @@
 <!-- KEYWORDS: Crowdin, translations, shelly.properties, shelly_de.properties, i18n, EN DE, untranslated strings, crowdin.com -->
 
 > **Generic Crowdin workflow** (ground rule, review workflow, missing-key check, DE style notes,
-> future API) is canonical in [`oh-generic/references/translations.md`](../../../oh-generic/references/translations.md).
+> future API) is canonical in [`oh-generic/references/translations.md`](../../oh-generic/references/translations.md).
 > This file has only the Shelly-specific project parameters.
 
 ## Shelly Project Parameters

@@ -2,7 +2,7 @@
 
 <!-- KEYWORDS: Shelly Pill, The Pill, shellypill, shellypluspill, :200 component IDs, dynamic_only, GetStatus omits peripherals, S3SN-0U53X, Pill component, Pill.SetConfig, Pill.GetConfig, pin0_mode, onewire, dht22, analog_in, ssr, digital_io, js_uart, mb_client, Voltmeter range, xvoltage, SSR Add-on, Analog 0-30V Add-on, 5-Terminal Add-on, MbRtuClient, Serial component -->
 
-Status: **implemented** on branch `shelly_pill` (commit `2ef78a0809`, 2026-10-04), pushed to the fork, no PR yet and not yet verified live on the testbed `192.168.1.15` (FW 2.0.1).
+Status: **implemented** on branch `shelly_pill`, confirmed by a tester (2026-12-30), no PR yet; see `branches.md`.
 
 ## Identity
 

@@ -32,7 +32,7 @@ mvn clean install -pl :<binding-module> -DskipTests -DskipChecks -Dmarkdownlint.
 
 Run full build with warning output:
 ```bash
-mvn clean install -pl :<binding-module> 2>&1 | grep '\[WARNING\]' | grep -v '\[WARNING\] No artifact' | grep -v '\[WARNING\] Checksum'
+mvn clean install -pl :<binding-module> 2>&1 | grep -E '\[WARNING\]|Null pointer|Unsafe|never read' | grep -v '\[WARNING\] No artifact' | grep -v '\[WARNING\] Checksum'
 ```
 
 `BUILD SUCCESS` is not the check — the eclipse compiler prints null-analysis findings at `[INFO]` level in this

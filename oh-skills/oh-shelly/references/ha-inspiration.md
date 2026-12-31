@@ -174,42 +174,13 @@ independently of anything HA does, if the user wants it.
 
 ## 10. Connection/Transport Layer (Priority: see individual items) — 2026-09-10 pass
 
-Targeted follow-up comparing `aioshelly`'s `rpc_device/wsrpc.py`/`device.py` against
-`Shelly2ApiRpc`/`Shelly2RpcSocket`, prompted by a request to cross-check the binding's Gen2+
-connection-handling constraints (full detail: the private network audit (`.claude/network-audit.md` in the bundle);
-protocol-spec background: `gen2-protocol-deepdive.md`).
+What `aioshelly` (`rpc_device/wsrpc.py`, `device.py`) does; the comparison with the binding is in the private network audit (`.claude/network-audit.md` in the bundle), the protocol background in `gen2-protocol-deepdive.md`.
 
-- **TLS/WSS support (Priority: High — validates audit finding F1).** `aioshelly` connects via
-  `ws_connect(scheme="https" if use_ssl else "http", ...)` with an explicit `ssl=verify_ssl` flag
-  (unvalidated by default, matching Shelly's self-signed device certs). The binding has none —
-  hardcoded `ws://`/`http://` throughout (`ShellyApiConfiguration.java`, `Shelly2RpcSocket.java`).
-  HA's shipped implementation proves this is a solved, well-trodden design, not speculative work —
-  raises confidence for the private network audit (`.claude/network-audit.md` in the bundle) Phase 3.
-- **WS-channel auth retry (Priority: High — validates audit finding A3).** `aioshelly`'s
-  `_rpc_call_with_auth_retry()` catches a 401 arriving over the WebSocket channel and retries the
-  *same* in-flight call with the fresh challenge. The binding's WS path only updates cached
-  `authInfo` for *future* calls — the request that triggered the 401 is dropped.
-- **Digest `nc` increment (Priority: Medium — validates audit finding A2).** `aioshelly` increments
-  `nc` per nonce reuse, matching the spec's documented nonce-reuse model (a nonce is valid for up
-  to 30,000 requests via incrementing `nc`, not a fixed value). The binding always sends
-  `nc="00000001"`.
-- **Device-ID-based inbound resolution (Priority: Medium — validates audit finding E1).**
-  `aioshelly`'s inbound `WsServer` identifies a connecting device by parsing the `src` field of the
-  first frame (MAC-derived), falling back to source IP only if no id-based subscriber matches. The
-  binding does the reverse for native Gen2+ (IP-only; BLU already has a working MAC-based
-  precedent per E1). Independent convergence on the same design is a strong signal E1 is worth
-  prioritizing.
-- **No inbound auth (Priority: none — confirms an existing decision, not a gap).**
-  `aioshelly`'s `WsServer.websocket_handler()` completes the WS upgrade unconditionally, no
-  credential/IP check at all. Same property as the binding's `Shelly2EventServlet` (audit finding
-  D1). Reinforces that D1's "out of scope, trusted-LAN deployment assumption" call is an accepted
-  industry-wide tradeoff, not an oversight unique to this binding.
-- **Transport model difference (informational, not a gap).** The binding polls via HTTP
-  continuously (~60s) *in addition to* the persistent WS; `aioshelly` treats WS as primary and only
-  polls selectively for the few calls with no push equivalent. The binding's heavier model is more
-  resilient to a silently-dead WS session (see audit finding F2) at the cost of more baseline
-  traffic — a legitimate tradeoff, not a defect, but it explains why F2 matters less urgently here
-  than it would in a WS-only design.
+- **TLS/WSS:** `ws_connect(scheme="https" if use_ssl else "http", ...)` with an explicit `ssl=verify_ssl` flag.
+- **Auth retry on the WS channel:** `_rpc_call_with_auth_retry()` catches a 401 and repeats the same call with the fresh challenge.
+- **Digest `nc`:** incremented per nonce reuse, as the spec describes.
+- **Inbound connections:** `WsServer` identifies the device by the `src` field of the first frame and falls back to the source IP.
+- **Transport:** WebSocket is primary, polling only for the few calls without a push equivalent.
 
 ## Sources (§1-8, 2026-06-14 pass)
 
@@ -228,4 +199,3 @@ protocol-spec background: `gen2-protocol-deepdive.md`).
 
 - `aioshelly` — `rpc_device/wsrpc.py` (`WsRPC`, `WsServer` classes), `rpc_device/device.py` (`RpcDevice`)
 - Local: `Shelly2RpcSocket.java`, `Shelly2ApiRpc.java`, `ShellyApiConfiguration.java`
-- the private network audit (`.claude/network-audit.md` in the bundle) (findings F1, F2, A2, A3, E1, D1)

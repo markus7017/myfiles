@@ -22,7 +22,7 @@ Kurz:
 - **5.2.x:** `-Dohc.version=5.2.6-SNAPSHOT` (verfügbar), dazu Jakarta-Revert, `patch_status.py` und `oldtags.sh`.
 - **4.3:** wie bisher.
 - **Jar-Namen:** `org.openhab.binding.shelly-<5.4.0|5.3.1|5.2.6|4.3.12>-SNAPSHOT[-<buildname>].jar`.
-- **Alle Jars:** Gson-Import `[2.13,3)`.
+- **Nur 5.2.x-Jars:** Gson-Import `[2.13,3)`.
 
 ## 2. Einrichtung der 5.4-Umgebung (Checkliste)
 

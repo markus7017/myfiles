@@ -20,7 +20,7 @@ Quick-scan overview. For full research notes, API sources, and implementation de
 | BACK-010 | Plug C PM Gen4 mDNS verify | P2 | C1 | `shellyplusplugcpm` service name unconfirmed |
 | BACK-013 | BLU TRV Gen3 gateway support | P2 | C3 | Build plan: `.claude/plans/blu-trv-build-plan.md` (canonical, delete after MVP lands) |
 | BACK-014 | KVS (Key-Value Store) integration | P3 | C3 | Dynamic keys, polling-only |
-| BACK-015 | Virtual Component integration | P2 | C3 | Plan: `.claude/plans/powered_by_shelly/`; issue #21206; Phase 1/4 |
+| BACK-015 | Virtual Component integration | P2 | C3 | Plan: `.claude/plans/powered_by_shelly/`; issue #19007; implemented on `shelly_vcomponents`, no PR yet |
 | BACK-016 | Powered by Shelly generic support | P3 | C3 | Plan: `.claude/plans/powered_by_shelly/`; issue #21207 (deps #21206); Phases 2-4/4 |
 | BACK-017 | `channelsCreated` flag: incomplete first poll | P2 | C2 | Reset on Scan; additive channel creation |
 | BACK-018 | Shelly Alarm Bridge (Gen2) registration | P3 | C1 | Smoke component; mDNS unconfirmed |
@@ -28,7 +28,7 @@ Quick-scan overview. For full research notes, API sources, and implementation de
 | BACK-020 | Plus Plug UK Gen2 registration | P3 | C1 | mDNS unconfirmed; likely `shellypluspluguk` |
 | BACK-021 | Pro Dual Cover PM — new thing type | P2 | C3 | Branch `shelly_procover2pm` (fork, no PR); waiting for device data in #15403 |
 | BACK-023 | AZ H&T Gen3 registration | P3 | C1 | Amazon market; model ID unknown |
-| BACK-025 | The Pill by Shelly | P3 | C3 | Modbus RTU gateway; `Pill` + `MbRtuClient` components |
+| BACK-025 | The Pill by Shelly | P3 | C3 | Implemented on `shelly_pill` (#21874), no PR yet |
 | BACK-026 | 3EM Gen4 registration | P2 | C1 | Model ID + mDNS unknown |
 | BACK-027 | EM Gen4 registration | P2 | C1 | Model ID + mDNS unknown |
 | BACK-028 | EM63 Gen4 registration | P2 | C1 | Model ID + mDNS unknown |
@@ -54,7 +54,7 @@ Quick-scan overview. For full research notes, API sources, and implementation de
 | BACK-056 | Shelly2RpcSocket null-guard + ShellyApiConfigurationTest SAT fix | P3 | C1 | Split out of `shelly_bluweather` per lsiepel review; small standalone PR candidate |
 | BACK-061 | Unsynchronized poll vs. WS-notify access to `profile.status`/`relayStatus` | P2 | C3 | Root cause of relay `ison` ~2-3s flip; `hasUpdate` reset part FIXED in #21140, sync fix still open |
 | BACK-062 | `GEN2_VERSION_PATTERN` regex `[a-fh-z0-9]` drops `-g<hash>` suffix | P2 | C1 | Issue #20948; one-char-class fix, trivial |
-| BACK-065 | `ShellyUtils.getTimestamp()` may double-apply timezone offset | P3 | C2 | Issue #20351; needs real Gen1 device timestamp capture before fixing |
+| BACK-065 | `ShellyUtils.getTimestamp()` may double-apply timezone offset | P3 | C2 | Issue #20351; fixed on `shelly_fixtimestamp`, PR pending |
 | BACK-066 | BLU H&T Display ZB never gets numeric illuminance channel | P2 | C2 | Issue #21015; work in progress — BTHome events are payload-partial, same family as BACK-017; needs multi-event TRACE capture |
 | BACK-068 | `oh-blu-scanner.js` silently drops truncated known-type buffer, no log/alarm | P3 | C2 | Inconsistent with unknown-type branch which logs + sets `BTH_UNKNOWN_TYPE`; found during `shelly_relayg4` @Nullable hardening |
 | BACK-069 | README: `firmware` row missing from BLU H&T/Distance/Remote tables | P3 | C1 | H&T also missing `device` group entirely; found during `shelly_bluweather` hardening, doc-only, out of PR scope |

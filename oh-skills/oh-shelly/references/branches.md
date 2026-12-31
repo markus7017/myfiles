@@ -31,7 +31,7 @@ All other branches are still on the 5.3 line and identical to the fork; rebase b
 | #21874 | The Pill | matmai confirmed the re-plug fix (2026-12-30); open PR once new PRs are allowed |
 | #19007 | Virtual Components | `vcomponents` jars with Wall Display XL `sensors#motion` posted 2026-12-30, ThaDaVos tests; later unify `Shelly.GetComponents` DTOs with camera zone DTOs |
 | #20351 | getTimestamp | alaub81 confirmed; rebase `shelly_fixtimestamp`, open PR |
-| #21166 | X-Sense | See `oh-xsense/pr-plan.md` |
+| #21166 | X-Sense | See the oh-xsense skill |
 | #23096 | Gen2+ firmware update / local install | webcharlyx asks whether you work on it, else he writes a PR; answer (relates to #21272) |
 | #21620 | mDNS probes | GraV1337y measured socket leaks from repeated probes on 5.1.3 (BACK-079/080); planned mDNS PR also fixes scheuerer's discovery load |
 | #22130 | IP change | `shelly_dyniprestart`, field test of the offline symptom missing |
@@ -53,7 +53,7 @@ All other branches are still on the 5.3 line and identical to the fork; rebase b
 | `shelly_camera` | #21865 | Pre-PR state of the camera (2026-10-09), superseded by `shelly_camera_pr1` | Candidate for deletion once #22788 is merged |
 | `shelly_fixlowbat` | #22429 | Gen1 CoIoT battery update re-evaluates `lowBattery`; dk8pn confirmed on Gen1 H&T (2026-12-15) | Rebase on 5.4 main, open PR |
 | `shelly_unipc` | #16727 | Plus UNI pulse counter; rebased and reviewed 2026-12-29, pushed (e126d94930) | Wait for test results, open PR |
-| `shelly_pill` | #21874 | The Pill, re-plugged sensors get their channels back; 1690 tests green, pushed 2026-12-30 | Wait for matmai's retest |
+| `shelly_pill` | #21874 | The Pill, re-plugged sensors get their channels back; 1690 tests green, pushed 2026-12-30 | Confirmed by matmai, open PR when allowed |
 | `shelly_vcomponents` | #19007 | Virtual Components + Wall Display XL motion; 1694 tests green, pushed 2026-12-30 | Wait for test results; follow-ups #21851, #21852 |
 | `shelly_dyniprestart` | #22130 | Reconnect a Thing when its device reports a new IP, 4 commits | Field test of the offline symptom still open |
 | `shelly_fix_pollingstop` | BACK-077 | Keep retrying when a status update fails unexpectedly | Review, open PR |

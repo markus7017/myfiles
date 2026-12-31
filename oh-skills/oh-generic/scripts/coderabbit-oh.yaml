@@ -23,12 +23,13 @@ reviews:
   path_instructions:
     - path: "bundles/org.openhab.binding.{shelly,xsense}/src/main/java/**"
       instructions: >-
-        openHAB 5.4 binding, Java 21, package-wide @NonNullByDefault. Flag null-safety issues, thread-safety
-        problems on callback threads, Thing status misuse (CONFIGURATION_ERROR vs COMMUNICATION_ERROR) and
+        openHAB 5.4 binding, Java 21, @NonNullByDefault on every non-DTO class. Flag null-safety issues,
+        thread-safety problems on callback threads, Thing status misuse (CONFIGURATION_ERROR vs COMMUNICATION_ERROR) and
         channel updates that bypass the binding's updateChannel() cache. No AI trailers in comments.
     - path: "bundles/org.openhab.binding.{shelly,xsense}/src/test/java/**"
       instructions: >-
-        JUnit 5 + Mockito. No @author or Javadoc on test classes, camelCase test names, no RuntimeException.
+        JUnit 5 + Mockito. Class-level Javadoc with @author required, no other comments, camelCase test names,
+        no RuntimeException.
     - path: "bundles/org.openhab.binding.{shelly,xsense}/**/*.md"
       instructions: >-
         User documentation. Check correctness against the code, markdownlint style, one sentence per line.

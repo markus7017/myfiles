@@ -147,7 +147,7 @@ public void setFloodConfig(int id, @Nullable String alarmMode, int reportHoldoff
 
 **Availability:** Gen3 and Gen2 Pro devices only. Preview since firmware 1.1.0-beta3. API subject to change. IDs in range `[200..299]`, shared with LNM/PresenceZone/BTHome dynamic components — distinguish by key prefix (`boolean:`, `number:`, `text:`, `enum:`, `group:`, `button:`).
 
-**Not currently integrated** (concept-only as of 2026-09, branch `shelly_vcomponents`, tracked by #19007). Full type/RPC spec, channel-mapping design, and API doc links: `devices/vcomponents.md`.
+**Implemented on branch `shelly_vcomponents`, not merged** (#19007). Full type/RPC spec, channel-mapping design, and API doc links: `devices/vcomponents.md`.
 
 ---
 

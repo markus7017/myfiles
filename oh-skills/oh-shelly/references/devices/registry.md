@@ -80,8 +80,9 @@ Note: `shellyplus*` thing type IDs are used across all generations. mDNS service
 | Plus Plug CPM (Gen4) | `S4PL-00116EU` | `shellyplusplugcpm` | `shellyplusplugcpm` |
 | Power Strip Gen4 | `S4PL-00416EU`, `S4PL-10416EU`, `S4PL-00415US` | `shellypstripg4` (EU; US unconfirmed) | `shellyplusstrip` |
 | Plus Dimmer US (G2/G4) | `SNDM-0013US`, `S4DM-0A102US` | `shellypluswdus`, `shellydimmerg4us` | `shellypluswdus` |
-| Plus Dimmer (G2/G3) | `SNDM-0011EU`, `S3DM-0A101WWL` | `shellydimmerg3`, `shellyplusdimmer` | `shellyplusdimmer` |
-| Plus Dimmer 0/1-10V (G2/G3) | `SNDM-00100WW`, `S3DM-0010WW` | `shellyplus10v` | `shellyplus10v` |
+| Plus Dimmer (G2/G3/G4) | `SNDM-0011EU`, `S3DM-0A101WWL`, `S4DM-0A101WWL` | `shellydimmerg3`, `shellyplusdimmer` | `shellyplusdimmer` |
+| Plus Dimmer 0/1-10V (G2/G3/G4) | `SNDM-00100WW`, `S3DM-0010WW`, `S4DM-0010WW` | `shellyplus10v` | `shellyplus10v` |
+| Plus DALI Dimmer (G3/G4) | `S3DM-0A1WW`, `S4DM-0A1WW` | `shellyddimmerg3`, `shellyddimmerg4` | `shellyplusdalidimmer` |
 | Plus RGBW PM (Gen2) | `SNDC-0D4P10WW` | `shellyplusrgbwpm` | `shellyplusrgbwpm` |
 | Plus EM (Gen3) | `S3EM-002CXCEU` | `shellyplusem`, `shellyemg3` | `shellyplusem` |
 | Plus 3EM-63 (Gen3) | `S3EM-003CXCEU63` | `shellyplus3em63`, `shelly3em63g3` | `shellyplus3em63` |
@@ -154,16 +155,7 @@ Note: BLU devices don't use mDNS — discovery goes through the BLU Gateway. The
 
 ## In-Progress / Pending Integration
 
-Devices added in open PRs but not yet in `main`. **Re-verify against `branches.md` before trusting a
-row here** — this table previously listed 5 devices whose PRs had actually already merged (found and
-fixed 2026-09-13; they're now in their permanent category tables above). Values are read directly
-from the open PR's branch, so they may still change before merge.
-
-| Device | PR | Model ID | mDNS service name | Thing Type ID |
-|---|---|---|---|---|
-| Plus Dimmer (Gen4 EU) | #19226 | `S4DM-0A101WWL` | (shares `shellyplusdimmer` family) | `shellyplusdimmer` |
-| Plus Dimmer 0/1-10V (Gen4) | #19226 | `S4DM-0010WW` | (shares `shellyplus10v` family) | `shellyplus10v` |
-| Plus DALI Dimmer (G3/G4) | #19226 | `S3DM-0A1WW`, `S4DM-0A1WW` | `shellyddimmerg3`, `shellyddimmerg4` | `shellyplusdalidimmer` (new) |
+None listed. Add devices of open PRs here and move them to the tables above after the merge.
 
 ---
 

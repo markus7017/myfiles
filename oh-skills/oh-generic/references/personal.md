@@ -11,10 +11,10 @@ skills. Replace with your own values to adapt the skill.
 |---|---|
 | Name | Markus Michels |
 | GitHub handle | `markus7017` |
-| Email (personal) | `markus7017@gmail.com` |
+| Email | from `git config user.email` |
 | Fork repo | `markus7017/openhab-addons` |
 
-Working directory is per-binding — see the binding-specific skill's own `personal.md`.
+Only `oh-shelly` has its own `personal.md`; otherwise use the bundle directory in the openhab-addons checkout.
 
 ## Usage
 
@@ -23,5 +23,5 @@ Working directory is per-binding — see the binding-specific skill's own `perso
 - Git push target: `git push fork <branch>` (remote `fork` points to `$(gh api user -q .login)/openhab-addons`)
 - Sign-off identity: read from `git config user.name` and `git config user.email` — do not hardcode
 
-> **Note:** all `markus7017` / `Markus Michels` / `markus7017@gmail.com` values above are this developer's actual values.
+> **Note:** all `markus7017` / `Markus Michels` values above are this developer's actual values.
 > To adapt this skill for another user, replace them — or, better, derive them at runtime from `gh api user` and `git config`.

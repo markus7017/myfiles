@@ -55,7 +55,7 @@ cat .claude/review_results.md 2>/dev/null | grep -E "BLOCKER|MAJOR"
 - [ ] Primary label set (`enhancement` / `bug` / `documentation`)
 - [ ] `work in progress` label removed (if it was added at PR creation)
 - [ ] `PR pending` label added to all issues in `## Closing`
-- [ ] Issue comment `"Addressed by PR #NNN"` posted on each linked issue
+- [ ] Issue comment `"Just addressed in PR #NNN"` posted on each linked issue
 - [ ] If "Verified by Community" is unchecked: `additional testing preferred` label present
 
 ### 5. Test Coverage

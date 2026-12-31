@@ -9,9 +9,9 @@ Split from `git-workflow.md` (commit/PR/label rules stay there).
 ## Large Contributions — Sequential Multi-PR Split
 
 When a new binding (or other large contribution) is too big for one reviewable PR (rule of thumb:
-well over ~2000 loc), land it as **several sequential PRs against upstream `main`** instead of one
+more than about 1500 lines), land it as **several sequential PRs against upstream `main`** instead of one
 giant PR or a parallel PR stack. Established during the X-Sense binding contribution (~6600 loc,
-split into 4 PRs); see `oh-xsense/references/pr-plan.md` for a worked example including the exact git
+split into 5 PRs); see `oh-xsense/references/pr-plan.md` for a worked example including the exact git
 mechanics used.
 
 **Principles:**
@@ -46,7 +46,7 @@ mechanics used.
 
 Some PRs (an active review round, an ultra-review fix pass) require folding several
 review-response fixes back into the commits that introduced the code they touch, rather than
-appending fixup commits — see e.g. `oh-shelly/branches.md` for a PR that follows this convention.
+appending fixup commits.
 This is a multi-step, history-rewriting sequence; on 3+ fold targets, checkpoint it so an
 interrupted session (context compaction, crash) can resume without re-deriving state:
 
@@ -55,7 +55,7 @@ interrupted session (context compaction, crash) can resume without re-deriving s
    file, plus `git log --oneline -S"<distinctive string>" <base>..HEAD -- <file>` to confirm which
    commit each patch belongs to. This list *is* the checkpoint — cheap to write, expensive to
    reconstruct from memory mid-fold.
-2. **Process strictly oldest-to-newest.** For each target: `git checkout <target-sha>`, apply its
+2. **Process strictly oldest-to-newest.** For each target: `git switch --detach <target-sha>`, apply its
    patch, `git commit --amend --no-edit -s`, then `git rebase --onto <new-sha> <old-target-sha>
    <branch>` to replay descendants. Always re-read the current SHA of the *next* target from
    `git log --oneline <branch>` afterward — the previous rebase renumbers every commit after it, so
@@ -74,7 +74,7 @@ ultra review) folded into 5 originating commits this way — patch snapshots fir
 `rebase --onto`, empty-diff proof against the stash, then one full build before push.
 
 Use `git switch --detach <target-sha>` for the checkout step, not `git checkout <target-sha>` — see
-`## Tooling Notes` below. A patch generated against the tip can fail `git apply --check` at an
+`gh-tooling.md §Tooling Notes`. A patch generated against the tip can fail `git apply --check` at an
 older target commit purely from later, unrelated commits changing surrounding context (e.g. a later
 "remove inline comments" commit means the target commit still has comments the tip-generated patch
 doesn't expect). When that happens, re-implement the equivalent fix by hand at that commit (matching
@@ -143,7 +143,7 @@ opening a PR:
    low-risk split (whole-file `git checkout` per stage); files shared across commits you want to
    separate need hunk-level surgery instead (Edit the file by hand at each stage, verifying with
    `git diff HEAD -- <path>` before committing) — know which situation you're in before starting.
-3. `git reset --hard` to the last shared/base commit.
+3. `git switch --detach` to the last shared/base commit (no hard reset, see §Commit Reorg Without `git reset --hard`).
 4. Re-stage each logical commit with `git checkout <historical-ref> -- <paths>` for untouched
    files, or targeted `Edit` calls for files whose content must be split across multiple target
    commits, building and running the full test suite after every stage (check the exit code,

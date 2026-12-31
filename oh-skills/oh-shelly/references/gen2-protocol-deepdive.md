@@ -40,13 +40,8 @@ cases both "just RPC channels" rather than different protocols.
 - Response = `SHA256(ha1:nonce:nc:cnonce:auth:ha2)`.
 - **WebSocket/RPC uses dummy method/URI for `ha2`** (`"dummy_method"`/`"dummy_uri"`) instead of the
   real HTTP method/path — a real protocol quirk, not a binding shortcut.
-- **A single nonce is good for up to 30,000 requests** by incrementing `nc` — this is the spec's
-  own intended mechanism for what the binding currently does informally (cache `authInfo`, reuse
-  across calls). The binding's `nc` handling (audit finding A2: always sends `nc="00000001"`,
-  never increments) is a real deviation from this — worth fixing now that the spec confirms nonce
-  reuse is the *intended* fast path, not something the binding is improperly exploiting. When the
-  nonce is exhausted/expired, the device returns 401 with `stale=true` as a "just refresh, don't
-  re-auth from scratch" signal — the binding should special-case `stale=true` the same way.
+- **A single nonce is good for up to 30,000 requests** by incrementing `nc`. When it is exhausted or
+  expired, the device returns 401 with `stale=true`: refresh the nonce, don't re-authenticate from scratch.
 
 ### `Ws` component (outbound-from-device WebSocket — the channel battery/always-on devices use to reach openHAB)
 
@@ -58,40 +53,19 @@ cases both "just RPC channels" rather than different protocols.
   as they occur — this is exactly the inbound path `Shelly2EventServlet`/`Shelly2RpcSocket` already
   implement, just documented from the device's side.
 - **This confirms the callback URL the binding registers via `WSSetConfig` could be `wss://`
-  today, if the binding offered one** — the device-side support already exists; the gap is
-  entirely on the binding side (see §3, F1).
+  on the device side**.
 
 ---
 
-## 2. Binding Constraint Check — audit findings, current status (re-verified 2026-09-10)
+## 2. Binding Constraint Check
 
-Full finding-by-finding detail lives in the private network audit (`.claude/network-audit.md` in the bundle)
-(companion GitHub issue #21269 — **closed 2026-08-17, no maintainer engagement**: "It seems that
-nobody is interested in a discussion"). Re-checked against current source today; nothing has
-shipped since the audit:
-
-| Finding | Status (2026-09-10) | Evidence |
-|---|---|---|
-| F1 — no TLS/WSS anywhere, hardcoded `ws://`/`http://` | **Still open** | `ShellyApiConfiguration.java:70,75,76` still literal `"http://"`/`"ws://"`; `Shelly2RpcSocket.java` has no `wss`/`SslContext` reference |
-| F2 — stale-session cleanup race (`cleanup()` unconditionally nulls `this.session`) | **Still open** | `Shelly2RpcSocket.java:527-538`, `cleanup()` still has no `this.session == closingSession` identity guard |
-| A2 — Digest `nc` hardcoded, never incremented | **Still open** (now spec-confirmed as a real deviation, not just a style nit — see §1) | not re-checked in code this pass, no reason to expect it changed |
-| A3 — no auth-retry on the WS RPC path | **Still open** | not re-checked in code this pass |
-| E1 — inbound resolution is pure-IP, no device-ID fallback | **Still open**, and now has a concrete precedent to model (see §3) | — |
-
-Nothing else re-verified this pass (D1–D3, C2–C4, G1 etc.) — treat the rest of the audit table as
-still accurate; it was a thorough point-in-time review 6 weeks ago and there's no branch activity
-in this area since.
+Findings and their status are kept only in the private network audit (`.claude/network-audit.md` in the bundle).
 
 ---
 
 ## 3. Comparison: openHAB binding vs. Home Assistant's `aioshelly`
 
-Moved to [`ha-inspiration.md` §10](ha-inspiration.md) (canonical home for actionable HA-derived
-comparison items — this file is background/spec research, not the comparison itself). Short
-version: HA's `aioshelly` independently validates three open audit findings (F1 TLS/WSS, A3
-WS-channel auth retry, E1 device-ID-based inbound resolution) by already shipping working
-solutions to all three, and confirms a fourth (D1, no inbound auth) is an accepted industry-wide
-tradeoff rather than an openHAB-specific gap.
+See [`ha-inspiration.md` §10](ha-inspiration.md).
 
 ---
 
@@ -137,10 +111,7 @@ the documented API/log stream genuinely can't surface — which hasn't come up.
 
 ## Do-Not-Repeat
 
-- Don't re-propose "add rate limiting / auth to the inbound WS endpoint" as a novel finding — it's
-  explicitly out of scope per the 2026-07-28 audit decision (D1/E3), and HA's own `WsServer` has
-  the identical property, reinforcing that this is an accepted industry-wide tradeoff for a
-  trusted-LAN deployment model, not an oversight.
+- Before proposing changes to the inbound WebSocket endpoint, read the decisions in the private network audit.
 - Don't research root/SSH/telnet access again without a concrete new lead — the 2026-09-10 pass
   found nothing beyond "physical UART + esptool + full firmware replacement," which is a dead end
   for binding-debugging purposes (see §4). If a real need comes up, it's almost certainly better

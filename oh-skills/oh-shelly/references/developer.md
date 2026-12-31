@@ -11,7 +11,7 @@
 
 ## Immutability
 
-- **Runtime configs** (`ShellyApiConfiguration`, `ShellyBindingRuntimeConfig`): all fields `private`, all access synchronized. `ShellyBindingRuntimeConfig` is mutated in-place via `update()` / `setHttpPort()` after `@Modified` callbacks. `ShellyApiConfiguration` exposes only getters externally; `realm` and `enableCoIOT` are updated via setters.
+- **Runtime configs** (`ShellyApiConfiguration`, `ShellyBindingRuntimeConfig`): all fields `private`, all access synchronized. `ShellyBindingRuntimeConfig` is mutated in-place via `update()` / `setHttpPort()` after `@Modified` callbacks. `ShellyApiConfiguration` exposes only getters externally; `realm`, `enableCoIOT` and credentials are updated via setters, the rest via `updateFromThingConfig()`.
 - **POJO configs** (`ShellyBindingConfiguration`, `ShellyThingConfiguration`): mutable, populated by the OH framework. Never stored as long-lived shared state.
 
 ## Thread Safety
@@ -86,7 +86,7 @@ directly; the inline-text XML rule applies to `config2.xml`, `device.xml`, `chan
 
 `find src/main/java -name "*.java" -exec wc -l {} + | sort -rn` on a clean checkout. Listed for token-budget
 awareness (a full read of the top 3 costs ~15-20K tokens combined) and as breakup candidates *if* a future
-session touches one of these heavily — per `change-binding.md §Maintenance Mode`, this is not a standing to-do, only
+session touches one of these heavily — per `oh-generic/references/change-binding.md §Maintenance Mode`, this is not a standing to-do, only
 incremental/touched-code cleanup, never a big-bang rewrite.
 
 | # | Class | LOC | Role | Breakup idea |
@@ -307,7 +307,7 @@ unused-field-vs-unused-assignment, stale `.class` files, `markdownlint` MD012) a
 
 → generic test pitfalls (`assertNotNull` after `gson.fromJson()`, class-level `@author` Javadoc in test classes,
 `RuntimeException` SAT violation, Mockito null warnings, `gh api` multiline body) are canonical in
-`oh-generic/references/topics/tests.md` §Test Conventions and `gh-tooling.md` §Tooling Notes.
+`oh-generic/references/topics/tests.md` §Test Conventions and `oh-generic/references/gh-tooling.md` §Tooling Notes.
 Shelly-specific below.
 
 - **`ShellyThingCreatorTest` has TWO separate providers** — never mix them: (1) `provideTestCasesForGetThingUIDReturnsThingUidAccordingToRuleset` → service-name tests, args `(serviceName, mode, expectedType)`, calls `getThingUID(serviceName, "", mode)`. (2) `provideTestCasesForGetThingUIDReturnsThingUidByDeviceType` → model-ID tests, args `(deviceType, mode, expectedType)`, calls `getThingUID("x-" + DEVICE_ID, deviceType, mode)`. New devices need one entry in each.
@@ -325,7 +325,7 @@ cd ~/Dev/openhab-5.4/git/openhab-addons/bundles/org.openhab.binding.shelly
 npx markdownlint-cli2 "**/*.md" "!**/target/**" --config ../../.github/markdownlint.yaml
 ```
 
-**README meter channel tables and `doc/PowerMeter.md` are no longer a pair (changed 2026-07-10).** `doc/PowerMeter.md` is meter-**facts**-only now (units/conversion, power-factor range, returned-energy behavior, device support matrix) — it has no channel IDs or migration notes. Channel-rename/migration/deprecated-channel handling lives in exactly one place: the README's `### Channel Migration and Deprecated Channels` section under `## Channels`. Do not scatter migration notes per-device-table or back into `PowerMeter.md`; add new rename rows to the single consolidated table instead.
+**Meter documentation lives only in the README** (`doc/PowerMeter.md` was removed with #21140). Channel renames, migration and deprecated channels belong in the README section `### Channel Migration and Deprecated Channels`; add rename rows to that one table, no notes per device table.
 
 ## Device Registration (Pure Registration PRs)
 

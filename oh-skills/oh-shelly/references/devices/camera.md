@@ -168,7 +168,7 @@ Out of scope: Shelly-app player controls (client side), AI detection/translation
 
 ## PR plan after first field test (2026-12-14, posted in issue #21865 comment 7707761858)
 
-- PR 2 (local only until #22788 is merged): snapshot/activity/zones + planned additions `vision.state`, `errors[]`, `sounds[]` → playSound options, night vision `light_threshold`/sensitivity, `osd.*`, `restart_required` after SetConfig.
+- PR 2 (fork only until #22788 is merged): snapshot/activity/zones + planned additions `vision.state`, `errors[]`, `sounds[]` → playSound options, night vision `light_threshold`/sensitivity, `osd.*`, `restart_required` after SetConfig.
 - PR 3 (live view/talk) + `video.*`, `onvif.*`. PR 4 (microSD media) + `media_ready`/`upload_*`. PR 5 AudioSink blocked. Separate PR: mDNS BACK-079/080.
 - Zone `config_changed` must not go to `onCameraZoneEvent` (it would reset the zone motion channel to OFF); it takes the common refresh path like `camera:0`.
 - Do-Not-Repeat (2026-12-14): "create PR 2" in a multi-step request was withdrawn by the user right after — the user keeps follow-up PRs local while the base PR is open. Before opening a dependent PR, confirm it should go public now.
@@ -178,13 +178,13 @@ Out of scope: Shelly-app player controls (client side), AI detection/translation
 
 ## Stacked branch workflow (user decision 2026-12-15)
 
-Stack: `main` ← `shelly_camera_pr1` (#22788) ← `shelly_camera_pr2` (local) ← `shelly_camera_pr3` (local). Development continues on the upper branches while PR 1 is in review; the user expects no major PR 1 review changes, PR 2/3 extend the existing structure, and accepts extra rebase effort if a bigger change comes.
+Stack: `main` ← `shelly_camera_pr1` (#22788) ← `shelly_camera_pr2` (fork, no PR) ← `shelly_camera_pr3` (fork, no PR). Development continues on the upper branches while PR 1 is in review; the user expects no major PR 1 review changes, PR 2/3 extend the existing structure, and accepts extra rebase effort if a bigger change comes.
 - Order is always bottom-up. Before each rebase tag the old tips (`cam-pr1-base`, `cam-pr2-base`, lightweight tags in the main repo).
 - Review change on PR 1: `git rebase --onto shelly_camera_pr1 cam-pr1-base shelly_camera_pr2`, then `git rebase --onto shelly_camera_pr2 cam-pr2-base shelly_camera_pr3` (or `git rebase --update-refs` from pr3 when pr3 contains pr2). Re-tag afterwards.
 - PR 1 merged (openHAB squash-merges): `git rebase --onto origin/main <final pr1 tip> shelly_camera_pr2` — drops PR 1's commits; then PR 2 becomes a normal PR against main. Same for PR 3 after PR 2 merges.
 - `rerere.enabled=true` globally (2026-12-15), so repeated conflict resolutions carry over through the stack.
 - Keep each PR's code in its own classes (PR 3: servlet + `ShellyComponentCameraStream`-style class), only one-line calls in shared files → fewer rebase conflicts.
-- Full build after every rebase of each branch; force-push only with `--force-with-lease=<branch>:<old sha>` (pr2/pr3 are local only until the PR below is merged — no PR before that, user decision 2026-12-14).
+- Full build after every rebase of each branch; force-push only with `--force-with-lease=<branch>:<old sha>` (pr2/pr3 stay fork-only until the PR below is merged — no PR before that, user decision 2026-12-14).
 - Test jar from the top branch (contains everything), keep only the top build in myfiles (`camerapr2`, later `camerapr3`).
 
 Current plan (posted in issue #21865, 7707761858): PR 1 basic+storage (#22788) · PR 2 snapshot/activity/zones (+ vision.state, errors[], sounds[], night-vision threshold, osd.*, restart_required) · PR 3 live view + talk (WebRTC proxy servlet → `Streamer.GetAnswer`, `webrtc-url` channels; + video.*, onvif.*) · PR 4 microSD media (+ media_ready/upload_*) · PR 5 AudioSink (blocked) · separate mDNS PR (BACK-079/080).

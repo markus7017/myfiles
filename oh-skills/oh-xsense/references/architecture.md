@@ -3,7 +3,7 @@
 <!-- KEYWORDS: thing types, channels, bridge model, handler design, discovery design, roadmap, phases, Scan button, getServices, ThingHandlerService, Eclipse debug, app.bndrun, openhab-distro -->
 
 Status 2026-12-29: `xsense-pr1` = account/home/station/smoke/water with `info#path`; `xsense_beta` adds the remaining thing types, SigV4/shadow control (safeMode, mute/muteAll), the X-Sense Manager and DEVELOPER.md (see `pr-plan.md`).
-Both are rebased onto 5.4 `main` locally. Live channel states (shadow polling or MQTT) are the next phase. `DEVELOPER.md` in the bundle root is the contributor entry point.
+Both are rebased onto 5.4 `main` locally. Live states, self test and temperature/humidity are on `xsense_beta`, not verified on real devices. `DEVELOPER.md` in the bundle root is the contributor entry point.
 
 Additional building blocks (beyond the phase-2 core):
 
@@ -78,7 +78,8 @@ at debug level. Labels: "X-Sense Home <name>", "X-Sense Base Station <name>", "X
 | `security` | `safeMode` (type `safe-mode`) | String (RW, Disarmed/Home/Away) | station | beta |
 
 Live states on beta since fork PR #26: alarm, CO level, battery, signal, contact, motion; `UNDEF` without a current report, sensor `OFFLINE` when reported as disconnected.
-Still planned: temperature/humidity (must be requested first), selfTest, mailNotice, keypad armed, strobe light.
+Self test and temperature/humidity are on beta too.
+Still planned: mailNotice, keypad armed, strobe light.
 Verified against `channels.xml` on `9973af5345`. Verify semantic tags against the 5.4 core vocabulary when adding them.
 
 **safeMode command path** (implemented 2026-07-12, unverified live): station handler →
@@ -96,10 +97,9 @@ directly); REFRESH clears the cache entry.
 
 1. **No AWS SDK for auth** — pure-Java Cognito SRP (BigInteger/HMAC). Keeps bundle lean.
 2. **Discovery phase is REST-only** — MQTT not needed to enumerate the tree.
-3. **MQTT/WSS shadows = next phase, committed** (real-time alarms matter for safety devices;
+3. **MQTT/WSS shadows** on beta, unverified live (real-time alarms matter for safety devices;
    5-min polling insufficient). Core MQTT transport unusable (no query string on WS path) →
-   embed `hivemq-mqtt-client` (queryString support) or AWS IoT device SDK
-   (worxlandroid precedent). Model already keeps `mqttServer`, `mqttRegion`, shadow names.
+   own HiveMQ client (`live/XSenseLiveConnection`). Model already keeps `mqttServer`, `mqttRegion`, shadow names.
 4. **Local**: optional MQTT output of the SBS50 to a LAN broker (`local-mqtt.md`); no local API for inventory, names or hierarchy.
    rtl_433 RF path documented in protocol.md (user-level alternative, not binding scope).
 5. Token handling: access token ~1 h; refresh via REFRESH_TOKEN_AUTH with
@@ -141,9 +141,9 @@ not guarantee the checked-out branch is actually on 5.4.0-SNAPSHOT).
 1. ✅ Skeleton (renamed `xsense`)
 2. ✅ Cloud discovery (account/home/station/sensor handlers + REST client + SRP + progressive discovery + path channel + unit tests)
 3. ✅ Security line thing types (listener/driveway/mailbox/door/motion/strobe/keypad) + station arm/disarm via shadow REST + pure-Java SigV4
-4. ▶ Live channel states (shadow polling or MQTT; SirDocBrown fork as possible base), test/light commands
-5. WiFi-direct devices, alarm history channels, thermo on-demand reporting, keypad key codes (407001–407005)
-6. Cameras (evaluate), local MQTT (`local-mqtt.md`, `pr-plan.md`)
+4. ✅ on beta, unverified live: live channel states (shadow polling + push), self test, temperature/humidity, local MQTT
+5. WiFi-direct devices, alarm history channels, keypad key codes (407001–407005)
+6. Cameras (evaluate)
 
 ## Open questions
 

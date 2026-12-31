@@ -1,14 +1,14 @@
 # PR and Issue Templates — Shelly Binding
 
-<!-- KEYWORDS: community forum, forum post, KB link, shelly-api-docs.shelly.cloud, mDNS prefix rule, PowerMeterDevices.md, how to verify on hardware, unreplied PR review comments, inline review thread, in_reply_to, gh pr view --comments, resuming a branch with an open PR -->
+<!-- KEYWORDS: community forum, forum post, KB link, shelly-api-docs.shelly.cloud, mDNS prefix rule, how to verify on hardware, unreplied PR review comments, inline review thread, in_reply_to, gh pr view --comments, resuming a branch with an open PR -->
 
-> **Generic PR/issue workflow** (templates, commit DCO rules, PR body rules, label workflow, breaking change format, scope discipline, `## Closing` format, "how to verify on hardware" guidance, `gh api` multiline tip) is canonical in [`oh-generic/references/git-workflow.md`](../../../oh-generic/references/git-workflow.md). This file contains **only** the Shelly-specific additions below.
+> **Generic PR/issue workflow** (templates, commit DCO rules, PR body rules, label workflow, breaking change format, scope discipline, `## Closing` format, "how to verify on hardware" guidance, `gh api` multiline tip) is canonical in [`oh-generic/references/git-workflow.md`](../../oh-generic/references/git-workflow.md). This file contains **only** the Shelly-specific additions below.
 
 ---
 
 ## Community Forum
 
-Main Shelly binding thread: https://community.openhab.org/t/shelly-binding/56862 (topic 169418 "RE: Shelly Binding" is a private message, never link or post there)
+Main Shelly binding thread: https://community.openhab.org/t/shelly-binding/56862 (topic 169418 is not public, never link or post there)
 
 Use for community testing announcements, breaking-change heads-up, and device request tracking.
 Link this in the PR/issue body when relevant (Shelly-specific — not part of the generic template).
@@ -104,5 +104,5 @@ The generic PR template's `[References — include where relevant]` block, for S
 
 - KB: `https://kb.shelly.cloud/…`
 - API: `https://shelly-api-docs.shelly.cloud/…`
-- See also: `doc/PowerMeterDevices.md` or other binding docs — keep in sync with `README.md` meter
+- See also: the files in `doc/` — keep in sync with `README.md` meter
   channel descriptions when either changes (see `developer.md` §Markdown Formatting Rules).

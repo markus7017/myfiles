@@ -77,4 +77,4 @@ PR split and mechanics: `pr-plan.md`.
 | `Jarnsen/ha-xsense-component_test` | Maintained HA client: `api/async_xsense.py`, `api/mapping.py`, `api/mqtt_helper.py`, `api/aws_signer.py` |
 | openHAB `worxlandroid`, `salus` | AWS IoT MQTT/WSS + SigV4 precedent |
 
-Other platforms and history endpoints: `references/related-projects.md`.
+Other platforms and history endpoints: `related-projects.md`.

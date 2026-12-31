@@ -38,8 +38,7 @@ additionally on `profile.isGen2` (`profile.isFlood && profile.isGen2`), since Ge
 | `control` | `reportHoldoff` | `CHANNEL_CONTROL_REPORT_HOLDOFF` | Number:Time (seconds) | Gen4 only, unconditional once `isFlood && isGen2` (unlike `alarmMode`, which is only pushed when non-empty — cable-unplugged state) |
 
 Flood has **no `sensors#mute` channel**, unlike Smoke (which keeps its pre-existing read-only
-`sensors#mute`). This was a deliberate 2026-07-28 redesign after review discussion (see
-`branches.md`'s `shelly_floodg4` entry) — the two devices share `ShellyComponents.updateSensors()`
+`sensors#mute`). This was a deliberate 2026-07-28 redesign after review discussion; the two devices share `ShellyComponents.updateSensors()`
 and `ShellyChannelDefinitions.createSensorChannels()`, branched on `profile.isSmoke` vs
 `profile.isFlood`.
 
@@ -88,4 +87,4 @@ The i18n `.properties` bundle silently overrides XML `<option>` text at runtime 
 text, regardless of `@text/` usage — so an improved XML `<option>` description with a stale
 `.properties` translation never reaches the UI. Keep `shelly.properties`'
 `floodAlarmMode.state.option.*` labels in sync with `device.xml` whenever either changes (bug
-found and fixed 2026-07-28, see `branches.md`).
+found and fixed 2026-07-28).

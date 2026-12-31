@@ -188,7 +188,7 @@ working doc, not permanent documentation.
 
 **Status update (2026-09-13): implementation has progressed well past this design sketch.** A
 substantial build exists on branch `shelly_vcomponents` (discovery, Boolean/Number/Text/Enum/Group/
-Button channels, commands, README, tests — not yet pushed to its latest state or opened as a PR) —
+Button channels, commands, README, tests; pushed, no PR yet) —
 see `devices/vcomponents.md` for current design/status and `branches.md` for push/PR/cleanup status.
 Tracking issue is **#19007** (original report) — #21206 below was closed as a duplicate in favor of
 it, don't file or link against #21206 going forward. The research below (component types, API
@@ -359,7 +359,8 @@ public void resetChannelsCreated() {
 `created: 2026-06-20` · `researched: 2026-06-20`
 
 **API model:** `ThePill` (Gen3) · components: System, WiFi, Cloud, Modbus, Pill, Input, Voltmeter, Switch, Temperature, Humidity, Serial, MbRtuClient, Script  
-**Status:** Very unique device — Modbus RTU gateway with integrated sensors. Has a proprietary `Pill` component type and `MbRtuClient` (Modbus RTU master). No existing thing type can cover this.  
+**Status (2026-12-30):** implemented on branch `shelly_pill` (#21874), no PR yet; the notes below are the original research.  
+**Device:** Modbus RTU gateway with integrated sensors. Has a proprietary `Pill` component type and `MbRtuClient` (Modbus RTU master). No existing thing type can cover this.  
 **Complexity:** High — requires `Pill` and `MbRtuClient` component support not present in the binding.  
 **mDNS service name:** ⚠️ unconfirmed — likely `thepill`  
 **API doc:** `docs/Devices/Gen3/ThePill.md`

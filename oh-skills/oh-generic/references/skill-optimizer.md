@@ -36,7 +36,7 @@ cd <myfiles> && git status --short          # only the intended oh-skills files 
 git add oh-skills && git commit -m "oh-<skill>: <what changed>" && git push
 ```
 
-`myfiles` is a **public** repo: never commit tokens or keys, real device MACs/IDs, GPS coordinates, private SSIDs, company data or private security notes (those live in the bundle's untracked `.claude/` folder). Allowed personal data: GitHub id, name, private email.
+`myfiles` is a **public** repo: never commit tokens or keys, real device MACs/IDs, GPS coordinates, private SSIDs, company data or private security notes (those live in the bundle's untracked `.claude/` folder). Allowed personal data: GitHub id and name; no email address.
 Commit only `oh-skills` paths with a topic message, not via `push.sh` (it stages everything and commits "updated"); verify with `git log -1 --stat`.
 
 ---
@@ -52,13 +52,13 @@ Before making any changes:
    - **Missing KEYWORDS headers:** files without a `<!-- KEYWORDS: ... -->` line
    - **Thin files:** files < 30 lines (candidate for merging)
    - **Overloaded files:** files > 400 lines (candidate for splitting)
-   - **Missing routes:** concepts used in the codebase not covered by any keyword row in `skill.md`
+   - **Missing routes:** concepts used in the codebase not covered by any keyword row in `SKILL.md`
 
 Report the analysis. **Wait for user confirmation before writing any changes.**
 
 ---
 
-## Phase 1 — skill.md Keyword Dispatch Table
+## Phase 1 — SKILL.md Keyword Dispatch Table
 
 SKILL.md loads in full on every activation, so it holds only: a quick-answer table, a keyword → file routing table, load bundles, and one-line cross-cutting rules.
 Everything else (incident narratives, worked examples, status tables) lives in reference files.
@@ -103,7 +103,7 @@ Add or update the `<!-- KEYWORDS: ... -->` header in every reference file as the
 
 - 15–30 keywords per file
 - Use exact class names, method names, constant names, and config keys that appear in the file
-- Same terms used in the `skill.md` routing table (consistency = fast lookup)
+- Same terms used in the `SKILL.md` routing table (consistency = fast lookup)
 - No generic terms ("information", "details", "overview")
 
 ---
@@ -154,7 +154,7 @@ Define 3–5 context bundles for the most common usage patterns:
 - A typical question is answerable in ≤ 1 file
 - Every reference file has a `<!-- KEYWORDS: -->` header
 - No information appears identically in more than 2 files
-- The `skill.md` quick-answer table covers ≥ 30% of typical questions without a file load
+- The `SKILL.md` quick-answer table covers ≥ 30% of typical questions without a file load
 - Every reference file is reachable from at least one routing row
 - No broken `file.md §Section` cross-references after moving content
 - Standard Layout holds; binding skills contain no generic rule copies and no references to other binding skills

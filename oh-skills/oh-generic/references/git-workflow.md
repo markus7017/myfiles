@@ -320,5 +320,5 @@ Once a PR is open, its description is a living document, not a one-time submissi
 - Keep the summary in sync with the current diff: scope, what changed, what it fixes — written for
   a reviewer arriving cold, not a running log of commits added since.
 - If the PR addresses a tracked issue, add a comment on the issue linking back
-  ("Addressed in PR #NNN") so the two stay discoverable from either direction.
-- See `git-workflow.md §Label Workflow` for the `PR pending` label rule (issue only, never the PR).
+  ("Just addressed in PR #NNN") so the two stay discoverable from either direction.
+- See §Label Workflow above for the `PR pending` label rule (issue only, never the PR).
