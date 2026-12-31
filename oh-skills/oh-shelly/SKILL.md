@@ -51,6 +51,7 @@ Run from the repo root (`~/Dev/openhab-5.4/git/openhab-addons`, 5.4.0-SNAPSHOT);
 | Virtual Components (`Virtual.Add`, `boolean:200`, `Button.Trigger`) | `devices/vcomponents.md` |
 | Camera / Window Camera, WebRTC/WHEP, RTSP, `CameraZone`, `Storage.List` | `devices/camera.md` |
 | The Pill, `Pill.SetConfig` | `devices/pill.md` |
+| Thing Actions, `@RuleAction`, `ShellyActions`, `getActions("shelly")`, Wall Display `Media.List` / `Media.Radio.ListFavourites` | `thing-actions.md` |
 | Nolu LED lights (Bars, Floor, Hexo, Mosaic, Trigon, Neonix, Ropix), `LedStrip` component, `ledstrip:0`, effects/palettes — not implemented | `devices/nolu.md` |
 | DALI, Zigbee, XMOD, Serial add-on — not implemented | `devices/unimplemented.md` |
 | model IDs, `SHELLYDT_*`, `THING_TYPE_SHELLY*`, mDNS names (quick lookup) | `devices/registry.md` |
