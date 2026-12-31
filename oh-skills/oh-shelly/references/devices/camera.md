@@ -71,7 +71,7 @@ Hardware: 1920x1080, 110°/70° FOV, B/W IR night vision, mic + speaker (two-way
   Phase 1 realistic: built-in sounds + volume as channels.
 - Microphone as audio source — only via RTSP/WebRTC audio track; no RPC to pull audio.
   Likely out of scope for phase 1; document it as reachable through the stream.
-- microSD media: `storage:0` status (present/active/free/size/errors), last media (`media_ready` → `Storage.List` url → `Image` channel or URL), capture/record commands; delete/format only as Thing actions, never channels.
+- microSD media: `storage:0` status (present/active/free/size/errors), last media (`media_ready` → `Storage.List` url → `Image` channel or URL), capture/record commands; delete only as Thing actions, never channels; format/eject are not planned.
 
 ## openHAB Framework Support & Prior Art (researched 2026-10-04)
 
@@ -88,7 +88,7 @@ Hardware: 1920x1080, 110°/70° FOV, B/W IR night vision, mic + speaker (two-way
 1. Basic device: thing type, arm/privacy/motion, streamer state, night vision, motion settings, LED, volume/mic mute/`playSound`, event trigger, RTSP URL properties (no credentials) + RTSP enable.
 2. Snapshot Image channel, activity log channels (last event type/zone/time/preview, optional history), zone channels.
 3. Live view + talk: SDP proxy servlet `/shelly/camera/<thingUID>/webrtc/<stream>` → `Streamer.GetAnswer`, `webrtc-url` channels.
-4. microSD: storage status, photo/record commands, `media_ready` latest media, Thing actions (list/delete/format/eject).
+4. microSD: storage status, photo/record commands, `media_ready` latest media, first Thing actions of the binding (playSound, listSounds, uploadSound, deleteSound, listMedia, deleteMedia, startRecording, stopRecording); they are the base for later Thing actions (`thing-actions.md`).
 5. AudioSink research — blocked on missing upload/play-URL RPC.
 
 Out of scope: Shelly-app player controls (client side), AI detection/translation and cloud recordings (cloud services), mic as `AudioSource`.
