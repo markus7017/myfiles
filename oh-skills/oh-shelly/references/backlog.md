@@ -647,3 +647,22 @@ channel did not exist in the Thing. Fixed in commit `0402a0d824`.
 ## Channel Definition & Wiring Audit Findings (2026-07-10)
 
 Moved to `backlog-channel-audit.md`.
+
+---
+
+## Model ID gap check against aioshelly (2026-12-31)
+
+Source: `home-assistant-libs/aioshelly` `const.py` (HEAD 2026-12-28) compared with `ShellyDevices.java`; tracked in issue #23162.
+
+| Model ID | Device | Action |
+|---|---|---|
+| `S3PL-00110CN` | Plug CN Gen3 | add → `shellyplusplugs` (user approved the ID from the API docs, KB has no page; BACK-002) |
+| `S4PL-00415US` | Power Strip 4 US Gen4 | add → `shellyplusstrip` (BLE `0x1862`) |
+| `SPSW-202XE12UL` | Pro 2 UL | add → `shellypro2` |
+| `S4SW-002X16EU` | Shelly 2 Gen4 (no PM) | decision: no matching Thing type |
+| `SPSH-002PE16EU` | Pro Dual Cover PM | needs `cover:1` support (only `cover:0` is read) |
+| `S4CC-0A1XX16EU0`, `S4CC-0D1XX1WW1`, `S4PB-00CU000002` | Fil Pilote, IR Controller, Cury | new functions, own concepts |
+| `S4NL-*` | Nolu | see `devices/nolu.md` |
+| `S3MX-0A`, `S3XT-0S` | X MOD1, X-C | third-party, not planned |
+
+Plug M US, Plug C Gen4, Plug S/UK/Outdoor Gen4, 3EM Gen4, EM63 Gen4, Shutter Gen4, I4DC Gen3 and H&T Gen4 are in neither aioshelly nor the KB index: wait for a `Shelly.GetDeviceInfo` capture.
