@@ -8,12 +8,13 @@ The binding can also arm and disarm the base station and mute alarms.
 
 The binding polls the X-Sense cloud over HTTPS, using the credentials of your X-Sense account, for the device inventory: homes, base stations and sensors with their names, models, rooms and the online state of the base stations.
 With every poll it also reads the state that each base station reports for its sensors: smoke/CO/heat/water alarm, CO level, door/motion state, battery and signal strength.
-Temperature and humidity and the states of the alarm listeners, driveway and mailbox alarms, strobe lights and keypads are not supported yet.
+Switching strobe lights is not supported yet.
 
-**Alarms are polled, not pushed.**
-An alarm is visible in openHAB only after the next poll, by default after up to 5 minutes, and only while the internet connection and the X-Sense cloud are available.
+**Alarms depend on the cloud.**
+With [Live Updates](#live-updates), which are enabled by default, the cloud passes state changes on as they happen; without them an alarm is visible in openHAB only after the next poll, by default after up to 5 minutes.
+Either way this only works while the internet connection and the X-Sense cloud are available.
 Use the binding for additional notifications and automations, never as a replacement for the acoustic alarm of the detectors or the notifications of the X-Sense app.
-A lower `refreshInterval` (at least 30 seconds) shortens the delay.
+A lower `refreshInterval` (at least 30 seconds) shortens the delay of polling.
 With [Local MQTT](#local-mqtt) smoke alarms are received from the base station without this delay and without the cloud.
 
 Things are organized as `account` → `home` → `station` → sensor, with any number of each.
@@ -32,12 +33,41 @@ Things are organized as `account` → `home` → `station` → sensor, with any 
 
 An SBS50 with firmware 1.7.1 or later can publish the states of its smoke detectors (`smoke` things) to an MQTT broker in your network.
 
-1. Set up an MQTT broker, e.g. Mosquitto.
-1. In the X-Sense app, open the settings of the base station, choose "Connect to Home Assistant" and enter the IP address, port and credentials of the broker.
-1. Enter the same broker in the `mqtt...` parameters of the [binding configuration](#binding-configuration).
+#### MQTT Setup
+
+1. Set up an MQTT broker in your network, e.g. Mosquitto, and create a user for the base stations and openHAB.
+   For Mosquitto:
+
+   ```text
+   # /etc/mosquitto/conf.d/xsense.conf
+   listener 1883
+   allow_anonymous false
+   password_file /etc/mosquitto/passwd
+   ```
+
+   Create the user with `mosquitto_passwd -c /etc/mosquitto/passwd xsense` and restart Mosquitto.
+   An existing broker, e.g. the one of the MQTT binding, can be used as well.
+1. In the X-Sense app, make sure the base station runs firmware 1.7.1 or later.
+1. In the X-Sense app, open the settings of the base station, choose "Connect to Home Assistant" and enter the broker:
+   its IPv4 address (host names are not accepted), port 1883, user name and password.
+   Repeat this for every base station.
+1. In openHAB, enter the same broker in the `mqtt...` parameters of the [binding configuration](#binding-configuration) (Settings → Add-on Settings → X-Sense Binding), or in `services/xsense.cfg`.
    The binding connects on its own; the MQTT binding and its things are not needed.
+1. Create the `smoke` things if they do not exist yet.
+   Only smoke detectors of existing things are subscribed.
+
+To check that the base station publishes, watch its topics, e.g. with `mosquitto_sub -h <broker> -u xsense -P <password> -v -t 'xsense/#' -t 'homeassistant/binary_sensor/#'`.
+`xsense/sbs50/SBS50<station serial>/availability` must show `online`, and every detector publishes topics with `SBS50<station serial>_<detector serial>` in their name.
+The base station repeats all states every 15 minutes.
+
+Troubleshooting:
+
+- The `account` thing shows "The local MQTT broker is not connected" while the binding can't connect: check host, port, user and password in the binding configuration.
+- No `xsense/...` topics: check the broker settings in the app and that the broker accepts connections from the network of the base station.
+- The topics of a detector are missing: the detector must be paired with the base station; as far as known, the base station does not publish water leak detectors.
 
 The base station itself connects without TLS, so use a broker in a trusted network.
+`mqttSecure` only applies to the connection of openHAB to the broker.
 All base stations must publish to this broker, it is used for all `account` things.
 The cloud account is still required, because it provides the devices.
 
@@ -91,24 +121,24 @@ binding.xsense:mqttPassword=secret
 
 ## Supported Things
 
-| Thing Type UID     | Type   | Description                                        |
-|--------------------|--------|----------------------------------------------------|
-| xsense:account     | Bridge | Represents your X-Sense account (cloud connection) |
-| xsense:home        | Bridge | A home (house) registered in the account           |
-| xsense:station     | Bridge | X-Sense SBS50 Base Station                         |
-| xsense:smoke       | Thing  | Smoke detector (e.g. XS01-M, XS0B-MR, XS0D-MR)     |
-| xsense:co          | Thing  | Carbon monoxide detector (e.g. XC01-M)             |
-| xsense:smokeco     | Thing  | Combined smoke/CO detector (e.g. SC07-MR, XP0A-MR) |
-| xsense:heat        | Thing  | Heat detector (e.g. XH02-M)                        |
-| xsense:water       | Thing  | Water leak detector (e.g. SWS51, SWS54)            |
-| xsense:thermohygro | Thing  | Thermo-hygrometer (e.g. STH51, STH0A, STH0B)       |
-| xsense:listener    | Thing  | Alarm listener (SAL51, SAL100)                     |
-| xsense:driveway    | Thing  | Driveway alarm (SDA51)                             |
-| xsense:mailbox     | Thing  | Mailbox alarm (SMA51, SMA11)                       |
-| xsense:door        | Thing  | Door/window sensor (SDS0A, SES01)                  |
-| xsense:motion      | Thing  | Motion sensor (SMS0A)                              |
-| xsense:strobe      | Thing  | Strobe light (SSL51)                               |
-| xsense:keypad      | Thing  | Security keypad (SKP0A)                            |
+| Thing Type UID     | Type   | Description                                                                |
+|--------------------|--------|----------------------------------------------------------------------------|
+| xsense:account     | Bridge | Represents your X-Sense account (cloud connection)                         |
+| xsense:home        | Bridge | A home (house) registered in the account                                   |
+| xsense:station     | Bridge | X-Sense SBS50 Base Station                                                 |
+| xsense:smoke       | Thing  | Smoke detector (e.g. XS01-M, XS0B-MR, XS0D-MR, XS0F-PMA, SD11-MR, SD19-MN) |
+| xsense:co          | Thing  | Carbon monoxide detector (e.g. XC01-M, XC0C-MR, XC0M-MR)                   |
+| xsense:smokeco     | Thing  | Combined smoke/CO detector (e.g. SC07-MR, XP0A-MR, SC01-MR, XP0H-MR)       |
+| xsense:heat        | Thing  | Heat detector (e.g. XH02-M)                                                |
+| xsense:water       | Thing  | Water leak detector (e.g. SWS51, SWS54, SWS0A)                             |
+| xsense:thermohygro | Thing  | Thermo-hygrometer (e.g. STH51, STH0A, STH0B)                               |
+| xsense:listener    | Thing  | Alarm listener (SAL51, SAL100)                                             |
+| xsense:driveway    | Thing  | Driveway alarm (SDA51)                                                     |
+| xsense:mailbox     | Thing  | Mailbox alarm (SMA51, SMA11, SMA0A)                                        |
+| xsense:door        | Thing  | Door/window sensor (SDS0A, SES01)                                          |
+| xsense:motion      | Thing  | Motion sensor (SMS0A)                                                      |
+| xsense:strobe      | Thing  | Strobe light (SSL51)                                                       |
+| xsense:keypad      | Thing  | Security keypad (SKP0A, SKP01)                                             |
 
 ## Discovery
 
@@ -119,14 +149,15 @@ Unsupported device models are logged on debug level, please report them so suppo
 
 ## Thing Configuration
 
-| Thing            | Name            | Type    | Description                                                   | Default         | Required | Advanced |
-|------------------|-----------------|---------|---------------------------------------------------------------|-----------------|----------|----------|
-| `account`        | email           | text    | Email address of your X-Sense account                         | N/A             | yes      | no       |
-| `account`        | password        | text    | Password of your X-Sense account                              | N/A             | yes      | no       |
-| `account`        | refreshInterval | integer | Interval in seconds for polling the device inventory (min 30) | binding default | no       | yes      |
-| `home`           | houseId         | text    | Identifier of the home in the X-Sense cloud                   | N/A             | yes      | no       |
-| `station`        | stationSn       | text    | Serial number of the base station                             | N/A             | yes      | no       |
-| all sensors      | deviceSn        | text    | Serial number of the sensor                                   | N/A             | yes      | no       |
+| Thing       | Name            | Type    | Description                                                             | Default         | Required | Advanced |
+|-------------|-----------------|---------|-------------------------------------------------------------------------|-----------------|----------|----------|
+| `account`   | email           | text    | Email address of your X-Sense account                                   | N/A             | yes      | no       |
+| `account`   | password        | text    | Password of your X-Sense account                                        | N/A             | yes      | no       |
+| `account`   | refreshInterval | integer | Interval in seconds for polling the device inventory (min 30)           | binding default | no       | yes      |
+| `account`   | liveUpdates     | boolean | Receive state changes as they happen, see [Live Updates](#live-updates) | true            | no       | no       |
+| `home`      | houseId         | text    | Identifier of the home in the X-Sense cloud                             | N/A             | yes      | no       |
+| `station`   | stationSn       | text    | Serial number of the base station                                       | N/A             | yes      | no       |
+| all sensors | deviceSn        | text    | Serial number of the sensor                                             | N/A             | yes      | no       |
 
 ### Full Example (`.things` file)
 
@@ -163,24 +194,31 @@ Example value of a sensor's `info#path` channel:
 The `account` value is the id of the `account` thing, not the email address.
 The thing status reflects the inventory: a home, base station or sensor that is removed in the X-Sense app goes `OFFLINE (GONE)`, and a base station that lost its cloud connection goes `OFFLINE (COMMUNICATION_ERROR)`.
 
-These channels depend on the thing type, where "sensors with states" are `smoke`, `co`, `smokeco`, `heat`, `water`, `door` and `motion`:
+These channels depend on the thing type, where "sensors with states" are `smoke`, `co`, `smokeco`, `heat`, `water`, `listener`, `driveway`, `mailbox`, `door`, `motion`, `keypad` and `thermohygro`:
 
-| Channel             | Thing Types           | Type                 | Read/Write | Description                                                              |
-|---------------------|-----------------------|----------------------|------------|--------------------------------------------------------------------------|
-| `device#battery`    | sensors with states   | Number               | R          | Battery level in percent (the sensors report four steps: 0, 33, 67, 100) |
-| `device#lowBattery` | sensors with states   | Switch               | R          | `ON` if the battery is low                                               |
-| `device#signal`     | sensors with states   | Number               | R          | RF signal strength between sensor and base station (0-3)                 |
-| `alarm#smoke`       | `smoke`               | Switch               | R          | `ON` during a smoke alarm                                                |
-| `alarm#co`          | `co`                  | Switch               | R          | `ON` during a carbon monoxide alarm                                      |
-| `alarm#alarm`       | `smokeco`             | Switch               | R          | `ON` during a smoke or CO alarm, the station does not report which one   |
-| `alarm#coPpm`       | `co`, `smokeco`       | Number:Dimensionless | R          | Carbon monoxide concentration in ppm                                     |
-| `alarm#heat`        | `heat`                | Switch               | R          | `ON` during a heat alarm                                                 |
-| `alarm#water`       | `water`               | Switch               | R          | `ON` while a water leak is detected                                      |
-| `sensor#contact`    | `door`                | Contact              | R          | `OPEN` if the door or window is open                                     |
-| `sensor#motion`     | `motion`              | Switch               | R          | `ON` while motion is detected                                            |
-| `security#safeMode` | `station`             | String               | R/W        | Security mode, see [Arming and Disarming](#arming-and-disarming)         |
-| `control#mute`      | sensors with an alarm | Switch               | W          | Mutes an active alarm, see [Muting Alarms](#muting-alarms)               |
-| `control#muteAll`   | `home`                | Switch               | W          | Mutes the active alarms of all sensors in the home                       |
+| Channel              | Thing Types                 | Type                 | Read/Write | Description                                                              |
+|----------------------|-----------------------------|----------------------|------------|--------------------------------------------------------------------------|
+| `device#battery`     | sensors with states         | Number               | R          | Battery level in percent (the sensors report four steps: 0, 33, 67, 100) |
+| `device#lowBattery`  | sensors with states         | Switch               | R          | `ON` if the battery is low                                               |
+| `device#signal`      | sensors with states         | Number               | R          | RF signal strength between sensor and base station (0-3)                 |
+| `alarm#smoke`        | `smoke`                     | Switch               | R          | `ON` during a smoke alarm                                                |
+| `alarm#co`           | `co`                        | Switch               | R          | `ON` during a carbon monoxide alarm                                      |
+| `alarm#alarm`        | `smokeco`                   | Switch               | R          | `ON` during a smoke or CO alarm, the station does not report which one   |
+| `alarm#alarm`        | `listener`                  | Switch               | R          | `ON` while the listener hears the alarm sound of another detector        |
+| `alarm#alarm`        | `driveway`, `mailbox`       | Switch               | R          | `ON` while the driveway or mailbox alarm reports a detection             |
+| `alarm#coPpm`        | `co`, `smokeco`             | Number:Dimensionless | R          | Carbon monoxide concentration in ppm                                     |
+| `alarm#heat`         | `heat`                      | Switch               | R          | `ON` during a heat alarm                                                 |
+| `alarm#water`        | `water`                     | Switch               | R          | `ON` while a water leak is detected                                      |
+| `sensor#contact`     | `door`                      | Contact              | R          | `OPEN` if the door or window is open                                     |
+| `sensor#motion`      | `motion`                    | Switch               | R          | `ON` while motion is detected                                            |
+| `sensor#armed`       | `keypad`                    | Switch               | R          | `ON` if the keypad reports the security system as armed                  |
+| `sensor#temperature` | `thermohygro`               | Number:Temperature   | R          | Temperature, see [Temperature and Humidity](#temperature-and-humidity)   |
+| `sensor#humidity`    | `thermohygro`               | Number:Dimensionless | R          | Relative humidity in percent                                             |
+| `security#safeMode`  | `station`                   | String               | R/W        | Security mode, see [Arming and Disarming](#arming-and-disarming)         |
+| `control#mute`       | sensors with an alarm       | Switch               | W          | Mutes an active alarm, see [Muting Alarms](#muting-alarms)               |
+| `control#muteAll`    | `home`                      | Switch               | W          | Mutes the active alarms of all sensors in the home                       |
+| `events#event`       | `home`                      | Trigger              | R          | Events of the home, see [Live Updates](#live-updates)                    |
+| `control#selfTest`   | see [Self Test](#self-test) | Switch               | W          | Starts the self test of the device                                       |
 
 ### Sensor States
 
@@ -204,6 +242,34 @@ Number               Kitchen_Battery "Battery Kitchen [%d %%]" { channel="xsense
 Number:Dimensionless Garage_CO       "CO Garage [%.0f ppm]"    { channel="xsense:co:myaccount:h1a2b3:sbs50:garage:alarm#coPpm", unit="ppm" }
 ```
 
+### Live Updates
+
+With `liveUpdates` enabled, the `account` thing keeps a connection to the AWS IoT endpoint of the X-Sense cloud for every home, as the X-Sense app does.
+It receives the state changes the base stations report and whether they are connected, so alarms and other states change without waiting for the next poll.
+Polling continues as a fallback with the configured `refreshInterval`.
+If the live connection is lost, the binding reconnects on its own; the thing status does not change, because polling still works.
+
+The `events#event` trigger channel of the `home` thing passes every event the cloud sends for the home with its unchanged JSON payload.
+The format of these events is not documented, so check the payloads in the event log before using them in rules:
+
+```java
+rule "X-Sense home event"
+when
+    Channel "xsense:home:myaccount:h1a2b3:events#event" triggered
+then
+    logInfo("xsense", "Event: " + receivedEvent)
+end
+```
+
+Live updates have not been verified with all models yet.
+
+### Temperature and Humidity
+
+Thermo-hygrometers (STH51, STH0A, STH0B) only report their values while they are requested, as the X-Sense app does while it shows them.
+With every poll the binding asks the base station to report them until the next poll, and reads them with the other states.
+The values are therefore as old as the `refreshInterval` at most.
+This has not been verified with real devices yet.
+
 ### Arming and Disarming
 
 Send one of these modes (case-insensitive) to the channel `security#safeMode` of the `station` thing:
@@ -214,7 +280,8 @@ Send one of these modes (case-insensitive) to the channel `security#safeMode` of
 | Home     | Perimeter protection (e.g. door/window sensors) is active |
 | Away     | Full protection including motion sensors is active        |
 
-The channel shows the new mode once the cloud confirms it, the binding polls right after sending the command.
+The channel shows the new mode only once the cloud confirms it, the binding polls right after sending the command.
+The linked item keeps the previous mode until then, also when the command is rejected.
 If the command fails, a warning is logged and the previous mode remains.
 Arming and muting are still experimental, please report failures.
 
@@ -228,13 +295,24 @@ items.getItem("Station_SafeMode").sendCommand("Away");
 
 ### Muting Alarms
 
-Send `ON` to `control#mute` to mute the active alarm of a `smoke`, `co`, `smokeco`, `heat`, `water`, `listener`, `driveway` or `mailbox` thing, or to `control#muteAll` of the `home` thing to mute all of them.
+Send `ON` to `control#mute` to mute the active alarm of a `smoke`, `co`, `smokeco`, `heat`, `water`, `listener`, `driveway` or `mailbox` thing.
+Send `ON` to `control#muteAll` of the `home` thing to mute the alarms of all devices in the home that can be muted, also of those without a thing.
+The SWS0A water leak detector can't be muted remotely, the X-Sense app doesn't offer it either.
 The cloud does not report whether an alarm is muted, so both channels return to `OFF` immediately.
 If the command fails, a warning is logged.
 
 ```java
 Switch Home_MuteAll "Mute All Alarms" { channel="xsense:home:myaccount:h1a2b3:control#muteAll" }
 ```
+
+### Self Test
+
+Send `ON` to `control#selfTest` to start the self test of a device, as the test button in the X-Sense app does.
+The device sounds its alarm briefly, so warn the people in the house before using it in a rule.
+The channel exists for `smoke`, `co`, `smokeco`, `heat`, `water`, `listener`, `keypad` and `thermohygro` things and returns to `OFF` immediately.
+It is supported for all models of these thing types except the SWS54 water leak detector and the SKP01 keypad; for those a warning is logged.
+The result is shown in the X-Sense app, the cloud does not report it.
+Like muting, the self test has not been verified with all models yet.
 
 ## X-Sense Manager
 
