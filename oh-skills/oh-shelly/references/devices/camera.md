@@ -89,7 +89,7 @@ Hardware: 1920x1080, 110°/70° FOV, B/W IR night vision, mic + speaker (two-way
 2. Snapshot Image channel, activity log channels (last event type/zone/time/preview, optional history), zone channels.
 3. Live view + talk: SDP proxy servlet `/shelly/camera/<thingUID>/webrtc/<stream>` → `Streamer.GetAnswer`, `webrtc-url` channels.
 4. Thing actions (base of the binding's Thing actions + camera actions: playSound, listSounds, uploadSound, deleteSound, listMedia, deleteMedia, startRecording, stopRecording; `thing-actions.md`).
-5. microSD channels: `storage#present/active/freeSpace/totalSize/error`, `storage#lastMedia/lastMediaUrl/lastMediaType/lastMediaTimestamp` (from `media_ready`), `camera#takePhoto`, `camera#recording`, upload events. Channel IDs are a proposal, not decided; open: does the device report a running recording?
+5. microSD channels: `storage#present/active/freeSpace/totalSize/error`, `storage#lastMedia/lastMediaUrl/lastMediaType/lastMediaTimestamp` (from `media_ready`), `camera#takePhoto`, `camera#recording`, upload events, camera errors (bad file system, card needs formatting), recording encryption status (`recording_encryption.configured`); NFS target (host/path) explicitly not planned. Estimate 725-895 lines incl. tests/OH-INF/README. Channel IDs are a proposal, not decided; open: does the device report a running recording?
 6. AudioSink research — blocked on missing upload/play-URL RPC.
 
 Out of scope: Shelly-app player controls (client side), AI detection/translation and cloud recordings (cloud services), mic as `AudioSource`.
