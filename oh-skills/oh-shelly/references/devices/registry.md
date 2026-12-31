@@ -179,7 +179,7 @@ Examples: `S3PL-00112EU` = Gen3 Plug S EU · `S3PL-30116EU` = Gen3 Plug PM 16A (
 **Prefix families:**
 - Gen2 Plus: `SNSW-`, `SNPL-`, `SNSN-`, `SNPM-`, `SNDM-`, `SNGW-`
 - Gen3: `S3SW-`, `S3PL-`, `S3SN-`, `S3PM-`, `S3DM-`, `S3EM-`, `S3GW-`
-- Gen4: `S4SW-`, `S4PL-`, `S4EM-`
+- Gen4: `S4SW-`, `S4PL-`, `S4EM-`; not yet in code: `S4NL-` (Nolu panels/floor), `S4IC-` (Nolu Neonix/Ropix kits), see `devices/nolu.md`
 - Pro: `SPSW-`, `SPCB-`, `SPEM-`, `SPDM-`, `SPDC-`
 - BLU: `SB??-` (SBBT, SBHT, SBDW, SBMO, SBDI, SBRC)
 

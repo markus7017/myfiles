@@ -16,6 +16,7 @@ to start from when picking one up.
 | Smoke | https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Smoke |
 
 Shelly Camera (Camera/CameraZone/Streamer/Storage) has its own design notes in `devices/camera.md`.
+Shelly Nolu LED lights (LedStrip component) have their own research notes in `devices/nolu.md`.
 
 Flood (`shellyplusflood`) IS implemented — see `devices/flood.md`; its component URL isn't repeated
 here.
