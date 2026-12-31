@@ -201,6 +201,8 @@ Replace `<binding-module>` with the Maven artifact ID (e.g. `org.openhab.binding
 - The full build lints **every** `.md` file inside the bundle directory, including untracked drafts (e.g. a `pr_draft_*.md` note); a violation there fails the whole build.
 - Use `-Dmarkdownlint.skip=true` only during development. Never for final PR commits touching `.md` files.
 
+- **SAT result:** read the module report `bundles/<module>/target/code-analysis/report.html` and the `[WARNING] ...java` lines of the build log. The root `target/summary_report.html` merges earlier runs through `target/merge.xml` and can show findings that no longer exist (2026-12-31).
+
 ## Common Pitfalls
 
 ### JDT / Compiler
