@@ -131,3 +131,26 @@ Sandbox note: the default `/bin/bash` here doesn't support `declare -A` (macOS b
 The auto-mode classifier denies hard resets.
 Commit the WIP state, branch it as `<branch>_wip`, `git switch --detach origin/main`, rebuild the commits one by one (`git checkout <wip> -- <file>` per fix), verify `git diff <wip> -- src/main` is empty, then `git branch -f <branch>`.
 Fold later fixes with `git commit --fixup=<sha>` + `GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash`, and build every commit in a scratch worktree (`mvn -o test`) to prove cherry-pickability.
+
+## Buildable Commit Series (pre-PR)
+
+When a local branch has grown organically and needs restructuring into a clean series before
+opening a PR:
+
+1. Back up the final tree in a throwaway branch.
+2. Before touching anything, check risk per file: `git show --stat --format="" <sha>` for each
+   existing commit shows which files it touches. Disjoint file sets across commits mean a
+   low-risk split (whole-file `git checkout` per stage); files shared across commits you want to
+   separate need hunk-level surgery instead (Edit the file by hand at each stage, verifying with
+   `git diff HEAD -- <path>` before committing) — know which situation you're in before starting.
+3. `git reset --hard` to the last shared/base commit.
+4. Re-stage each logical commit with `git checkout <historical-ref> -- <paths>` for untouched
+   files, or targeted `Edit` calls for files whose content must be split across multiple target
+   commits, building and running the full test suite after every stage (check the exit code,
+   don't just grep output).
+5. Verify the final tree is byte-identical to the backup (`git diff <backup> HEAD` empty) — any
+   surviving diff should be exactly the intentional changes made along the way (e.g. a comment
+   reworded mid-reorg), nothing else.
+
+Each commit should be independently buildable and carry its own tests — a reviewer bisecting the
+PR should never land on a broken intermediate state.

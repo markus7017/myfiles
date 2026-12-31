@@ -12,7 +12,7 @@ All paths below are relative to `references/`.
 ## Session Protocol (all binding skills)
 
 - **Start:** read only the binding skill's `SKILL.md` and this file, check `git log --oneline -5`, then load only the reference files the topic needs.
-- **After compaction:** also `git diff origin/main...HEAD --name-only`, and re-verify inherited "it builds" claims with a clean compile (`conventions.md §Build`).
+- **After compaction:** also `git diff origin/main...HEAD --name-only`, and re-verify inherited "it builds" claims with a clean compile (`topics/build.md §Build`).
 - **Resuming a branch with an open PR:** audit open review threads alongside the rebase (`gh-tooling.md §PR Comment Triage`).
 - **Skill growth:** after each session update the touched reference files and add Do-Not-Repeat entries for mistakes, following `skill-optimizer.md §Standard Layout`.
 - **Persist every skill change:** edit only the master in `myfiles/oh-skills`, then commit and push it (`skill-optimizer.md §Persisting Changes`).
@@ -43,34 +43,38 @@ All paths below are relative to `references/`.
 
 | Keywords | File |
 |---|---|
-| DCO, sign-off hook, Co-Authored-By | `conventions.md §Commits` |
-| `@NonNullByDefault`, `@Nullable`, boxed DTO fields, DTO = data only | `conventions.md §Null Safety` |
-| `updateChannel`, cache/dedup, null field write | `conventions.md §Channel Updates` |
-| i18n, Crowdin, `.properties` regeneration | `conventions.md §i18n`; Crowdin review workflow: `translations.md` |
-| `volatile`, `synchronized`, callback threads | `conventions.md §Thread Safety` |
-| `@Activate`/`@Deactivate`/`@Modified` | `conventions.md §OSGi Lifecycle` |
-| `getServices()`, `ThingHandlerService` component, raw `@text/` Inbox labels | `conventions.md §ThingHandlerService Registration` |
-| `ThingStatus`, `ThingStatusDetail`, `updateStatus(ThingStatusDetail, msg)` | `conventions.md §Thing Status` |
-| `BaseBridgeHandler`, `childHandlerInitialized`, `getBridge().getHandler()` | `conventions.md §Bridge Handlers` |
-| logging levels | `conventions.md §Logging Levels` |
-| `DateTimeType`, `QuantityType`, `HSBType`, `PointType` formatting | `conventions.md §DateTimeType & Value-Type Formatting` |
-| `ConfigStatusProvider` | `conventions.md §Config Status` |
-| code comments, Javadoc | `conventions.md §Code Comments` |
-| test conventions, Mockito null warnings | `conventions.md §Test Conventions` |
-| Spotless, markdownlint, Maven commands | `conventions.md §Build` |
-| JDT pitfalls: compound null guard, `Outer.@Nullable Inner`, ternary, unboxing, `{@link}` import; `switch` scope, Gson tree reader | `conventions.md §Common Pitfalls` |
-| `Dimmer` command types, `IncreaseDecreaseType`, percent to coarse scale | `conventions.md §Command Handling` |
-| servlet, whiteboard, manager page, jakarta, CSRF/same-origin, 303 | `conventions.md §HTTP Servlets / Manager Pages` |
-| runtime channel labels `<Name>: <Function>`, `withLabel` | `conventions.md §Dynamic Channel Labels` |
-| binding config, `addon.xml` config-description, `configurationPid` | `conventions.md §Binding-Level Configuration` |
-| brand spelling vs binding id | `conventions.md §Naming Consistency` |
-| semantic tags, config-description XSD `min`/`max` | `conventions.md §Channel Semantic Tags` |
+| DCO, sign-off hook, Co-Authored-By | `git-workflow.md §Commit Rules` |
+| `@NonNullByDefault`, `@Nullable`, boxed DTO fields, DTO = data only | `topics/null-safety.md §Null Safety` |
+| `updateChannel`, cache/dedup, null field write | `topics/channels.md §Channel Updates` |
+| i18n, Crowdin, `.properties` regeneration | `topics/channels.md §i18n`; Crowdin review workflow: `translations.md` |
+| `volatile`, `synchronized`, callback threads | `topics/lifecycle.md §Thread Safety` |
+| `@Activate`/`@Deactivate`/`@Modified` | `topics/lifecycle.md §OSGi Lifecycle` |
+| `getServices()`, `ThingHandlerService` component, raw `@text/` Inbox labels | `topics/lifecycle.md §ThingHandlerService Registration` |
+| `ThingStatus`, `ThingStatusDetail`, `updateStatus(ThingStatusDetail, msg)` | `topics/lifecycle.md §Thing Status` |
+| `BaseBridgeHandler`, `childHandlerInitialized`, `getBridge().getHandler()` | `topics/lifecycle.md §Bridge Handlers` |
+| logging levels | `topics/lifecycle.md §Logging Levels` |
+| `DateTimeType`, `QuantityType`, `HSBType`, `PointType` formatting | `topics/channels.md §DateTimeType & Value-Type Formatting` |
+| `ConfigStatusProvider` | `topics/channels.md §Config Status` |
+| code comments, Javadoc | `topics/code-style.md §Code Comments` |
+| test conventions, Mockito null warnings | `topics/tests.md §Test Conventions` |
+| Spotless, markdownlint, Maven commands | `topics/build.md §Build` |
+| JDT pitfalls: compound null guard, `Outer.@Nullable Inner`, ternary, unboxing, `{@link}` import; `switch` scope, Gson tree reader | `topics/null-safety.md §Common Pitfalls` |
+| `Dimmer` command types, `IncreaseDecreaseType`, percent to coarse scale | `topics/channels.md §Command Handling` |
+| servlet, whiteboard, manager page, jakarta, CSRF/same-origin, 303 | `topics/http.md §HTTP Servlets / Manager Pages` |
+| runtime channel labels `<Name>: <Function>`, `withLabel` | `topics/channels.md §Dynamic Channel Labels` |
+| binding config, `addon.xml` config-description, `configurationPid` | `topics/lifecycle.md §Binding-Level Configuration` |
+| brand spelling vs binding id | `topics/channels.md §Naming Consistency` |
+| semantic tags, config-description XSD `min`/`max` | `topics/channels.md §Channel Semantic Tags` |
 | commit message format, branch naming, issue/PR templates, PR body, tone, labels, `## Closing`, breaking changes, scope discipline, backport | `git-workflow.md` |
 | sequential multi-PR split, fold into originating commit, branch clean-up, reorg without `git reset --hard` | `git-history.md` |
 | review-thread triage, unreplied threads, in-thread reply, PR pre-flight, parallel PRs on the same method, issue body editing, `gh api` multiline body, heredoc commit message, classifier/RTK/git quirks | `gh-tooling.md` |
 | code review, severity, PR size → profile, review § index | `review/README.md` |
 | self-review before push / before "changes applied" | `review/self-review.md` |
-| new binding, definition of done, incremental refactor, buildable commit series, local jar deployment, keeping PR description current | `binding-lifecycle.md` §1–§7 |
+| new binding, skeleton, discovery decision | `new-binding.md` |
+| definition of done, incremental refactor | `change-binding.md` |
+| buildable commit series | `git-history.md §Buildable Commit Series` |
+| publish test jars, jar naming, jar README | `dev-builds.md §Publish Test Jars` |
+| keeping PR description current | `git-workflow.md §Keeping a PR Current` |
 | DEV jars for several openHAB lines, `-Dohc.version`, legacy 5.2.x/4.3 builds, Gson import range, jar manifest verify | `dev-builds.md` |
 | core `Units`/`QuantityType`/`MetricPrefix` signatures | `method-signatures.md` |
 | official openHAB doc URLs | `openhab-official-docs.md` |
@@ -84,9 +88,9 @@ All paths below are relative to `references/`.
 |---|---|
 | code review | `review/README.md` (dispatches profile + base files) |
 | commit / PR | `git-workflow.md` |
-| history rewrite before a PR | `git-history.md` + `binding-lifecycle.md §5` |
-| new binding | `binding-lifecycle.md §1-2` + `conventions.md` |
-| tests | `conventions.md §Test Conventions` + `§Common Pitfalls` |
+| history rewrite before a PR | `git-history.md` |
+| new binding | `new-binding.md` + `change-binding.md §Definition of Done` + `topics/{lifecycle,channels,null-safety}.md` |
+| tests | `topics/tests.md` + `topics/null-safety.md §Common Pitfalls` |
 
 ## Cross-Cutting Rules
 

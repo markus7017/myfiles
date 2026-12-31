@@ -80,7 +80,7 @@ See `api-gen2.md` §NotifyEvent Handling for the full switch and the general eve
 `Shelly2DeviceStatusResult.flood0`/`Shelly2GetConfigResult.flood0` are `@Nullable` too — extract to
 a local before null-checking (`Shelly2DeviceStatusFlood flood0 = result.flood0; if (flood0 !=
 null) {...}`), ECJ cannot narrow field reads inside a null-check block on the field itself. See
-`oh-generic/references/conventions.md` §Common Pitfalls for the generic version of this rule.
+`oh-generic/references/topics/null-safety.md` §Common Pitfalls for the generic version of this rule.
 
 ## i18n Gotcha — `floodAlarmMode` Option Labels
 

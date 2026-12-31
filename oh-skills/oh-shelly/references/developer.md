@@ -2,11 +2,11 @@
 
 <!-- KEYWORDS: updateChannel, ShellyChannelCache, ShellyChannelDefinitions, ShellyUtils, @NonNullByDefault, @Nullable, getBool, getDouble, getString, getInteger, ShellyApiException, handleApiException, refreshStatus, volatile, synchronized, ShellyThingConfiguration, thingName, build, CI, SAT, Spotless, Maven, tests, Javadoc, @author, i18n shelly.properties, createChannel, chIndexed, grseq, chseq, label digit suffix, system:battery-level, system:low-battery, second power source, batteryLevel2, lowBattery2, label collision, Dimmer command completeness, IncreaseDecreaseType, OnOffType volume, Math.round percent RPC scale, buildBluApi mock construction pattern, Shelly2ApiRpc instance method test, switch block scope, Gson fromJson leniency, never write 0 for null -->
 
-> **Generic conventions** (@NonNullByDefault, @Nullable, volatile/synchronized, OSGi lifecycle, updateChannel, i18n, test naming, Spotless, JDT pitfalls) are canonical in [`oh-generic/references/conventions.md`](../../../oh-generic/references/conventions.md). Sections below cover Shelly-specific patterns and ShellyUtils accessors.
+> **Generic conventions** (@NonNullByDefault, @Nullable, volatile/synchronized, OSGi lifecycle, updateChannel, i18n, test naming, Spotless, JDT pitfalls) are canonical in [`oh-generic/references/topics/`](../../oh-generic/references/topics/). Sections below cover Shelly-specific patterns and ShellyUtils accessors.
 
 ## Null Safety
 
-→ generic rule in `oh-generic/references/conventions.md` §Null Safety. Shelly-specific accessors:
+→ generic rule in `oh-generic/references/topics/null-safety.md` §Null Safety. Shelly-specific accessors:
 `ShellyUtils.getBool()`, `getDouble()`, `getString()`, `getInteger()`.
 
 ## Immutability
@@ -16,7 +16,7 @@
 
 ## Thread Safety
 
-→ generic rule in `oh-generic/references/conventions.md` §Thread Safety. Shelly-specific: `ShellyThingTable` guards all map access with `synchronized (this)`; both runtime configs are `synchronized` on `this` and held `volatile` in `ShellyHandlerFactory`/`ShellyBaseHandler`.
+→ generic rule in `oh-generic/references/topics/lifecycle.md` §Thread Safety. Shelly-specific: `ShellyThingTable` guards all map access with `synchronized (this)`; both runtime configs are `synchronized` on `this` and held `volatile` in `ShellyHandlerFactory`/`ShellyBaseHandler`.
 
 ## New DTO Classes
 
@@ -30,7 +30,7 @@ New Gen2 status/RPC DTO classes go in `org.openhab.binding.shelly.internal.api2.
 
 ## Channel Updates
 
-→ generic rule in `oh-generic/references/conventions.md` §Channel Updates. Shelly-specific: use
+→ generic rule in `oh-generic/references/topics/channels.md` §Channel Updates. Shelly-specific: use
 `handler.updateChannel(group, channel, state)`, which routes through `ShellyChannelCache`. Never
 write `0` when a source field is `null` — that publishes a false reading instead of leaving the
 channel unset (see `devices/addon.md` §Do-Not-Repeat for the battery `value` null-guard precedent).
@@ -43,7 +43,7 @@ channel unset (see `devices/addon.md` §Do-Not-Repeat for the battery `value` nu
 
 ## i18n
 
-→ generic rule in `oh-generic/references/conventions.md` §i18n (never edit non-EN `.properties`,
+→ generic rule in `oh-generic/references/topics/channels.md` §i18n (never edit non-EN `.properties`,
 inline XML text not `@text/...`). Shelly-specific: only `shelly.properties` (English) is edited
 directly; the inline-text XML rule applies to `config2.xml`, `device.xml`, `channels.xml`,
 `shellyBlu.xml`, and thing-type XMLs (confirmed by jlaur, PR #19893).
@@ -86,7 +86,7 @@ directly; the inline-text XML rule applies to `config2.xml`, `device.xml`, `chan
 
 `find src/main/java -name "*.java" -exec wc -l {} + | sort -rn` on a clean checkout. Listed for token-budget
 awareness (a full read of the top 3 costs ~15-20K tokens combined) and as breakup candidates *if* a future
-session touches one of these heavily — per `binding-lifecycle.md §4`, this is not a standing to-do, only
+session touches one of these heavily — per `change-binding.md §Maintenance Mode`, this is not a standing to-do, only
 incremental/touched-code cleanup, never a big-bang rewrite.
 
 | # | Class | LOC | Role | Breakup idea |
@@ -150,7 +150,7 @@ identically-labeled channels in the UI/"Add Equipment to Model" flow.
 
 ## Dimmer-Backed Channel Command Completeness
 
-Generic rule (all three `Dimmer` command types, `Math.round` for coarse scales) → `oh-generic/references/conventions.md §Command Handling`.
+Generic rule (all three `Dimmer` command types, `Math.round` for coarse scales) → `oh-generic/references/topics/channels.md §Command Handling`.
 Reference implementation: `handleBrightness()` in `ShellyRelayHandler.java` (`OnOffType` → full scale, `IncreaseDecreaseType` reads `getChannelValue(group, channel)` and steps by `DIM_STEPSIZE`).
 Found missing on `media#volume` (Wall Display, RPC range 0–10), 2026-08-01.
 
@@ -195,11 +195,11 @@ rather than calling `initialize()`, which would need a real `WebSocketClient`).
 
 ## Java Gotchas
 
-- **BTHome repeated object ids:** `BTHomeDecoder.addValue()` accumulates arrays only for the `ARRAY_CAPABLE_NAMES` allow-list; any other repeated id overwrites (last reading wins), because merging a `JsonArray` onto a scalar DTO field throws (Gson rule in `oh-generic/references/conventions.md §Common Pitfalls`).
+- **BTHome repeated object ids:** `BTHomeDecoder.addValue()` accumulates arrays only for the `ARRAY_CAPABLE_NAMES` allow-list; any other repeated id overwrites (last reading wins), because merging a `JsonArray` onto a scalar DTO field throws (Gson rule in `oh-generic/references/topics/null-safety.md §Common Pitfalls`).
 
 ## Build Commands
 
-→ generic commands in `oh-generic/references/conventions.md` §Build. Shelly-specific extras:
+→ generic commands in `oh-generic/references/topics/build.md` §Build. Shelly-specific extras:
 
 ```bash
 # Run a single test class
@@ -216,7 +216,7 @@ Always run from the repo root (`/Users/mmichels/Dev/openhab-5.2/git/openhab-addo
 
 ## Formatting
 
-→ generic rules in `oh-generic/references/conventions.md` §Formatting Rules.
+→ generic rules in `oh-generic/references/topics/build.md` §Formatting Rules.
 
 ## Test Patterns
 
@@ -243,10 +243,10 @@ Always run from the repo root (`/Users/mmichels/Dev/openhab-5.2/git/openhab-addo
 
 ### Test Method Naming
 
-→ generic camelCase rule in `oh-generic/references/conventions.md` §Test Conventions. Follow the
+→ generic camelCase rule in `oh-generic/references/topics/tests.md` §Test Conventions. Follow the
 pattern of the existing `ShellyDeviceProfileTest`: `subjectExpectedBehavior()` (e.g. `floodDeviceProfile`, `updateFromStatusHasRelays`).
 
-**`StubApiClient`:** Subclass of `Shelly2ApiClient` that overrides `apiRequest()` to return fixed DTOs — no HTTP, no WebSocket needed. (Generic stub/unchecked-cast warning rule → `oh-generic/references/conventions.md` §Test Conventions.)
+**`StubApiClient`:** Subclass of `Shelly2ApiClient` that overrides `apiRequest()` to return fixed DTOs — no HTTP, no WebSocket needed. (Generic stub/unchecked-cast warning rule → `oh-generic/references/topics/tests.md` §Test Conventions.)
 
 **Config tests:** Construct via `ShellyBindingConfiguration.fromProperties(Map.of(...))` + `new ShellyBindingRuntimeConfig(raw, nullNas())`. No I/O.
 
@@ -271,7 +271,7 @@ Steps beyond the standard "Adding a New Device" checklist:
 
 ## Channel Semantic Tags
 
-→ generic tag vocabulary in `oh-generic/references/conventions.md` §Channel Semantic Tags.
+→ generic tag vocabulary in `oh-generic/references/topics/channels.md` §Channel Semantic Tags.
 Shelly-specific: wind direction uses `<tag>Wind</tag>` (property) + `<category>wind</category>` —
 do NOT use `Angle`, it is not in the vocabulary.
 
@@ -289,7 +289,7 @@ do NOT use `Angle`, it is not in the vocabulary.
 → generic JDT/compiler pitfalls (compound-condition field guard, qualified nested-type `@Nullable`,
 ternary null-flow, `@Nullable Integer` auto-unboxing, Javadoc `{@link}` import false-positive,
 unused-field-vs-unused-assignment, stale `.class` files, `markdownlint` MD012) are canonical in
-`oh-generic/references/conventions.md` §Common Pitfalls. Shelly-specific below.
+`oh-generic/references/topics/null-safety.md` §Common Pitfalls. Shelly-specific below.
 
 - **When to add Javadoc:** Add a Javadoc comment on any public method where the *why* or the *non-obvious invariants* are not clear from the signature alone. Good candidates: channel-creation methods (document the data-driven gating pattern and which generation applies), profile-init methods (document the ordering invariants), static maps with invariants (`THING_TYPE_CAP_NUM_METERS` — document the relay-count fallback consequence). One-liner getters and setters do not need Javadoc.
 - **Sensor config channel guards:** When a device has both an optional String config field and a numeric config field, use separate guards for each — never gate both on `!stringField.isEmpty()`. Example: `alarmMode` is empty when cable is unplugged; `reportHoldoff` is always valid (see `devices/flood.md` for the full Flood-specific channel/config picture this pattern is drawn from). Correct pattern:
@@ -307,7 +307,7 @@ unused-field-vs-unused-assignment, stale `.class` files, `markdownlint` MD012) a
 
 → generic test pitfalls (`assertNotNull` after `gson.fromJson()`, no Javadoc in test classes,
 `RuntimeException` SAT violation, Mockito null warnings, `gh api` multiline body) are canonical in
-`oh-generic/references/conventions.md` §Test Conventions and `gh-tooling.md` §Tooling Notes.
+`oh-generic/references/topics/tests.md` §Test Conventions and `gh-tooling.md` §Tooling Notes.
 Shelly-specific below.
 
 - **`ShellyThingCreatorTest` has TWO separate providers** — never mix them: (1) `provideTestCasesForGetThingUIDReturnsThingUidAccordingToRuleset` → service-name tests, args `(serviceName, mode, expectedType)`, calls `getThingUID(serviceName, "", mode)`. (2) `provideTestCasesForGetThingUIDReturnsThingUidByDeviceType` → model-ID tests, args `(deviceType, mode, expectedType)`, calls `getThingUID("x-" + DEVICE_ID, deviceType, mode)`. New devices need one entry in each.
@@ -315,7 +315,7 @@ Shelly-specific below.
 ## Markdown Formatting Rules
 
 → generic markdownlint rules (MD012, MD056, `-Dmarkdownlint.skip=true` gate) are canonical in
-`oh-generic/references/conventions.md` §Formatting Rules. Shelly-specific below.
+`oh-generic/references/topics/build.md` §Formatting Rules. Shelly-specific below.
 
 **Exclusions file:** `bundles/org.openhab.binding.shelly/.markdownlint-cli2.yaml`
 

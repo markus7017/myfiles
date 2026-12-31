@@ -12,14 +12,14 @@ re-deriving which page covers what. Researched 2026-07-30.
 
 | Page | Anchor content | Landed in |
 |---|---|---|
-| `concepts/things.html#status-transitions` | `ThingStatus` enum + valid transitions | `conventions.md §Thing Status` |
-| `concepts/things.html#status-details` | `ThingStatusDetail` catalog per status | `conventions.md §Thing Status` |
-| `developer/bindings/#bridge-handler-implementation` | Bridge/child lifecycle ordering, `childHandlerInitialized`/`childHandlerDisposed` | `conventions.md §Bridge Handlers` |
-| `concepts/items.html#datetimetype` | `DateTimeType` parse precedence, timezone literal semantics | `conventions.md §DateTimeType & Value-Type Formatting` |
-| `concepts/items.html#state-and-command-type-formatting` | `PercentType`/`QuantityType`/`HSBType`/`PointType` internal formatting (NOT channel state-description `%s`/`%unit%` syntax — that's a different page, not yet found) | `conventions.md §DateTimeType & Value-Type Formatting` |
-| `developer/bindings/#config-status-provider` / `#providing-the-configuration-status` | `ConfigStatusProvider` SPI — flagged as possibly legacy/2.x-era, not confirmed still standard | `conventions.md §Config Status` |
-| `v32.openhab.org/docs/developer/guidelines.html` | Logging level guidance, connection-drop-not-warn rule, Spotless indent specifics, package/directory layout | `conventions.md §Logging Levels`; layout/indent details not yet transcribed, re-fetch if needed |
-| `developer/#develop-a-new-binding` | Skeleton script invocation, Java 21 JDK requirement (conflicts with v32 page's "Java 11" — version drift, current site wins) | not yet transcribed — see `binding-lifecycle.md §1` for binding creation, cross-check JDK version there next time it's touched |
+| `concepts/things.html#status-transitions` | `ThingStatus` enum + valid transitions | `topics/lifecycle.md §Thing Status` |
+| `concepts/things.html#status-details` | `ThingStatusDetail` catalog per status | `topics/lifecycle.md §Thing Status` |
+| `developer/bindings/#bridge-handler-implementation` | Bridge/child lifecycle ordering, `childHandlerInitialized`/`childHandlerDisposed` | `topics/lifecycle.md §Bridge Handlers` |
+| `concepts/items.html#datetimetype` | `DateTimeType` parse precedence, timezone literal semantics | `topics/channels.md §DateTimeType & Value-Type Formatting` |
+| `concepts/items.html#state-and-command-type-formatting` | `PercentType`/`QuantityType`/`HSBType`/`PointType` internal formatting (NOT channel state-description `%s`/`%unit%` syntax — that's a different page, not yet found) | `topics/channels.md §DateTimeType & Value-Type Formatting` |
+| `developer/bindings/#config-status-provider` / `#providing-the-configuration-status` | `ConfigStatusProvider` SPI — flagged as possibly legacy/2.x-era, not confirmed still standard | `topics/channels.md §Config Status` |
+| `v32.openhab.org/docs/developer/guidelines.html` | Logging level guidance, connection-drop-not-warn rule, Spotless indent specifics, package/directory layout | `topics/lifecycle.md §Logging Levels`; layout/indent details not yet transcribed, re-fetch if needed |
+| `developer/#develop-a-new-binding` | Skeleton script invocation, Java 21 JDK requirement (conflicts with v32 page's "Java 11" — version drift, current site wins) | not yet transcribed — see `new-binding.md §Creating a New Binding` for binding creation, cross-check JDK version there next time it's touched |
 | `contributing.html#the-repositories` | Repo map: openhab-core/openhab-addons/openhab-distro/openhab-webui + separate repos for Zigbee/Z-Wave/Cloud/Alexa/Google/mobile | not yet transcribed to a canonical file — low priority, mostly orientation info |
 | `contributing.html#contribution-guidelines` / `#conventions` (near-duplicate anchors, same content) | Branch naming `XXX-something` (issue number), commit message format (imperative ≤50-char summary), `Closes #XXX` auto-close, DCO exception for spelling/single-line doc fixes | `git-workflow.md §Commit Rules` |
 | `contributing.html#create-issues` | File significant work as an issue first; check duplicates; "+1" instead of a duplicate issue | `git-workflow.md` (note before §Feature Issue Template) |
@@ -33,7 +33,7 @@ re-deriving which page covers what. Researched 2026-07-30.
 - `thing-xml` page (actual XML thing-type description conventions) not yet fetched — needed if
   auditing/writing `*.xml` thing-type definitions beyond what `oh-shelly`/`oh-xsense` already know
   from direct device work.
-- Repo map (`contributing.html#the-repositories`) is orientation-only; add to `binding-lifecycle.md`
+- Repo map (`contributing.html#the-repositories`) is orientation-only; add to `new-binding.md`
   only if a session actually needs to explain repo boundaries to a new contributor.
 - JDK version requirement conflict (v32 page says 11, current `developer/#develop-a-new-binding`
   says 21) — current site is authoritative; note this if any file states a specific JDK version.

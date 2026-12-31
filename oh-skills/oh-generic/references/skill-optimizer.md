@@ -90,7 +90,7 @@ Where a topic is authoritative; prefer stating this in the canonical file's own 
 ```markdown
 | Information | Canonical File | Do NOT also look in |
 |---|---|---|
-| DCO commit rules | `git-workflow.md §Commit Rules` | `conventions.md` |
+| DCO commit rules | `git-workflow.md §Commit Rules` | `topics/*.md` |
 ```
 
 ---
@@ -129,7 +129,7 @@ A responsibility table, if wanted, goes into a reference file or README, not SKI
 ```markdown
 | File | Canonical For | Links To |
 |---|---|---|
-| `conventions.md` | Null safety, thread safety, channel update pattern | `git-workflow.md` |
+| `topics/*.md` | Null safety, thread safety, channel update pattern | `git-workflow.md` |
 ```
 
 ---
@@ -142,7 +142,7 @@ Define 3–5 context bundles for the most common usage patterns:
 | Context | Load These Files |
 |---|---|
 | Code review (any PR) | `review/README.md` + profile + `openhab-base.md` (+ `patterns-*.md` per README) + `binding-ci-checks.md` |
-| PR commit work | `git-workflow.md` + `conventions.md §Commits` |
+| PR commit work | `git-workflow.md` + `git-workflow.md §Commit Rules` |
 ```
 
 ---

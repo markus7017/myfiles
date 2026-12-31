@@ -4,7 +4,7 @@
 
 Binding-agnostic recipe for test jars that run on more than one openHAB runtime line.
 Binding-specific legacy patches (e.g. reverting a Jakarta migration) live in the binding skill's `dev-builds.md`.
-Naming, myfiles folder and `push.sh` hand-off → `binding-lifecycle.md §6`.
+Naming, myfiles folder and `push.sh` hand-off → `dev-builds.md §Publish Test Jars`.
 
 ## Lines
 
@@ -72,3 +72,47 @@ Jars for 5.2.x and 4.3 must show `javax.servlet` and Jetty `[9.4,10)` (if the bu
 ## Cleanup
 
 `git worktree remove --force $SP/wt`.
+
+## Publish Test Jars
+
+After a meaningful round of changes, copy the built JAR to a per-binding folder outside the repo
+for manual testing on real hardware, named to distinguish builds:
+
+```text
+~/Dev/myfiles/<binding-short-name>/org.openhab.binding.<bindingId>-<ohVersion>-<buildLabel>.jar
+```
+
+**`buildLabel` comes from the branch name**, not a commit hash and not a timestamp: branches
+follow the pattern `<bindingId>_<buildLabel>` (e.g. `shelly_extmeters`, `xsense_beta`), so the
+label is the branch name with the `<bindingId>_` prefix stripped (`extmeters`, `beta`). Reuse the
+same label across a whole branch's builds — it should read as a changelog entry per branch when
+listing the directory, e.g. `org.openhab.binding.xsense-5.4.0-SNAPSHOT-beta.jar`. Only fall back to
+an ad-hoc descriptive label (`initial`, `discovery2`) if the branch name doesn't follow that
+pattern.
+
+After copying the JAR, run `~/Dev/myfiles/push.sh` to commit and push the `myfiles` build-artifact
+repo — this is the standard hand-off step so builds are available outside the dev machine, the
+same as the existing shelly workflow. Check `git status --short` first to confirm only the
+intended files are touched — `push.sh`'s `git stage *` is a shell glob and does **not** match
+deleted files, so a removed file needs an explicit `git rm --cached <file>` first or the deletion
+silently stays uncommitted.
+
+**Two separate README files, do not conflate them:**
+
+- `~/Dev/myfiles/<binding-short-name>/README-<buildLabel>.md` (HYPHEN) — a **plain snapshot copy**
+  of the binding's real `README.md` at the time of that build (`cp README.md README-<buildLabel>.md`),
+  co-located with the jar. It is not a changelog and gets no added content — it exists purely so an
+  older build's docs stay retrievable after `README.md` is overwritten by a newer build's copy.
+- `~/Dev/myfiles/<binding-short-name>/READMEbeta.md` (no hyphen) — a generic, timeless "how to
+  install/update/troubleshoot a DEV build" guide, structured as: intro/disclaimer, supported
+  versions & downloads table (one row per still-relevant openHAB version, pointing at the current
+  jar), install/update/troubleshooting/logging/reporting sections. Keep build-specific narrative
+  ("what changed in this build", issue numbers being fixed) **out** of this file — at most a short
+  parenthetical next to the download link. A per-build changelog does not belong in either file;
+  the commit message and the GitHub issue/PR comment are the record of what changed.
+
+This workflow is binding-agnostic, not shelly-specific — first applied outside `shelly` on
+2026-08-02 for `mqtt` (fix for #21210/#20288, branch `mqtt_fix_rollershutter_formatbeforepublish`,
+buildLabel `fixrollershutter`). An initial pass got it wrong by adding a "what's in this build"
+section directly into `READMEbeta.md` and skipping `README-<buildLabel>.md` entirely — corrected
+by moving build-specific content out and adding the missing snapshot copy, per the rules above.

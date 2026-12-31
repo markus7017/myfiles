@@ -38,7 +38,7 @@ Section numbers are global across the three files.
 - Every field that may be null is annotated `@Nullable`.
 - No direct dereference of a `@Nullable` field without a null check.
 - Boxed DTO fields (`Boolean`, `Double`, `Integer`) must never be auto-unboxed before checking for null.
-- Compound conditions guard mutable fields with locals — see `conventions.md §Common Pitfalls`.
+- Compound conditions guard mutable fields with locals — see `topics/null-safety.md §Common Pitfalls`.
 - Ternary expressions on nullable types extracted to locals before use.
 - Qualified nested-type `@Nullable` placed before the simple name, not before the qualifier.
 

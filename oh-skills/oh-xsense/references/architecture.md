@@ -63,7 +63,7 @@ Background discovery enabled; also triggered by manual scan (`startScan` → `re
 bridge handler ALSO overrides `getServices()` returning the service class — without it there is
 no Scan button in Main UI and no background discovery at all. `XSenseAccountHandler.getServices()`
 returns `List.of(XSenseCloudDiscoveryService.class)`.
-**Gotcha (fixed 2026-12-30):** the component must be registered as `service = XSenseCloudDiscoveryService.class`, see `oh-generic` → `conventions.md §ThingHandlerService Registration`; otherwise the Inbox shows raw `@text/…` labels.
+**Gotcha (fixed 2026-12-30):** the component must be registered as `service = XSenseCloudDiscoveryService.class`, see `oh-generic` → `topics/lifecycle.md §ThingHandlerService Registration`; otherwise the Inbox shows raw `@text/…` labels.
 Inbox requires parents to exist: homes appear when account is online → stations after their home
 thing is added → sensors after their station thing is added. Unsupported device models are logged
 at debug level. Labels: "X-Sense Home <name>", "X-Sense Base Station <name>", "X-Sense <model> <name>".

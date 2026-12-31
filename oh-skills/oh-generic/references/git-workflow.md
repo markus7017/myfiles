@@ -313,3 +313,12 @@ branch for a while and were only caught because a reviewer explicitly complained
 risk from scope creep; the audit above would have caught it right after the rebase, before anyone
 had to point it out.
 
+## Keeping a PR Current
+
+Once a PR is open, its description is a living document, not a one-time submission:
+
+- Keep the summary in sync with the current diff: scope, what changed, what it fixes — written for
+  a reviewer arriving cold, not a running log of commits added since.
+- If the PR addresses a tracked issue, add a comment on the issue linking back
+  ("Addressed in PR #NNN") so the two stay discoverable from either direction.
+- See `git-workflow.md §Label Workflow` for the `PR pending` label rule (issue only, never the PR).
