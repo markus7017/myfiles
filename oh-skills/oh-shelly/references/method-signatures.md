@@ -19,7 +19,6 @@ ITEMT_PRESSURE  = "Number:Pressure"  // hPa — atmospheric pressure
 // ITEMT_INTENSITY removed (was unused; UV index uses ITEMT_NUMBER)
 ```
 
-All three power units (`WATT`, `VAR`, `VOLT_AMPERE`) belong to the `Number:Power` item dimension and are compatible with `toQuantityType(double, int, Unit)`.
 
 ---
 

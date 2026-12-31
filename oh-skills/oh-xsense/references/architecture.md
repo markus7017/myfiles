@@ -100,7 +100,7 @@ directly); REFRESH clears the cache entry.
    5-min polling insufficient). Core MQTT transport unusable (no query string on WS path) →
    embed `hivemq-mqtt-client` (queryString support) or AWS IoT device SDK
    (worxlandroid precedent). Model already keeps `mqttServer`, `mqttRegion`, shadow names.
-4. **Local**: no local API exists; local discovery limited to presence/IP enrichment.
+4. **Local**: optional MQTT output of the SBS50 to a LAN broker (`local-mqtt.md`); no local API for inventory, names or hierarchy.
    rtl_433 RF path documented in protocol.md (user-level alternative, not binding scope).
 5. Token handling: access token ~1 h; refresh via REFRESH_TOKEN_AUTH with
    `SECRET_HASH = Base64(HMAC-SHA256(secret, username + clientId))` where username =
@@ -143,7 +143,7 @@ not guarantee the checked-out branch is actually on 5.4.0-SNAPSHOT).
 3. ✅ Security line thing types (listener/driveway/mailbox/door/motion/strobe/keypad) + station arm/disarm via shadow REST + pure-Java SigV4
 4. ▶ Live channel states (shadow polling or MQTT; SirDocBrown fork as possible base), test/light commands
 5. WiFi-direct devices, alarm history channels, thermo on-demand reporting, keypad key codes (407001–407005)
-6. Cameras (evaluate), local API if ever available
+6. Cameras (evaluate), local MQTT (`local-mqtt.md`, `pr-plan.md`)
 
 ## Open questions
 

@@ -68,9 +68,7 @@ Same columns as report 1: `| Topic | PR # | Description | Participants |`.
   repeating the author (2026-11-21: the author goes here instead of a separate Author column, so
   community PRs are credited). Exclude bot accounts (`openhab-bot`,
   `copilot-pull-request-reviewer`, similar).
-- **Topic cell merging**: when consecutive rows share the same `Topic`, print the label only on
-  the first row of that group and leave the cell blank on the following rows (GFM has no real
-  rowspan — this blank-repeat is the visual-merge convention used here). Apply the blanking
+- **Topic cell merging**: as in report 1. Apply the blanking
   after filtering, so a group whose first PR was dropped still gets its label. When
   post-processing an existing table, never detect the separator row by "cell contains only `-`":
   an empty Topic cell passes that test too, and a 2026-11-21 rewrite overwrote 11 rows that way.
@@ -81,17 +79,7 @@ Same columns as report 1: `| Topic | PR # | Description | Participants |`.
 
 ## Grouping and sort order
 
-Same category order as report 1:
-
-1. **Fix-only**
-2. **BLU**
-3. **Relay/Roller**
-4. **Dimmer**
-5. **RGBW**
-6. **Bulb**
-7. **Addons**
-8. **New Devices**
-9. **Utility**
+Same category order as report 1.
 
 No dependency-based row grouping is needed the way report 1 does it — merged PRs don't need
 "blocking PR sits first" ordering, so sort purely by category, then by merge date within a

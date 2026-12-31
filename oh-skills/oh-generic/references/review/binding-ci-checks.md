@@ -1,6 +1,6 @@
 # Binding CI Checks
 
-<!-- KEYWORDS: Spotless, spotless:apply, Google Java Format, markdownlint, MD012, MD056, compiler warnings, @NonNullByDefault, @Nullable, @author test, camelCase test, PMD, AvoidThrowingRawExceptionTypes, SUPPORTED_THING_TYPES, SAT, i18n completeness, redundant import, JDT warning -->
+<!-- KEYWORDS: Spotless, spotless:apply, markdownlint, MD012, MD056, compiler warnings, @NonNullByDefault, @Nullable, @author test, camelCase test, PMD, AvoidThrowingRawExceptionTypes, SUPPORTED_THING_TYPES, SAT, i18n completeness, redundant import, JDT warning -->
 
 Run after collecting review findings. These are CI-enforced — they WILL block the PR.
 
@@ -78,12 +78,7 @@ land in a specific historical commit rather than a loose fixup, see
 ## Test Quality
 
 **Check:**
-- Every test class has a class-level `/** ... @author ... - Initial contribution */` block, same as production code
-  (an earlier version of this file claimed the opposite — that was wrong; verified against the existing test classes)
-- No other comments or Javadoc inside test files — the test name and the assertions carry the intent
-- All test method names: camelCase only (no underscores)
-- `RuntimeException` not thrown in tests — use `AssertionError` or `throws Exception`
-- `assertNotNull` present after every `gson.fromJson()` call before field access
+- Conventions from `topics/tests.md §Test Conventions`: `@author` header, no other comments, camelCase names, no raw `RuntimeException`, `assertNotNull` after `gson.fromJson()`
 - New channels/features introduced in this PR have at least one unit test covering their creation or update path
 - No two test methods with identical bodies (`awk`/hash the method bodies; delete the duplicate rather than renaming it)
 - Negative assertions name the channel/argument they protect — no `never().updateChannel(any(), any(), any())`-style blanket negatives (they break on the next legitimate push and get deleted instead of tightened)
@@ -106,10 +101,7 @@ grep -rn "throw new RuntimeException" src/test/
 
 ## i18n Completeness
 
-**Check:**
-- Every new `<thing-type>`, `<channel-type>`, `<channel-group-type>` in XML has a matching `label` and `description` entry in the EN `.properties` file
-- No `@text/...` in XML attributes — inline text only
-- Non-EN files (e.g. `*_de.properties`) are NOT modified
+Rules: `openhab-base.md §7`.
 
 ```bash
 # Find @text references in XML (should return empty)

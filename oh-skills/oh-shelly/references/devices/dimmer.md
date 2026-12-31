@@ -282,6 +282,8 @@ The `!profile.isDimmer` guard is required. Without it, Pro Dimmer PM devices (`n
 
 ## Do-Not-Repeat
 
+Gen2-wide rules (service name keys, `MAP_INPUT_EVENT_ID`, `message.roller.calibrating`): `../api-gen2.md §Do-Not-Repeat`. Brightness channel group: `relay.md`.
+
 - **`Shelly2ApiRpc.resetCountersMethod(profile)` needs an explicit `isDimmer` branch before the `hasRelays` fallback.** Dimmers set `hasRelays=true` unconditionally (`isDimmer` implies it), so without the branch, resetting the `resetTotals` channel on a PM dimmer called `Switch.ResetCounters` — but dimmers meter power on their `light:N` RPC component, not `switch:N`, so the call failed (`Light.ResetCounters` is the real Gen2 API method). Fix is a dispatch branch, not removing the channel: `profile.isDimmer ? SHELLYRPC_METHOD_LIGHT_RESETCOUNTERS : profile.hasRelays ? ...`. Non-PM dimmers never reach this code at all — `numMeters=0` means `updateMeters()` returns early before any meter/resetTotals channel is created.
 - **All dimmers → `ShellyRelayHandler`**. Never add a dimmer type to `GROUP_LIGHT_THING_TYPES`.
 - **`THING_TYPE_CAP_NUM_METERS` is mandatory for every PM-capable dimmer thing type** — not just Pro Dimmer; without an entry, `numMeters=0` and all PM channel updates are silently skipped.
@@ -292,16 +294,11 @@ The `!profile.isDimmer` guard is required. Without it, Pro Dimmer PM devices (`n
 - **`updateDeviceInnerTemp()` must use local-var for `tC`**. Compound-condition `temperature.tC != null` in the body triggers JDT field-access warnings. Always: `Double tC = temperature.tC; if (tC == null) return;`.
 - **`initProfile()` must call `profile.initFromThingType(thingTypeUID)` first** — the entire dimmer init block is dead code otherwise on the discovery path.
 - **`countDimmers()` only checks `light0` and `light1`**. A future device with 3+ channels needs new `dc.light2` entries in that method and in `fillDimmerSettings()`.
-- **Service name keys must be fully lowercase** in `THING_TYPE_BY_SERVICE_NAME`. A capital letter silently prevents mDNS discovery from matching.
 - **Legacy service name aliases must stay in the map**: `shellyprodm2pm`, `shellyprodm1pm`, `shellypro0110pm` — removing them breaks discovery for devices already paired with the old names.
 - **Gen1 JSON quirk**: `status.lights` is not the same as `status.dimmers`; Gen1 `Shelly.GetStatus` returns brightness under `lights[]`. The reparse in `updateDimmers()` is intentional — do not remove it.
 - **`CHANNEL_TIMER_ACTIVE` is only updated by `updateDimmers()`** — not by `updateRelay()`. Dimmers skip `updateRelay()` (`hasRelays && !isDimmer` guard), so adding `CHANNEL_TIMER_ACTIVE` to the relay update path only does not work for dimmers.
-- **`updateBrightnessChannel()` group must be `profile.getControlGroup(lightId)`** — never `CHANNEL_COLOR_WHITE` (`"white"`) or any hardcoded group. No dimmer thing type has a `"white"` channel group; using it silently drops all brightness feedback.
 - **`getInputGroup()` divide-by-zero guard**: when `numInputs < numDimmer`, integer division `numChannels = numInputs / numDimmer` gives 0; guard with `if (numChannels == 0) return CHANNEL_GROUP_RELAY_CONTROL` before using it as a divisor.
 - **`inButtonMode(idx)` for dimmers must use `Math.min(idx, dimmers.size()-1)`** — never hardcode index 0. On a single-channel dimmer `idx=1` from a two-input scan must still safely return the (only) channel's button type.
-- **`updateDimmers()` loop variable naming**: use `statusDimmers` for `dstatus.dimmers` list; reserve `dimmers` for `profile.settings.dimmers`. Shadowing the outer name causes wrong settings to be read inside the loop.
-- **`MAP_INPUT_EVENT_ID` must include `SHELLY2_EVENT_HOLDING`:** removing this entry breaks "hold" events for all Gen2 devices.
-- **`message.roller.calibrating` key:** `ShellyBaseHandler` calls `messages.get("roller.calibrating")`. The i18n key is `message.roller.calibrating`. Never rename or collapse it.
 - **`status.relays` and `status.rollers` in `updateRelays()` are `@Nullable`** — null-check both before iterating. They are absent on dimmer/sensor responses.
 - **Duplicate `<thing-type id>` in XML** is not caught by the build validator — it silently uses whichever definition loads last. Always grep before adding.
 - **Gen4 "Shelly Dimmer US" (ShellyDimmerG4US) is NOT registered** — API docs list the device but publish neither model code nor mDNS name; left out until real device data confirms the identifiers. If it announces `shellydimmerg4` it is already covered; a different name (e.g. `shellydimmerg4us`) needs a new map entry.

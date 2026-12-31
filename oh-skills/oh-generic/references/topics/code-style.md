@@ -9,6 +9,8 @@
 - **Inline comments only where they add real non-obvious "why"** — a hidden constraint, a workaround for a specific device/firmware quirk, a subtle invariant. Never comment what the code already says (e.g. `// constructor`, restating the next line).
 - **When a comment is warranted, keep it to one line.** Reviewers reject verbose comment blocks explicitly — e.g. lsiepel on PR #21287 (2026-07): "This PR again contains so many verbose comments. Code should be self explanatory or if absolutely needed, please keep the comments short and concise."
 - **A comment spanning 4 or more lines uses a `/* ... */` block instead of stacked `//` lines** (user rule, 2026-09). Under 4 lines, keep using `//` per line.
+- **No banner or separator comments** (`// ---- Getters ----`, `// ==== helpers ====`). A class that needs section markers is too large: split it.
+- **No PR/issue number, build or test history in code** ("PR #20805", "as discussed in review"); that belongs in the commit message and PR text.
 - **Test classes:** only the class-level Javadoc with `@author`, see `topics/tests.md §Test Conventions`.
 - **`@author`:** new file → `@author <Real Name> - Initial contribution`. Substantial contribution to an existing file → add a tag at the end with a short description. No tag for trivial edits; never change existing tags. Real human name only (from Git config or the user), no AI, alias or GitHub login.
 

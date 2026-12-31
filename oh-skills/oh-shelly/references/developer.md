@@ -212,7 +212,7 @@ mvn test -pl :org.openhab.binding.shelly -Dtest="ShellyBindingConfigurationTest,
 mvn clean install -pl :org.openhab.binding.shelly -am
 ```
 
-Always run from the repo root (`/Users/mmichels/Dev/openhab-5.2/git/openhab-addons`), not the bundle directory.
+Always run from the repo root (`~/Dev/openhab-5.4/git/openhab-addons`), not the bundle directory.
 
 ## Formatting
 
@@ -305,7 +305,7 @@ unused-field-vs-unused-assignment, stale `.class` files, `markdownlint` MD012) a
 
 ## Test Patterns — Do-Not-Repeat
 
-→ generic test pitfalls (`assertNotNull` after `gson.fromJson()`, no Javadoc in test classes,
+→ generic test pitfalls (`assertNotNull` after `gson.fromJson()`, class-level `@author` Javadoc in test classes,
 `RuntimeException` SAT violation, Mockito null warnings, `gh api` multiline body) are canonical in
 `oh-generic/references/topics/tests.md` §Test Conventions and `gh-tooling.md` §Tooling Notes.
 Shelly-specific below.
@@ -321,7 +321,7 @@ Shelly-specific below.
 
 **Run lint standalone:**
 ```bash
-cd /Users/mmichels/Dev/openhab-5.2/git/openhab-addons/bundles/org.openhab.binding.shelly
+cd ~/Dev/openhab-5.4/git/openhab-addons/bundles/org.openhab.binding.shelly
 npx markdownlint-cli2 "**/*.md" "!**/target/**" --config ../../.github/markdownlint.yaml
 ```
 
@@ -336,9 +336,7 @@ When a new Gen4 device maps to an **existing** thing type, only these files are 
 
 No new XML, handlers, channel types, i18n entries, or `THING_TYPE_CAP_*` entries.
 
-**L-series service-name prefix:** L-series devices (1L, 2L) use `shellyplus` prefix for ALL generations: `shellyplus1l`, `shellyplus1lg4`, `shellyplus2l`, `shellyplus2lg4`.
-
-**2PM relay/roller at discovery:** service-name map always maps `shellyXpmgN` to the relay thing type. Roller mode resolved after connection. No separate `-roller` service-name entry needed.
+L-series prefix and 2PM relay/roller discovery: `api-gen2.md §Do-Not-Repeat`.
 
 ## PR Scope Review & Hardening Checklist
 

@@ -141,7 +141,7 @@ Map.entry("shellypluscolorbulb",  THING_TYPE_SHELLYPLUSCOLORBULB), // alias
 
 ## `setLightParms()` Structure
 
-Must use `if / else if / else` — a fall-through to `throw` after a successful RGBW/RGBCCT API call was a pre-existing bug. After a successful API call the method must return, not fall through.
+Same rule as `light.md §sendColors() Dispatch`: `if / else if / else`, and return after a successful RGBW/RGBCCT call.
 
 ## `getProfile()` Throws
 

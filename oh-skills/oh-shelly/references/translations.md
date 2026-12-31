@@ -29,9 +29,4 @@ regenerate.
 
 ## Missing-Translation Check
 
-```bash
-# From binding root
-comm -23 \
-  <(grep -o '^[^=]*' src/main/resources/OH-INF/i18n/shelly.properties | sort) \
-  <(grep -o '^[^=]*' src/main/resources/OH-INF/i18n/shelly_de.properties | sort)
-```
+Command in the generic file, with `<binding-id>` = `shelly`.

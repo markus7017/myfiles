@@ -30,4 +30,4 @@ The X-Sense account credentials are thing configuration, not a proxy credential:
 
 - The live-update phase connects to `wss://{mqttServer}/mqtt` (per-house value from bizCode 102007).
   Check the real host of `mqttServer` before that work and add a rule if it is outside `*.x-sense-iot.com` (e.g. an AWS IoT `*.iot.*.amazonaws.com` endpoint).
-- There is no local SBS50 protocol, so no LAN rule is needed.
+- Local MQTT (`local-mqtt.md`) needs a LAN broker that the sandbox cannot reach: test it on the Mac.

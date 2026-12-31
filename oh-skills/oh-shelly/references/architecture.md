@@ -59,9 +59,7 @@ Command               → handler          → ShellyApiInterface → device
 
 ### Gen2 WebSocket
 
-`Shelly2RpcSocket` manages the WebSocket session. On `onNotifyStatus()` / `onNotifyEvent()`:
-- Use `instanceof Shelly2ApiRpc` pattern-match before calling `getRpcHandler()` — avoids ClassCastException when a BLU gateway also drives the socket.
-- Never modify the shared `handler` variable during event routing — use a local variable.
+`Shelly2RpcSocket` manages the WebSocket session. `onNotifyStatus()` / `onNotifyEvent()`: routing rules in `api-gen2.md §WebSocket Event Routing`.
 
 ### Gen1 CoAP
 
@@ -137,9 +135,7 @@ All JSON payloads map to static inner classes:
 - `Shelly1ApiJsonDTO` — Gen1 responses (`/settings`, `/status`, `/relay/N`, …)
 - `Shelly2ApiJsonDTO` — Gen2/3/4 RPC responses
 
-Always use existing DTO fields. When adding a new field, add it to the existing DTO class — never create a new DTO class for a single field.
-
-`Shelly2RGBStatus`, `Shelly2RGBCCTStatus`, and `Shelly2RGBWStatus` must be **static** inner classes of `Shelly2DeviceStatusResult`, not of `Shelly2DeviceStatus`.
+Rules for new fields, nesting and new DTO classes: `api-gen2.md §Do-Not-Repeat`.
 
 ---
 

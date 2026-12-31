@@ -4,12 +4,7 @@
 
 ## Ground Rule
 
-**Never edit `*_de.properties` (or any non-EN language file) directly.** All EN→DE (and other
-locale) translations are managed through Crowdin. Local edits create merge conflicts when Crowdin
-syncs back.
-
-The EN source file (e.g. `<binding-id>.properties`) is the only file edited locally. It is the
-source of truth for all strings.
+Only the EN file is edited locally; all other languages go through Crowdin (`topics/channels.md §i18n`).
 
 ---
 

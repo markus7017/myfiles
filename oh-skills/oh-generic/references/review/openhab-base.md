@@ -177,34 +177,13 @@ When the user asks to "harden" code or make changes backward compatible:
 
 ---
 
-## 12. Comment Style (STRICT — never violate when writing code)
+## 12. Comment Style
 
-**Never create decorative separator or section-banner comments**, e.g.:
+Rules: `topics/code-style.md §Code Comments`; test names: `topics/tests.md §Test Conventions`.
 
-```java
-// ── DTO parsing ───────────────────────────────
-// ── Getters ──────────────────────────────────
-// ==== helpers ====
-// ---------- section ----------
-```
-
-Reviewers flag and reject these; they add zero information and pollute diffs.
-If a class needs section markers, it is too large — split it instead.
-Test method names must be camelCase without underscores (SAT MethodName check flags `foo_bar_baz()`).
-
-**Never reference a specific PR/issue number, build, or test-history detail in a code comment**
-(e.g. "PR #20805", "interim test builds already stamped...", "as discussed in review"). That
-context belongs in the commit message and PR description, not in code that outlives the PR.
-
-**Comments must earn their line.** Before writing one, ask: would a competent reviewer already
-know this from reading the surrounding code? If yes, don't write it — restating what a rename,
-an if/else, or an obvious guard already shows is cosmetic noise, not documentation. Only write a
-comment for a genuinely non-obvious WHY (a hidden invariant, a firmware/API quirk, a workaround
-for a specific bug class). Keep it to the minimum needed to convey that WHY — no multi-sentence
-narration, no restating the rule's own history.
-
-**Line style:** `topics/code-style.md §Code Comments`. A comment that needs 4 or more lines usually restates code or
-narrates history: cut it to the one or two sentences that carry the invariant.
+**Check:**
+- No banner or separator comments, no PR/issue numbers, build or test history in code.
+- Every new comment states a non-obvious why. One that needs 4 or more lines usually restates code or narrates history: cut it to the one or two sentences that carry the invariant.
 
 **Severity:** `MINOR`, but always remove before commit.
 
