@@ -7,6 +7,8 @@
 - Missing or unknown values stay unknown: don't map them to `0`, `OFF` or the first enum constant.
 - A field absent from one partial response does not prove that the device lacks the capability; don't remove channels because of it.
 - Decide by error code, exception type or JSON field, never by matching message text.
+- Keep supported older firmware and protocol variants working when a new one is added; switch on the reported capability, not on an assumed version.
+- Acknowledge a message that would otherwise be redelivered only after it was processed or stored.
 - Verify protocol assumptions against vendor documentation or a captured sample and name the source; don't implement from memory.
 - State the charset for every byte/String conversion; use try-with-resources for streams, sockets and responses.
 - Every request has a timeout.

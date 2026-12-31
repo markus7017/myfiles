@@ -25,6 +25,7 @@ Before considering a change (bug fix, feature, or new binding) finished:
 - [ ] Crisp Javadoc on classes, non-trivial public methods, and non-obvious private methods/fields —
       the *why*, not a restatement of the method name. Skip Javadoc on anything self-evident.
 - [ ] No class file has grown past roughly 1000 lines; split by responsibility before that happens.
+- [ ] Complete diff read once more, including files changed by Spotless or regeneration; unrelated changes removed.
 - [ ] README (and DEVELOPER.md, if present) updated for any thing/channel/config model change.
 - [ ] Thread safety reviewed **only** where state genuinely crosses threads (scheduler callbacks,
       discovery vs. handler lifecycle, dispose racing in-flight work) — see §Maintenance Mode below.

@@ -1,6 +1,6 @@
-# Code Comments and Javadoc
+# Code Style, Comments, Design
 
-<!-- KEYWORDS: code comments, Javadoc, @author, banner comments, inline comment, block comment, verbose comments, PR number in code -->
+<!-- KEYWORDS: code comments, Javadoc, @author, banner comments, inline comment, block comment, verbose comments, PR number in code, visibility, reflection, abstraction, Java 21, preview API, exception cause -->
 
 ## Code Comments
 
@@ -10,4 +10,13 @@
 - **When a comment is warranted, keep it to one line.** Reviewers reject verbose comment blocks explicitly — e.g. lsiepel on PR #21287 (2026-07): "This PR again contains so many verbose comments. Code should be self explanatory or if absolutely needed, please keep the comments short and concise."
 - **A comment spanning 4 or more lines uses a `/* ... */` block instead of stacked `//` lines** (user rule, 2026-09). Under 4 lines, keep using `//` per line.
 - **Test classes:** only the class-level Javadoc with `@author`, see `topics/tests.md §Test Conventions`.
-- Canonical sources: openHAB's own `AGENTS.md` (repo root, §Code Comments and §Author Attribution) and the official guidelines page above (Javadoc requirement only; it does not otherwise address inline comment style).
+- **`@author`:** new file → `@author <Real Name> - Initial contribution`. Substantial contribution to an existing file → add a tag at the end with a short description. No tag for trivial edits; never change existing tags. Real human name only (from Git config or the user), no AI, alias or GitHub login.
+
+## Design and API Surface
+
+- Look for an existing openHAB core or in-repo solution before adding a helper, abstraction or library.
+- No interface, base class or helper type without a second real use or a clear concept behind it.
+- Narrowest visibility: implementation helpers are never `public` just because a test or another class could use them.
+- Java 21 features (records, switch expressions, pattern matching, text blocks) where they make code clearer; no preview or experimental APIs.
+- Reflection only if no supported API exists; keep it in one place and state the reason.
+- When wrapping an exception, pass the original as cause.

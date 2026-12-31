@@ -8,7 +8,6 @@ description: "Generic openHAB binding rules reusable across any binding, with on
 Canonical home of all binding-agnostic rules; binding skills (`oh-shelly`, `oh-xsense`) link here instead of repeating them.
 Environment: openHAB 5.4.0-SNAPSHOT (`main`), Java 21, Jetty 12 / `jakarta.servlet`.
 All paths below are relative to `references/`.
-The repo's own `AGENTS.md` (plus a scoped one in some bundles) applies as well; this skill adds what it doesn't say.
 
 ## Start Here: What Are You Doing?
 
@@ -59,9 +58,9 @@ The repo's own `AGENTS.md` (plus a scoped one in some bundles) applies as well; 
 | Crowdin review workflow | `translations.md` |
 | `@Nullable`, boxed DTO fields, DTO = data only, JDT warnings, Gson, `switch` scope | `topics/null-safety.md` |
 | vendor API, malformed data, charset, streams, caches, secrets, untrusted input | `topics/external-data.md` |
-| servlet, whiteboard, manager page, CSRF, 303 | `topics/http.md` |
+| servlet, whiteboard, manager page, CSRF, 303, `HttpClientFactory` | `topics/http.md` |
 | unit tests, Mockito null warnings, async tests, itests | `topics/tests.md` |
-| code comments, Javadoc | `topics/code-style.md` |
+| code comments, Javadoc, `@author`, visibility, reflection, new abstractions | `topics/code-style.md` |
 | Maven, Spotless, markdownlint, static analysis, dependencies, bundle registration | `topics/build.md` |
 | severity, review profiles, § index | `review/README.md` |
 | `gh api` quirks, unreplied threads, issue body editing, parallel PRs | `gh-tooling.md` |

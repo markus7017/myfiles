@@ -39,6 +39,9 @@ Replace `<binding-module>` with the Maven artifact ID (e.g. `org.openhab.binding
 - `MD029` — ordered lists use `1.` for every item (style `1/1/1`), not `1. 2. 3.`
 - The full build lints **every** `.md` file inside the bundle directory, including untracked drafts (e.g. a `pr_draft_*.md` note); a violation there fails the whole build.
 - Use `-Dmarkdownlint.skip=true` only during development. Never for final PR commits touching `.md` files.
+- Align Markdown table columns in the source; the linter doesn't check it.
+- POM sections stay sorted, and versions come from the parent POM unless the module really needs another one.
+- Generated files: change the source and regenerate, never edit by hand.
 
 - **SAT result:** read the module report `bundles/<module>/target/code-analysis/report.html` and the `[WARNING] ...java` lines of the build log. The root `target/summary_report.html` merges earlier runs through `target/merge.xml` and can show findings that no longer exist (2026-12-31).
 

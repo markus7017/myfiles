@@ -8,6 +8,9 @@
 - Shared state maps/collections must be accessed under `synchronized (this)`.
 - Runtime config objects must be `volatile` in the handler factory to guarantee safe publication after `@Modified` callbacks.
 - Hold locks as short as possible — never call outbound network/IO inside a synchronized block.
+- Use the handler's `scheduler`, no own threads or pools. It is shared, so no long blocking I/O or endless loops on it, nor on event callbacks.
+- Submitting a task does not mean it has finished: chain dependent steps explicitly.
+- Keep separate states separate: session valid, connected, configured and Thing status are not one flag, otherwise recovery breaks.
 
 ## OSGi Lifecycle
 
@@ -80,6 +83,7 @@ still current, verify version-specific claims like JDK level separately):
 - `info` — sparingly; startup/config-load milestones only, not routine operation.
 - `debug` — troubleshooting detail.
 - `trace` — verbose/large-payload dumps (e.g. full raw protocol frames).
+- Always parameterized SLF4J (`logger.debug("... {}", x)`), no string concatenation.
 - **Connection drops and other transient communication failures must never be logged at
   `error`/`warn` — update the Thing status instead** (`OFFLINE` + `COMMUNICATION_ERROR`, see
   §Thing Status above) and let the status itself carry the signal. Reserve `warn`/`error` logging
@@ -105,3 +109,4 @@ still current, verify version-specific claims like JDK level separately):
 
 - A referenced service can arrive late, disappear or be replaced. For optional/dynamic references keep bind and unbind symmetric, clear only the instance that was unbound, and read the field into a local.
 - Don't rely on component or bundle start order; express it as a `@Reference`.
+- Declarative Services instead of `BundleContext`, `ServiceTracker`, manual registration or static registries.
