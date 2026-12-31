@@ -66,8 +66,8 @@ Hardware: 1920x1080, 110°/70° FOV, B/W IR night vision, mic + speaker (two-way
 - Arm/disarm and privacy mode (`Camera.Set`).
 - Night vision mode `auto|day|night` + IR LEDs (`Camera.SetConfig night_vision.*`).
 - Motion detection: global `motion`, per-zone `camerazone.motion`, sensitivity, alert triggers (armed/disarmed/privacy events).
-- Audio sink for the speaker — API only has `Camera.PlaySound` with built-in sounds or an `.opus` file *already on the device*; no documented file-upload RPC.
-  A real openHAB `AudioSink` therefore needs either an upload path (open question to Shelly) or the WebRTC/WHEP back-channel (sendrecv audio track — heavy, needs a Java WebRTC stack).
+- Audio sink for the speaker — `Camera.PlaySound` plays built-in sounds or an `.opus` file from the card; `Storage.UploadSound` uploads Opus files (chunked, base64, name ≤ 64 chars, stored under `sounds/`). No streaming, no play-from-URL, Opus only.
+  A real openHAB `AudioSink` therefore needs to encode each sound to Opus and upload it, or the WebRTC/WHEP back-channel (sendrecv audio track — heavy, needs a Java WebRTC stack).
   Phase 1 realistic: built-in sounds + volume as channels.
 - Microphone as audio source — only via RTSP/WebRTC audio track; no RPC to pull audio.
   Likely out of scope for phase 1; document it as reachable through the stream.
@@ -213,3 +213,15 @@ Current plan (posted in issue #21865, 7707761858): PR 1 basic+storage (#22788) �
 - Open answers: scheuerer's extended PR 2 report (2026-12-27: discovery OK, snapshot ~715 ms, event image ~2.5 s, both RTSP streams, enabling a motion zone matters) and Pedro's report (2026-12-26: no auto-discovery on his setup, manual add works; motion sensitivity has 3 levels in the binding vs. 5 in the app; unmapped image/video settings, which stay app-only per the channel trade-off).
 - Zone fix 94918105f0 (GetComponents) on `shelly_camera_pr2` is not yet in a published jar; rebuild `camerapr2` before asking dk8pn to retest zones.
 - Candidate follow-ups: 5-level motion sensitivity (check the API values), discovery miss on Pedro's setup (ask for a DEBUG discovery log).
+
+## API Research Results (2026-01-01)
+
+From the Shelly API docs (Camera, CameraZone, Storage) and aioshelly/HA; mirrored in the planning issue.
+
+- **Recording state:** `Camera.GetStatus.recordings` (object keyed by `rec_id`, only while one runs: `ts`, `stream`, `duration`, `trigger`) also lists motion-triggered recordings. `Camera.StopRecording` without `rec_id` stops all. `Camera.StartRecording {duration (default 60), stream (default 0)}` → `rec_id`.
+- **Photo:** `Camera.CaptureImage {stream}` → `media_id`; `media_ready` event `{rec_id, media_id, mime_type, ts}` (image/jpeg or video/mp4); URL via `Storage.List` (pre-signed, `limit` ≤ 100, `after`/`before` UTC). `upload_complete` / `upload_failed` are cloud uploads. `Storage.GetStatus.rev` changes on every storage change — use it to skip `Storage.List`.
+- **Errors:** card errors are `Storage.GetStatus.errors` (`needs_formatting`, `mounting`, `formatting`, `format_failed`, `ejected`, `eject_failed`, `mount_failed`, `mounting_nfs`, `unmounting_nfs`, `unmount_failed`, `resolving_nfs_host`, `filesystem_error`); camera errors are `Camera.GetStatus.errors`, currently only `streamer_fs_bad` (streamer file system version mismatch, may need reflash). Don't mix them: "bad file system on the card" is `needs_formatting`.
+- **Existing channels:** part 1 already has `device#storageState/storageSize/storageFree`; part 5 replaces them by a `storage` group (decision 2026-01-01). `visionState` (`Camera.GetStatus.vision.state`, only with night vision and a running streamer) is in part 3.
+- **Config fields not mapped yet:** `night_vision.light_threshold` and `.sensitivity` (0–100), `video.{brightness,contrast,saturation,sharpness}` (0–100), `video.{tint,temperature}` (-256–256), `video.{flip,mirror}`, `video.antiflicker` (`50Hz`/`60Hz`), `osd.datetime.{enable,position,format}` (Go layout, no time zones, ≤ 59 chars), `osd.name.{enable,position}` (stream 0 only), `onvif.{user,pass}` (extra account for NVRs, `pass` write-only, stored in the clear), `streams.N.{resolution,bitrate}` (limits from `GetCapabilities`). `SetConfig` returns `restart_required`.
+- **Sounds:** `Camera.GetCapabilities.sounds` lists the built-in names (`alert`, `ding-dong`, `notification`); `PlaySound` needs `sounds.enable` and no privacy mode; `file` is a path relative to the card root, no `..`, Opus only.
+- **NFS:** camera runs as UID/GID 1000, export needs a writable `DCIM/`; not planned.
