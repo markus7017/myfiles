@@ -9,6 +9,8 @@
 - Runtime config objects must be `volatile` in the handler factory to guarantee safe publication after `@Modified` callbacks.
 - Hold locks as short as possible — never call outbound network/IO inside a synchronized block.
 - Use the handler's `scheduler`, no own threads or pools. It is shared, so no long blocking I/O or endless loops on it, nor on event callbacks.
+- If a library really forces an own thread: daemon, with a name that contains the binding id, stopped in `dispose()`.
+- Cancel a `Future` without asking `isCancelled()` first.
 - Submitting a task does not mean it has finished: chain dependent steps explicitly.
 - Keep separate states separate: session valid, connected, configured and Thing status are not one flag, otherwise recovery breaks.
 
@@ -83,6 +85,7 @@ still current, verify version-specific claims like JDK level separately):
 - `info` — sparingly; startup/config-load milestones only, not routine operation.
 - `debug` — troubleshooting detail.
 - `trace` — verbose/large-payload dumps (e.g. full raw protocol frames).
+- Stack traces only when they point to a bug, not for expected failures.
 - Always parameterized SLF4J (`logger.debug("... {}", x)`), no string concatenation.
 - **Connection drops and other transient communication failures must never be logged at
   `error`/`warn` — update the Thing status instead** (`OFFLINE` + `COMMUNICATION_ERROR`, see

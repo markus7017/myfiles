@@ -22,3 +22,6 @@
 - Java 21 features (records, switch expressions, pattern matching, text blocks) where they make code clearer; no preview or experimental APIs.
 - Reflection only if no supported API exists; keep it in one place and state the reason.
 - When wrapping an exception, pass the original as cause.
+- Own exceptions are checked (`extends Exception`); no `RuntimeException` for expected errors.
+- Fields and variables in camelCase without underscores or prefixes; `int` instead of `Integer` unless `null` has a meaning.
+- Lambdas or method references for `Runnable`s.

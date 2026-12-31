@@ -12,6 +12,8 @@ re-deriving which page covers what. Researched 2026-07-30.
 
 | Page | Anchor content | Landed in |
 |---|---|---|
+| Add-ons wiki `Review-Checklist` (https://github.com/openhab/openhab-addons/wiki/Review-Checklist) | 45 review points, compared 2026-12-31 | `topics/*`, `review/openhab-base.md`, `new-binding.md` |
+| `wborn/github-review-policy` (`policy/generic.md`, `policy/openhab.md`) | Review process for other people's PRs, compared 2026-12-31. Not adopted: AI notice in every review, ban on first person, no severity labels | `review/foreign.md` |
 | `concepts/things.html#status-transitions` | `ThingStatus` enum + valid transitions | `topics/lifecycle.md §Thing Status` |
 | `concepts/things.html#status-details` | `ThingStatusDetail` catalog per status | `topics/lifecycle.md §Thing Status` |
 | `developer/bindings/#bridge-handler-implementation` | Bridge/child lifecycle ordering, `childHandlerInitialized`/`childHandlerDisposed` | `topics/lifecycle.md §Bridge Handlers` |

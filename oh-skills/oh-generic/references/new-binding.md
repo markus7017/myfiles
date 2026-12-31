@@ -44,6 +44,6 @@ Go through it before the PR. Give the proof for each point (test, command output
 9. `REFRESH` and all command types of each channel are handled.
 10. Measured values have units; labels follow `review/openhab-base.md §9`.
 11. No secrets in logs, properties or discovery results.
-12. README: every thing type, parameter and channel, plus a full example.
+12. README: sections of the openHAB template, capitalized headings, every thing type, parameter and channel, plus a full example.
 13. EN `.properties` regenerated; no other language touched.
 14. Real-device test: which devices, and which were not available.

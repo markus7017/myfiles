@@ -50,3 +50,5 @@ Replace `<binding-module>` with the Maven artifact ID (e.g. `org.openhab.binding
 - Prefer JDK, openHAB core or a library already used in the repo to a new dependency.
 - A new or updated dependency also affects `feature.xml`, the bundle's `NOTICE` and any `itests/*.bndrun` that contains the bundle. Resolve these with `mvn clean install -DwithResolver` for the affected itest instead of editing `-runbundles` by hand.
 - A new bundle is registered in `bundles/pom.xml`, `bom/openhab-addons/pom.xml` and `CODEOWNERS`; check all three after running the skeleton script.
+- `pom.xml` name: `openHAB Add-ons :: Bundles :: <Name> Binding`. Every bundle has a `NOTICE` file that lists its embedded third-party libraries.
+- Outdated copyright header: `mvn -pl :<binding-module> license:format`.
