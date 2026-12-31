@@ -2,7 +2,7 @@
 
 <!-- KEYWORDS: open branches, open issues, issue follow-up, open PRs, branch status, shelly_camera_pr1, shelly_camera_pr2, shelly_camera_pr3, shelly_fix_alarm, shelly_fix_relaycha, shelly_fix_trv_targettemp, shelly_fixlowbat, shelly_vcomponents, shelly_pill, shelly_unipc, xsense-pr1, fork branches, branch clean-up -->
 
-Last verified 2026-12-30 (`main` = 5.4.0-SNAPSHOT, 5.3 in upstream `5.3.x`).
+Last verified 2026-12-31 (`main` = 5.4.0-SNAPSHOT, 5.3 in upstream `5.3.x`).
 **Re-verify before acting on a row:** PR state with `gh pr view <N> --json state,mergeable`, content with `git diff origin/main...<branch> --stat -- bundles/org.openhab.binding.shelly`.
 Keep only current, actionable state here; history lives in git and the PR threads.
 
@@ -13,9 +13,9 @@ All other branches are still on the 5.3 line and identical to the fork; rebase b
 
 | Branch | PR (issue) | State 2026-12-30 | Next step |
 |---|---|---|---|
-| `shelly_camera_pr1` | #22788 (#21865) | Draft; dk8pn confirmed part 1 (2026-12-29), body describes the part 1 scope only | Mark ready for review on the user's go. Part 1 results belong into the PR, part 2 into #21865 |
-| `shelly_fix_alarm` | #22487 (#20467) | Smoke/flood events handled, wake-up reasons no longer trigger; jars `fixalarm` published | Waiting for matmai's retest |
-| `shelly_fix_relaycha` | #22486 (#21205) | alaub81 confirmed; ready for review, jars `fixrelaycha` published | Waiting for review |
+| `shelly_camera_pr1` | #22788 (#21865) | dk8pn confirmed part 1 (2026-12-30); ready-for-review steps drafted 2026-12-31 (token can't write upstream) | After the user posted: wait for lsiepel's review |
+| `shelly_fix_alarm` | #22487 (#20467) | 2026-12-31: alarms from the device status (Flood Gen4, repeated Gen1 alarms), clear resets the matching (lsiepel's 2nd finding); PR head f08aa49bec, jars `fixalarm` updated | matmai retest; scheuerer to post the `STATUS_UPDATE` startup alarm log; Flood Gen4 buttons → separate issue |
+| `shelly_fix_relaycha` | #22486 (#21205) | lsiepel approved, alaub81 confirmed the latest build (2026-12-30) | Ready-for-review comment drafted; wait for merge |
 | `shelly_fix_trv_targettemp` | #22488 (#16410) | No tester feedback since 2026-11-28; jars `fixtrv_targettemp` published | Find a TRV tester |
 | `20313-battery-level-unit` | #23114 (#20313) | Draft, documentation only | Author feedback, then review |
 
@@ -28,7 +28,7 @@ All other branches are still on the 5.3 line and identical to the fork; rebase b
 | #23116 | BLU messages missing | tomilsb keeps observing with device debug logging |
 | #16727 | Plus UNI pulse counter | 5.4.0 + 5.2.6 `unipc` jars posted 2026-12-29, waiting for test results from ajaysanan / hal295; then PR (once new PRs are allowed) |
 | #22429 | H&T low battery | dk8pn confirmed; rebase `shelly_fixlowbat`, open PR |
-| #21874 | The Pill | `pill` jars with the re-plug fix posted 2026-12-30, matmai retests |
+| #21874 | The Pill | matmai confirmed the re-plug fix (2026-12-30); open PR once new PRs are allowed |
 | #19007 | Virtual Components | `vcomponents` jars with Wall Display XL `sensors#motion` posted 2026-12-30, ThaDaVos tests; later unify `Shelly.GetComponents` DTOs with camera zone DTOs |
 | #20351 | getTimestamp | alaub81 confirmed; rebase `shelly_fixtimestamp`, open PR |
 | #21166 | X-Sense | See `oh-xsense/pr-plan.md` |
@@ -37,6 +37,7 @@ All other branches are still on the 5.3 line and identical to the fork; rebase b
 | #22130 | IP change | `shelly_dyniprestart`, field test of the offline symptom missing |
 | #15403 | Pro Dual Cover PM | Compare seimenb's `Shelly.GetStatus` (2026-11-11) with `shelly_procover2pm` |
 | #21915 | "RPC connection closed abnormally" | Analyse ErikDB87's logs in community thread t/170650 |
+| #23101 | Dimmer Gen3 brightness | sainot12 confirmed: Brightness Auto-ON was off; close (README text in #23128) |
 | #22496 | Plug-S no consumption | Reporter: OK after restart → close |
 | #20953 | LoRa | lsiepel asks to confirm #19006 covers everything or say what's missing |
 

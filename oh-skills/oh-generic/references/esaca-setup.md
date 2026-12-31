@@ -124,3 +124,8 @@ Free plan: 3 CLI reviews per hour; run `cr review --agent --base main` on the br
 
 Devices on the home LAN are blocked by default; HTTP and WebSocket need a rule for the device IPs or subnet.
 UDP (CoAP, mDNS) probably cannot pass the proxy at all, so test those on the Mac.
+
+## GitHub Token Scope (2026-12-31)
+
+The injected token pushes to the fork, but every write to `openhab/openhab-addons` (comments, PR body edits, ready for review, review requests, issues) fails with HTTP 403 "Resource not accessible by personal access token", although `permissions` reports `push: true`.
+Don't retry or debug it: draft the texts into a scratchpad file and hand them to the user, or ask for a token that can write to the upstream repo (classic PAT with `public_repo`).
