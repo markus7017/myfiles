@@ -34,11 +34,14 @@ PR split and mechanics: `pr-plan.md`.
 | Auth? | AWS Cognito SRP; client ID/pool via unauthenticated bizCode 101001 |
 | REST endpoint? | POST `https://api.x-sense-iot.com/app`, command = `bizCode` |
 | `mac` request field? | MD5 integrity hash over param values + secret (not a network MAC) |
-| Live states? | Not implemented. Planned: AWS IoT MQTT over WSS (SigV4-presigned, device shadows) or shadow polling — a cloud connection, same trust boundary as REST |
+| Live states? | beta: shadow `2nd_mainpage` read with every poll, plus live updates (account `liveUpdates`, default on): `live/XSenseLiveConnection` = HiveMQ client, MQTT over WSS, SigV4-presigned query (service `iotdata`, token added unsigned, as HA `presign_url`), restart from the scheduler after a disconnect; `live/XSenseLiveTopics`; partial updates via `XSenseDeviceState.update`; home events → trigger `events#event`. Unverified live |
 | Core MQTT transport for AWS IoT? | No (no query string on WS path); embed own client (worxlandroid/salus precedent) |
 | Which sensors need the station? | `*-M`/`*-MR` models, STH51, SWS51 and the security line; `*-WX` are WiFi-direct |
 | Arm/disarm? | beta: station `security#safeMode` (Disarmed/Home/Away) → SigV4 shadow POST `2nd_appmode` on `SBS50{sn}`; unverified live (`architecture.md` safeMode command path) |
 | Mute? | beta: `control#mute` per device, `control#muteAll` on home; shadow REST via `XSenseShadowRequests`; momentary, bounces to OFF |
+| Self test? | beta: `control#selfTest` (groups `control`, `control-test`; driveway/mailbox `control-mute`), shadow `2nd_selftest_<deviceSn>`, per-model shadow name from HA `entity_map.py`, `time` = epoch ms |
+| Temperature/humidity? | beta: `sensor#temperature`/`sensor#humidity` on `thermohygro`; compressed keys `b`/`c`; every poll requests reports via shadow `2nd_apptempdata` |
+| i18n regeneration in the sandbox? | The cached i18n plugin (5.2.1) can't read `channels.xml`; add EN keys by hand, sorted like the file |
 | SigV4? | Pure Java `XSenseAwsSigV4`, tested against AWS test-suite vectors; no AWS SDK |
 | Hierarchy? | account → home → station → device, all things; `info#path` JSON + `uniqueId` property `account/houseId/stationSn/deviceSn` |
 | Discovery? | Progressive: homes → stations (after home added) → sensors (after station added); needs `getServices()` on the account handler (`architecture.md §Discovery`) |
