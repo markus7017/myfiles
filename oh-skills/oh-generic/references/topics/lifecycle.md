@@ -84,3 +84,24 @@ still current, verify version-specific claims like JDK level separately):
   `error`/`warn` — update the Thing status instead** (`OFFLINE` + `COMMUNICATION_ERROR`, see
   §Thing Status above) and let the status itself carry the signal. Reserve `warn`/`error` logging
   for conditions the status model can't express.
+
+## Stale Work, Re-Init and Shutdown
+
+- **Callbacks after `dispose()`:** a request, message or job already in flight can finish later. It must not set a status, publish state or schedule itself again. Check a disposed flag or a session/generation id captured when the work started.
+- **Repeated init/reconnect is normal:** `initialize()`, reconnect and `@Modified` must be idempotent: no second listener, job, subscription or channel. Cancel the old one before starting the new one.
+- **Shutdown order:** stop jobs and listeners first, then close the connection they use.
+- **`handleRemoval()` and `dispose()` return promptly;** no blocking network call on the framework thread.
+- **Interrupts:** catch `InterruptedException` separately, call `Thread.currentThread().interrupt()` and return; no retry and no `COMMUNICATION_ERROR`. `InterruptedIOException` from a cancelled job is the same case, but a `SocketTimeoutException` is a subclass of it and a normal timeout.
+- **Lock on a private object, not on `this`:** `BaseThingHandler` synchronizes on the handler instance itself, so `synchronized` handler methods share its lock. Holding it while calling the bridge, a child or the framework can deadlock.
+- **`catch (RuntimeException)`:** avoid it; catch the specific type. The only accepted place is the outermost point of a recurring job whose loss would go unnoticed, with a log entry that includes the exception.
+
+## Status Texts and Offline Handling
+
+- Give `updateStatus()` descriptions as an i18n key (`"@text/offline.conf-error.no-host"`, arguments as `@text/key ["value"]`), defined in the EN `.properties` file.
+- Don't log in addition when a Thing goes offline; the framework already reports the status change.
+- Changing auth, connection or polling: test the way into the failure **and** the way back to `ONLINE`.
+
+## Dynamic OSGi Services
+
+- A referenced service can arrive late, disappear or be replaced. For optional/dynamic references keep bind and unbind symmetric, clear only the instance that was unbound, and read the field into a local.
+- Don't rely on component or bundle start order; express it as a `@Reference`.

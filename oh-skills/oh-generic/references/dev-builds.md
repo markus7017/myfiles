@@ -75,6 +75,8 @@ Jars for 5.2.x and 4.3 must show `javax.servlet` and Jetty `[9.4,10)` (if the bu
 
 ## Publish Test Jars
 
+Publish exactly the jar that passed build and review: rebase, review, build, then copy. Any later code change means a new jar, and test results count only for the build they were made with.
+
 After a meaningful round of changes, copy the built JAR to a per-binding folder outside the repo
 for manual testing on real hardware, named to distinguish builds:
 

@@ -1,6 +1,15 @@
 # Changing an Existing Binding
 
-<!-- KEYWORDS: bug fix, feature, definition of done, incremental refactor, big-bang refactor, file size limit, maintenance -->
+<!-- KEYWORDS: root cause, regression test, compatibility, idempotent, bug fix, feature, definition of done, incremental refactor, big-bang refactor, file size limit, maintenance -->
+
+## Before the Fix or Feature
+
+1. Take the expected behaviour from issue, documentation and tests, not only from the current code.
+2. **Name the root cause** and the path that leads to it. If the change only hides the symptom, say so and ask.
+3. Reproduce a bug with a failing test, then make the smallest change that fixes it. Check sibling paths for the same defect (`review/patterns-state.md §15`).
+4. Compatibility: thing type ids, channel ids, config names and defaults, persisted units and state formats stay as they are. Any change there is a breaking change, so ask first (`git-workflow.md §Breaking Changes`).
+5. Look for callers before changing a shared method; gate new behaviour for existing devices (`review/patterns-state.md §20`).
+6. Rework of more than about 800 lines or a new thing hierarchy: treat it like a large feature, `new-binding.md §2`.
 
 ## Definition of Done (any change, any size)
 

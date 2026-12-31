@@ -74,3 +74,10 @@ validation errors to the UI. This appears to be an older/optional 2.x-era patter
 current-generation bindings (Shelly, X-Sense) actually use it before treating it as a required
 pattern; plain Thing status + validation inside `initialize()` is the pattern actually observed in
 this codebase so far.
+
+## Configuration and Discovery Metadata
+
+- Config parameters: set `unit` (with `unitLabel` if needed), `min`/`max`, `required`, `default` and `context` (`network-address`, `password`, …); keep the Java default identical to the XML default.
+- Read the config once in `initialize()` and keep the object; don't call `getConfigAs()` per poll or command.
+- Discovery: `withRepresentationProperty()` names a stable, unique property or config parameter that manually created Things have too, otherwise the Inbox shows duplicates. Never use the IP address when a serial number or MAC exists.
+- `RefreshType.REFRESH` is handled explicitly and never sent to the device as a command.

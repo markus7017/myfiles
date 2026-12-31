@@ -18,6 +18,8 @@ When the user says "review PR", "review branch", "code review", or similar:
 Load `self-review.md` in addition to the size profile — author bias makes a different set of defects
 invisible, and the size profiles don't account for it.
 
+**Reviewing someone else's PR, or re-reviewing it?** Load `foreign.md` in addition to the size profile.
+
 3. **Load** the profile file and `openhab-base.md` + `binding-ci-checks.md` + `mechanical-checks.md`.
    Add `patterns-state.md` (§14–§23) and/or `patterns-model.md` (§24–§32) when the diff touches event/poll paths, commands, units or requests (state) or registration, identity, decoding, derived state or null fallbacks (model); Standard and Large reviews load both.
 4. **Run review** per the profile's angles.
@@ -57,6 +59,7 @@ Present one finding at a time; wait for user confirmation before applying the fi
 | `binding-large.md` | Large PR review profile (phased) |
 | `binding-premerge.md` | Pre-merge gate checklist |
 | `self-review.md` | Reviewing your own PR — author-bias countermeasures |
+| `foreign.md` | Reviewing and re-reviewing other people's PRs, comment and verdict rules |
 | `binding-interactive-merge.md` | Step-by-step interactive fix workflow |
 | `review_results.md` | Output template — used for large reviews or when a file is requested; otherwise report the same content to the console |
 

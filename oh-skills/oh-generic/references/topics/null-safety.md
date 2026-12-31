@@ -4,7 +4,7 @@
 
 ## Null Safety
 
-- `@NonNullByDefault` applies package-wide via `package-info.java` in every package.
+- Annotate every non-DTO class with `@NonNullByDefault`, test classes included; the add-ons repo does not set it through `package-info.java` (checked 2026-12-31).
 - Fields that may be null must be annotated `@Nullable`.
 - DTO fields use boxed types (`Boolean`, `Double`, `Integer`) so absent JSON fields deserialize to `null` rather than a primitive default.
 - Never compare boxed DTO fields directly — use the binding's null-safe accessors (e.g. `getBool()`, `getDouble()`, `getString()`, `getInteger()`) where available.

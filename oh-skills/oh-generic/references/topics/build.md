@@ -30,7 +30,7 @@ Replace `<binding-module>` with the Maven artifact ID (e.g. `org.openhab.binding
 
 ### Formatting Rules
 
-- **Java:** Google Java Format via Spotless. Violations fail with `[ERROR] Run 'mvn spotless:apply' to fix`.
+- **Java:** Eclipse formatter with the openHAB code style via Spotless. Violations fail with `[ERROR] Run 'mvn spotless:apply' to fix`.
 - **Markdown:** markdownlint-cli2 (`.github/markdownlint.yaml`). Violations during `mvn test`:
   - `MD012` — multiple consecutive blank lines (most common around `---` dividers)
   - `MD056` — table row column count mismatch (must match header)
@@ -41,3 +41,9 @@ Replace `<binding-module>` with the Maven artifact ID (e.g. `org.openhab.binding
 - Use `-Dmarkdownlint.skip=true` only during development. Never for final PR commits touching `.md` files.
 
 - **SAT result:** read the module report `bundles/<module>/target/code-analysis/report.html` and the `[WARNING] ...java` lines of the build log. The root `target/summary_report.html` merges earlier runs through `target/merge.xml` and can show findings that no longer exist (2026-12-31).
+
+## Dependencies and Registration
+
+- Prefer JDK, openHAB core or a library already used in the repo to a new dependency.
+- A new or updated dependency also affects `feature.xml`, the bundle's `NOTICE` and any `itests/*.bndrun` that contains the bundle. Resolve these with `mvn clean install -DwithResolver` for the affected itest instead of editing `-runbundles` by hand.
+- A new bundle is registered in `bundles/pom.xml`, `bom/openhab-addons/pom.xml` and `CODEOWNERS`; check all three after running the skeleton script.

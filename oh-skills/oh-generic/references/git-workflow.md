@@ -12,7 +12,7 @@ History work (multi-PR split, fold-into-originating-commit, branch clean-up): `g
 
 - **DCO required:** always `git commit -s`. The `prepare-commit-msg` hook appends `Signed-off-by:` automatically from `git config user.name` / `user.email`. The hook also appends a blank line after `Signed-off-by:` — this trailing blank is required.
   - **Exception (openHAB contributing guide):** sign-off is NOT required for spelling/grammar fixes or single-line documentation changes. Still fine to add `-s` anyway for consistency — this exception just means its absence isn't a defect on those specific commit types.
-- **Never add `Co-Authored-By: Claude ...`** or any AI co-author trailer.
+- **Never add `Co-Authored-By: Claude ...`** or any AI co-author trailer (user decision; review it when the openHAB AI guideline, openhab-distro discussion 1920, takes effect).
 - **Never add AI attribution anywhere public:** no "🤖 Generated with [Claude Code](https://claude.com/claude-code)" footer or similar in commits, PR bodies, issues, comments or community posts; strip it from any template or tool default before posting.
 - Sign-off is tied to the committer identity — do NOT change `user.name` or `user.email` for a commit.
 - **Branch naming (openHAB convention):** `XXX-short-description`, where `XXX` is the GitHub issue number, for both bugfix and feature branches. Feature branches should have an issue filed first (see Feature Issue Template below) before the branch is named against it.

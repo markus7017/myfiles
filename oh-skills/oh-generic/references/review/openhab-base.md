@@ -126,7 +126,7 @@ If any of the following appear in the diff: channel ID rename, channel type chan
 - Flag "Accumulated" in a description when the value is an instantaneous sum (not a time-integral). Use "Total instantaneous … across all meters" instead.
 - Flag descriptions that mention firmware reset behavior (e.g. "might reset on restart") without specifying which device generation this applies to.
 - Flag missing sign-convention explanation for signed quantities (power factor range, reactive power sign).
-- Label must be 3–5 words and must not include a unit suffix (units belong in the channel-type `<dimension>` / `<unit>` metadata, not the label).
+- Label: at most 2–3 words and under 25 characters, capitalized (official review checklist); it must not include a unit suffix (units belong in the channel-type `<dimension>` / `<unit>` metadata, not the label).
 - The `<state pattern="...">` decimal precision (e.g. `%.1f`) must match the precision the value is
   actually rounded/stored to on the code side before being written to the channel (whatever rounding
   mechanism the binding uses — a shared digits constant/helper, explicit `setScale`, etc.), which in
@@ -203,12 +203,8 @@ comment for a genuinely non-obvious WHY (a hidden invariant, a firmware/API quir
 for a specific bug class). Keep it to the minimum needed to convey that WHY — no multi-sentence
 narration, no restating the rule's own history.
 
-**Line style: `//` for one line, `/* */` for more than one.** A comment that needs more than one
-line reads as a block, not as a stack of trailing remarks — use `/* ... */` (or `/**\n * ...\n */`
-for the multi-line body) once the WHY doesn't fit on one line. Don't let that become an excuse to
-write more: a comment that still runs 4+ lines inside `/* */` is almost always restating the code
-or narrating history that belongs in the commit message — cut it back to the one or two sentences
-that carry the actual invariant, and drop the rest instead of reformatting it as a block.
+**Line style:** `topics/code-style.md §Code Comments`. A comment that needs 4 or more lines usually restates code or
+narrates history: cut it to the one or two sentences that carry the invariant.
 
 **Severity:** `MINOR`, but always remove before commit.
 

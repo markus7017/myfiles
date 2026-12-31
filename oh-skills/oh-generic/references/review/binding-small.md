@@ -35,7 +35,7 @@ Report: BLOCKER if breaking change is undocumented.
 ### Angle 3 — CI Quick Check
 
 Verify:
-- No `@author` Javadoc in any new test class
+- Class-level `@author` Javadoc present in every new class, tests included
 - No underscore in new test method names
 - No non-EN `.properties` file modified
 - No `@text/...` reference in new XML

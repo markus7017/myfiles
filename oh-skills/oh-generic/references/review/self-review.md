@@ -130,6 +130,12 @@ in a shared file to this PR's subject.
 
 ---
 
+## 10. Get a second view on large changes
+
+For a new binding or more than about 800 changed lines, let a fresh session or another model review the branch, with only the diff, the issue and the rules, not the history of how it was built.
+Starting agents or paid reviews needs the user's OK.
+Treat the results as in `patterns-state.md §21`.
+
 ## When findings still escape
 
 Do a post-mortem on the escaped finding, not on the fix: for each item the reviewer found, name

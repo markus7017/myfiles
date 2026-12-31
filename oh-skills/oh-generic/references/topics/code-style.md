@@ -9,5 +9,5 @@
 - **Inline comments only where they add real non-obvious "why"** — a hidden constraint, a workaround for a specific device/firmware quirk, a subtle invariant. Never comment what the code already says (e.g. `// constructor`, restating the next line).
 - **When a comment is warranted, keep it to one line.** Reviewers reject verbose comment blocks explicitly — e.g. lsiepel on PR #21287 (2026-07): "This PR again contains so many verbose comments. Code should be self explanatory or if absolutely needed, please keep the comments short and concise."
 - **A comment spanning 4 or more lines uses a `/* ... */` block instead of stacked `//` lines** (user rule, 2026-09). Under 4 lines, keep using `//` per line.
-- **No comments at all in unit test classes** — see `topics/tests.md §Test Conventions`; this includes no class-level Javadoc/`@author`.
-- Canonical sources: openHAB's own `AGENTS.md` (repo root) — "Add meaningful code comments where helpful" / "Avoid obvious comments (e.g., `// constructor`)" — and the official guidelines page above (Javadoc requirement only; it does not otherwise address inline comment style).
+- **Test classes:** only the class-level Javadoc with `@author`, see `topics/tests.md §Test Conventions`.
+- Canonical sources: openHAB's own `AGENTS.md` (repo root, §Code Comments and §Author Attribution) and the official guidelines page above (Javadoc requirement only; it does not otherwise address inline comment style).

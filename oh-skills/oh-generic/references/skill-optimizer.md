@@ -20,6 +20,9 @@ oh-<name>/
 - No reference file next to `SKILL.md`; new files always go to `references/`.
 - Same topic, same file name in every skill (`personal.md`, `esaca-setup.md`, `translations.md`, `method-signatures.md`, ...); the binding file holds only the delta.
 - Inside a skill, files are named relative to `references/` (`protocol.md`, `devices/meter.md`); cross-skill links name the skill (`oh-generic` → `esaca-setup.md`).
+- A rule is only added if it is openHAB-specific, contradicts usual practice, or comes from a real finding. What a capable agent does anyway stays out.
+- Rules are written once in `topics/`; build and review files refer to them.
+- The add-ons repo's `AGENTS.md` files are loaded there automatically: don't copy them. Last compared with revision `97355c2e97` (2026-12-31); on update check only `git log 97355c2e97.. -- AGENTS.md '**/AGENTS.md'`.
 - Every new file gets, in the same change, a `<!-- KEYWORDS: -->` header and a keyword-routing row in `SKILL.md`; routing lives in that table, not in loose paragraphs.
 - Applies on every skill edit, not only on "optimize skill".
 
