@@ -47,7 +47,7 @@ PR split and mechanics: `pr-plan.md`.
 | DTO null guards? | `XSenseDtoUtil.orDefault/orEmpty/orZero` for descriptive fields; explicit checks for ids |
 | X-Sense Manager? | beta: `/xsense/manager`, jakarta servlet whiteboard, same-origin check on POST, renderer `XSenseManagerPage` |
 | Things without discovery? | Yes; `.things` example in README |
-| Jar for testing? | `~/Dev/myfiles/xsense/org.openhab.binding.xsense-<ver>-SNAPSHOT-<label>.jar` (`xsense_beta` → `beta`), then `~/Dev/myfiles/push.sh`; default set 5.4.0 + 5.2.6 (`oh-generic` → `dev-builds.md`) |
+| Jar for testing? | `~/Dev/myfiles/xsense/org.openhab.binding.xsense-<ver>-SNAPSHOT-<label>.jar` (`xsense_beta` → `beta`), then `~/Dev/myfiles/push.sh`; only a plain 5.4.0-SNAPSHOT build, no Gson relaxation, no legacy lines (user 2026-12-31) |
 | Eclipse debug? | Add the binding to `openhab-distro` `launch/app/pom.xml` + `app.bndrun` (`architecture.md §Local Eclipse debug wiring`) |
 | Contributor guide? | `DEVELOPER.md` in the bundle (beta) |
 

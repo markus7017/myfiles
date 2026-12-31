@@ -34,7 +34,7 @@ git worktree add --detach $SP/wt <main|branch>     # from the repo root
 cd $SP/wt
 ```
 
-All jars must import Gson `[2.13,3)` so they also run on 5.2.x (core ships Gson 2.13).
+Only jars built for 5.2.x import Gson `[2.13,3)` (core ships Gson 2.13); a binding that is built for 5.4 only (X-Sense) gets a plain build without this flag (user 2026-12-31).
 Gson comes from the core BOM, so `-Dgson.version` has no effect: relax the import through `bnd.importpackage` and keep the module's own entries, because the CLI property replaces them:
 
 ```
