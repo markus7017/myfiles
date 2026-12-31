@@ -650,19 +650,25 @@ Moved to `backlog-channel-audit.md`.
 
 ---
 
-## Model ID gap check against aioshelly (2026-12-31)
+## Model ID gap check (2026-12-31)
 
-Source: `home-assistant-libs/aioshelly` `const.py` (HEAD 2026-12-28) compared with `ShellyDevices.java`; tracked in issue #23162.
+Sources: all KB Gen2+ Wi-Fi device pages (`https://kb.shelly.cloud/knowledge-base/devices`, ~100 pages read), MCP `shelly-api-docs`, `home-assistant-libs/aioshelly` `const.py` (HEAD 2026-12-28) against `ShellyDevices.java` (166 IDs). Tracked in issue #23162.
+mDNS names are derived from the SSID and **unconfirmed** until a `Shelly.GetDeviceInfo` capture exists (registry change gate: ask before adding).
 
-| Model ID | Device | Action |
-|---|---|---|
-| `S3PL-00110CN` | Plug CN Gen3 | add → `shellyplusplugs` (user approved the ID from the API docs, KB has no page; BACK-002) |
-| `S4PL-00415US` | Power Strip 4 US Gen4 | add → `shellyplusstrip` (BLE `0x1862`) |
-| `SPSW-202XE12UL` | Pro 2 UL | add → `shellypro2` |
-| `S4SW-002X16EU` | Shelly 2 Gen4 (no PM) | decision: no matching Thing type |
-| `SPSH-002PE16EU` | Pro Dual Cover PM | needs `cover:1` support (only `cover:0` is read) |
-| `S4CC-0A1XX16EU0`, `S4CC-0D1XX1WW1`, `S4PB-00CU000002` | Fil Pilote, IR Controller, Cury | new functions, own concepts |
-| `S4NL-*` | Nolu | see `devices/nolu.md` |
-| `S3MX-0A`, `S3XT-0S` | X MOD1, X-C | third-party, not planned |
+| Model ID | Device | mDNS (derived) | Action | Source |
+|---|---|---|---|---|
+| `S3PL-00110CN` | Plug CN Gen3 | `shellyplugcng3` | add → `shellyplusplugs`; BLE `0x1867`; page exists, only reachable by slug (BACK-002) | KB, API docs |
+| `S4PL-00415US` | Power Strip 4 US Gen4 | `shellypstripg4` | add → `shellyplusstrip`; BLE `0x1862`; not in KB | aioshelly |
+| `SPSW-202XE12UL` | Pro 2 UL | `shellypro2` | add → `shellypro2`; not in KB | aioshelly |
+| `S4SW-002X16EU` | Shelly 2 Gen4 (no PM) | `shelly2g4` | decision: no Thing type without PM; not in KB (2PM page prints `S4SW-002P16EU`) | aioshelly |
+| `SPSH-002PE16EU` | Pro Dual Cover PM | `shellypro2cover` | needs `cover:1` support (only `cover:0` is read) | KB, aioshelly |
+| `SAWD1` | Wall Display (original 4") | not on page | KB prints `SAWD1`, binding has `SAWD-0A1XX10EU1`: verify on a device | KB |
+| `S4CC-0A1XX16EU0` | Fil Pilote Gen4 | `shellyfpg4` | new function, BLE `0x6003` | KB |
+| `S4CC-0D1XX1WW1` | IR Controller Gen4 | `shellyirctrlg4` | new function, BLE `0x6002` | KB, aioshelly |
+| `S4PB-00CU000002` | Cury | unknown | new function | aioshelly |
+| `S4NL-*`, `S4IC-*` | Nolu (7 models) | see `devices/nolu.md` | new LedStrip component | KB, aioshelly |
+| `S3MX-0A`, `S3XT-0S` | X MOD1, X-C | n/a | third-party, not planned | aioshelly |
 
-Plug M US, Plug C Gen4, Plug S/UK/Outdoor Gen4, 3EM Gen4, EM63 Gen4, Shutter Gen4, I4DC Gen3 and H&T Gen4 are in neither aioshelly nor the KB index: wait for a `Shelly.GetDeviceInfo` capture.
+Verified equal to the binding: all other model IDs printed on the KB pages (Plus, Pro, Gen3, Gen4 incl. UL/ANZ pages).
+No model ID in KB or aioshelly (wait for a capture): Plug M US, Plug C Gen4, Plug S/UK/Outdoor Plug Gen4, 3EM Gen4, EM-63 Gen4, Shutter Gen4, i4DC Gen3, H&T Gen4, Pro 1PM 40A.
+KB slug quirks: model IDs of Pro 1/1PM/2/2PM/Plug S sit on the `-v1`/`-v2` sub-pages; Gen4 KB slugs end in `-gen4`; Nolu pages need `-gen4`.
