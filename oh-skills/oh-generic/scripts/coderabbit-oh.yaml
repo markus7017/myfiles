@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# CodeRabbit config for openhab-addons reviews limited to the Shelly and X-Sense bindings.
+# Kept outside the repo on purpose (never commit it to openhab-addons).
+# CLI: cr review --agent --committed --base-commit <base> -c <this file> [--dir bundles/org.openhab.binding.<id>]
+language: en-US
+reviews:
+  profile: chill
+  request_changes_workflow: false
+  high_level_summary: false
+  poem: false
+  review_status: false
+  path_filters:
+    - "bundles/org.openhab.binding.shelly/**"
+    - "bundles/org.openhab.binding.xsense/**"
+    # private session files inside the bundle, never part of a PR
+    - "!bundles/org.openhab.binding.*/.claude/**"
+    - "!bundles/org.openhab.binding.*/.wolf/**"
+    - "!bundles/org.openhab.binding.*/.rtk/**"
+    - "!bundles/org.openhab.binding.*/CLAUDE.md"
+    # build output and generated translations (Crowdin owns the non-EN files)
+    - "!**/target/**"
+    - "!**/OH-INF/i18n/*_*.properties"
+  path_instructions:
+    - path: "bundles/org.openhab.binding.{shelly,xsense}/src/main/java/**"
+      instructions: >-
+        openHAB 5.4 binding, Java 21, package-wide @NonNullByDefault. Flag null-safety issues, thread-safety
+        problems on callback threads, Thing status misuse (CONFIGURATION_ERROR vs COMMUNICATION_ERROR) and
+        channel updates that bypass the binding's updateChannel() cache. No AI trailers in comments.
+    - path: "bundles/org.openhab.binding.{shelly,xsense}/src/test/java/**"
+      instructions: >-
+        JUnit 5 + Mockito. No @author or Javadoc on test classes, camelCase test names, no RuntimeException.
+    - path: "bundles/org.openhab.binding.{shelly,xsense}/**/*.md"
+      instructions: >-
+        User documentation. Check correctness against the code, markdownlint style, one sentence per line.
+  auto_review:
+    enabled: false
+chat:
+  auto_reply: false

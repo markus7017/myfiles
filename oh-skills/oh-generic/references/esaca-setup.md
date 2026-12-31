@@ -120,6 +120,8 @@ Login without a TTY or localhost callback (`auth login` refuses non-interactive 
 `DO_NOT_TRACK=1` (in `~/.bashrc`) stops the PostHog telemetry; never allow `us.i.posthog.com`.
 Free plan: 3 CLI reviews per hour; run `cr review --agent --base main` on the branch and process findings per `review/README.md`.
 
+Scope limit: pass `-c ~/.claude/skills/oh-generic/scripts/coderabbit-oh.yaml` (path filters for the Shelly and X-Sense bundles, excludes `.claude`/`.wolf`/`.rtk`/`CLAUDE.md`, target and non-EN i18n), and add `--dir bundles/org.openhab.binding.<id>` to restrict the diff itself. Never copy the yaml into the openhab-addons tree.
+
 ## LAN Devices
 
 Devices on the home LAN are blocked by default; HTTP and WebSocket need a rule for the device IPs or subnet.
