@@ -45,7 +45,7 @@ Assign the user, label `work in progress` + `enhancement` at creation (see
 User decision 2026-12-30: combining cloud and local SBS50 MQTT is part of PR2 planning (`local-mqtt.md`).
 Proposed: cloud for inventory, MQTT optional for the same things; test on hardware first (offline behaviour, cloud and local in parallel).
 User decision 2026-12-30: the binding opens its own MQTT connection (`MqttBrokerConnection`, as in meross, dreame, bmwcardata), no dependency on the MQTT binding.
-PR2 scope is defined in openhab-addons#23135 (X-Sense Level 2 Features). Not in scope: WiFi-only devices (#23133), SBS10 (#23134), both not being implemented for now.
+PR2 scope is defined in openhab-addons#23135 (X-Sense Level 2 Features). Not in scope: WiFi-only devices and SBS10, both not being implemented for now; #23133/#23134 were merged into #23135 on 2027-01-01, so there are two X-Sense issues: #21166 (PR1) and #23135 (PR2+).
 Collaboration: SirDocBrown opens PRs against markus7017/openhab-addons (`xsense-pr1` for review findings, `xsense_beta` for everything else), markus7017 merges.
 Broker setup by the binding (cloud write to `2nd_haparam`): potential feature only, opinions asked (convenience vs security).
 A second X-Sense account is mandatory, word it that way (user, 2026-12-30).
