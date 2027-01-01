@@ -73,7 +73,7 @@ lsiepel's concern in #20528 is the number of parallel PRs, long threads and conf
 | One "light fixes" PR after A/B | #22509 (Gen1 dimmer jumps to 100 %), #23068 (time-dependent brightness), #21897 (Plus RGBW PM light profile 404), #22514 (RGBW2 modes) | Light handler; no fix prepared yet, #23068 is a regression of PR #21286 |
 | Switch settings features, later | #19640 (reset auto on/off timers), #22537 (enable/disable inputs), #21798 (RSSI in dB), #20355 (add-on) | New channels, no PR slot now |
 | Investigation only | #23116 (BLU script and WS90 gaps), #21915 (RPC connection closed), #22130 (IP change, branch `shelly_dyniprestart`) | Waiting for logs or a field test |
-| No action | #21651 (constants instead of quoted texts, big diff, conflict risk), #20953 (LoRa, waiting for lsiepel's answer) | |
+| No action | #21651 (constants instead of quoted texts, big diff, conflict risk), #20953 (LoRa) closed 2027-01-01, Shelly offers its own secure LoRa protocol | |
 
 ## Fork branches without a PR (code kept on purpose)
 
