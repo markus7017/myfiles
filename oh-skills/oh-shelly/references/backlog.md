@@ -119,6 +119,44 @@ KB pages tried (all 404): `shelly-plug-m-us-gen3`, `shelly-plug-m-us-gen-3`, `sh
 
 ---
 
+### BACK-083 · Command restore: stale value can overwrite a newer state after a timeout · P3 · C2
+
+`created: 2027-01-01`
+
+`handleCommand()` captures the channel value before the command and republishes it (forced) when the API call fails.
+If the call times out but the device executed it, or a status update arrives meanwhile, the restored old value overwrites the newer state until the next poll.
+Existed before the restore fix (`shelly_fix_cmdrestore`); found in the camera pr3 review.
+**Idea:** skip the restore when the cache changed since the capture (compare against the captured value), or request a status refresh instead of restoring on a timeout.
+
+---
+
+### BACK-084 · Command restore: IllegalArgumentException leaves the Item on the command · P3 · C1
+
+`created: 2027-01-01`
+
+The `IllegalArgumentException` branch of `ShellyBaseHandler.handleCommand()` only logs at debug level, so an invalid command (e.g. unparsable value) keeps the Item on the commanded value.
+**Fix:** restore the captured value there as in the `ShellyApiException` branch.
+
+---
+
+### BACK-085 · REFRESH returns nothing for the dimmer brightness · P3 · C1
+
+`created: 2027-01-01`
+
+`RefreshType` reads `cache.getValue(channelId)`, but the dimmer brightness is cached as the split channels `brightness$Value`/`brightness$Switch`, so a REFRESH on `brightness` publishes nothing.
+**Fix:** fall back to `brightness$Value` as the command restore does since `shelly_fix_cmdrestore`.
+
+---
+
+### BACK-086 · A command rejected by the device takes the whole Thing offline · P2 · C2
+
+`created: 2027-01-01`
+
+`handleApiException()` treats HTTP 4xx/5xx, 401 and invalid JSON from a command like a failed status poll and calls `setThingOfflineAndDisconnect()`, so one rejected command (e.g. an unsupported parameter) sets the Thing OFFLINE.
+**Idea:** for command errors, keep the Thing online for 4xx/5xx responses to a single command, log a warning and restore the Item; go offline only for 401 or connection errors.
+
+---
+
 ## Planned Features
 
 ### BACK-013 · BLU TRV — Gen3 Gateway support · P2 · C3

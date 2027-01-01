@@ -18,6 +18,10 @@ Quick-scan overview. For full research notes, API sources, and implementation de
 | BACK-004 | Plug C Gen4 — add model ID | P3 | C1 | Model ID unknown; no KB page yet |
 | BACK-008 | Energy history — `GetRecords` (stored time-series) | P3 | C3 | Live rolling-buffer part (`by_minute`/energyAvg1/2/3Min) shipped; remaining scope is EMData/EM1Data.GetRecords only |
 | BACK-010 | Plug C PM Gen4 mDNS verify | P2 | C1 | `shellyplusplugcpm` service name unconfirmed |
+| BACK-083 | Command restore overwrites newer state after timeout | P3 | C2 | Pre-existing, found in camera pr3 review |
+| BACK-084 | IllegalArgumentException doesn't restore the Item | P3 | C1 | Pre-existing |
+| BACK-085 | REFRESH returns nothing for dimmer brightness | P3 | C1 | Split channel `brightness$Value` |
+| BACK-086 | Rejected command takes the Thing offline | P2 | C2 | `handleApiException()` shared with status polling |
 | BACK-013 | BLU TRV Gen3 gateway support | P2 | C3 | Build plan: `.claude/plans/blu-trv-build-plan.md` (canonical, delete after MVP lands) |
 | BACK-014 | KVS (Key-Value Store) integration | P3 | C3 | Dynamic keys, polling-only |
 | BACK-015 | Virtual Component integration | P2 | C3 | Plan: `.claude/plans/powered_by_shelly/`; issue #19007; implemented on `shelly_vcomponents`, no PR yet |
