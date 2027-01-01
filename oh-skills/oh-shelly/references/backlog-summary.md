@@ -16,7 +16,7 @@ The backlog is an **index**: one row per topic, the text lives in the linked iss
 | BACK-008 | #20155 | EM Data records / `GetRecords` (stored time series) | EMData, Gen2 notify | later |
 | BACK-013 | #17756 | BLU TRV via BLU Gateway | BLU, gateway script | later; build plan in the private notes |
 | BACK-015 | #19007 | Virtual components | branch `shelly_vcomponents` | own PR after B; research in `backlog.md` |
-| BACK-016 | #21207 | Powered by Shelly (deps #21206) | new handler | later; plan in the private notes |
+| BACK-016 | #21207 (closed 2027-01-01) | Powered by Shelly (deps #21206) | new handler | Declined by the user: very specific, nobody reacted; reopen if someone asks |
 | BACK-021 | #15403 | Pro Dual Cover PM | branch `shelly_procover2pm` | later |
 | BACK-025 | #21874 | The Pill | branch `shelly_pill` | B |
 | BACK-040 | #23176 | Undervoltage and EM limit conditions as alarms | Gen2 status, `device#alarm` | after A/B |
