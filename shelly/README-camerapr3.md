@@ -2023,7 +2023,7 @@ The URL contains a random token instead of requiring an openHAB login and change
 Everyone who can read the item state can open the live view and talk through the camera's speaker.
 The URL also appears in `events.log` and in persisted data, remove it before sharing logs.
 Disable and enable the Thing to get a new URL, a live view that is already open isn't closed by this.
-The live view is only available while the Thing is online.
+The live view isn't available while the Thing is offline.
 The browser must be able to reach the camera directly (same network or VPN), and the live view isn't available in privacy mode.
 To talk through the camera's speaker, enable `sendAudio` in the video widget: the browser sends its microphone in the same WebRTC session.
 Browsers allow microphone access only if the Main UI is opened via HTTPS.
