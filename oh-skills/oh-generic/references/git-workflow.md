@@ -1,6 +1,6 @@
 # openHAB Binding — Git & PR Workflow
 
-<!-- KEYWORDS: PR template, issue template, Feature Issue, Bug Report, Pull Request, PR labels, git commit -s, DCO, Signed-off-by, PR pending, work in progress, breaking change, re-discovery note, Closing section, closing issues, Closes keyword, Development section, closingIssuesReferences, issue linking, bare issue reference, backport, scope discipline, post-rebase, label workflow, additional testing preferred, enhancement, bug, documentation, branch naming, commit message format, DCO exception, duplicate issue, +1 comment -->
+<!-- KEYWORDS: PR template, issue template, Feature Issue, Bug Report, Pull Request, PR labels, git commit -s, DCO, Signed-off-by, PR pending, work in progress, breaking change, re-discovery note, Closing section, closing issues, Closes keyword, Development section, closingIssuesReferences, issue linking, bare issue reference, backport, scope discipline, post-rebase, label workflow, additional testing preferred, enhancement, bug, documentation, branch naming, commit message format, DCO exception, duplicate issue, +1 comment , issue hygiene, edit latest post only, close after merge, bundled PR rules -->
 
 
 History work (multi-PR split, fold-into-originating-commit, branch clean-up): `git-history.md`.
@@ -214,6 +214,16 @@ users:
   catch!", "I want to make sure...", summary-then-repeat structures). Say the thing once, plainly.
 
 ---
+
+## Issue and Post Hygiene (user rules 2027-01-01)
+
+Reason: the maintainers are the bottleneck and criticised long threads, verbose posts and too many parallel PRs (#20528).
+
+- **Short posts.** Issues and comments say the point once; tables only where they replace prose.
+- **Edit instead of append, only for the newest post.** Edit an existing comment or issue body only when it is the latest post of the thread and the new text belongs to the same context; nobody scrolls two posts up. Never edit older posts (see `Closing Section Format` below) and never rewrite someone else's comment. Otherwise write a new, short comment.
+- **Close issues after the fix is merged, not before.** A proposed or tested fix doesn't close an issue. A periodic (background) check lists open issues whose fix is already merged on `main`, with the merge evidence; the user decides.
+- **Bundled PRs:** group by theme, one commit per fix with its own test, a short description, name breaking changes explicitly (PR body and issue), and don't widen the scope while bundling. Apply this as far as it is practical.
+- **Issues stay welcome.** A reported bug or planned feature gets an issue; the index entry names the PR bundle it will go into.
 
 ## Label Workflow
 
