@@ -67,12 +67,13 @@ lsiepel's concern in #20528 is the number of parallel PRs, long threads and conf
 |---|---|---|
 | Done 2027-01-01 | #22336 closed as duplicate of #21620 (bundle D) | Same root cause: two participants, probe on every announcement; the unique information was carried over to #21620 |
 | Cross-linked, not merged (2027-01-01) | #21272 (core `FirmwareUpdateHandler` integration) and #23096 (Gen2+ update check, download proxy, local install) | Different designs; #21272 has an unfinished discussion, a member also pointed to #21262/#21278. Webcharlyx's question in #23096 is still unanswered |
-| Stays separate, tracked in the camera plan | #23082 (zone switches) in #23155 part 4 | Reporter scheuerer stays informed |
+| Done 2027-01-01 | #23082 (zone switches) closed, tracked in #23155 part 4; #23081 (WS90 gaps) closed into #23116; #23148 (Flood Gen4 buttons) closed into #23149 (retitled, covers both) | Same topic, context kept in the carried-over comment |
+| Not merged | #23178 (counters) into #19640 (auto on/off timers) | #19640 is unresolved (`autoOn`, `autoOff`, `timerActive` exist on `main`, the reset channels are unclear); the counters are a different status block |
 | Follow-ups after the vcomponents PR | #21851, #21852, #23149 under #19007 | Same component family |
 | One "roller fixes" PR after A/B | #23129 (Gen1 quick reversal), #21932 (Plus 2PM end stop) | Roller position handling, no fix prepared yet |
 | One "light fixes" PR after A/B | #22509 (Gen1 dimmer jumps to 100 %), #23068 (time-dependent brightness), #21897 (Plus RGBW PM light profile 404), #22514 (RGBW2 modes) | Light handler; no fix prepared yet, #23068 is a regression of PR #21286 |
 | Switch settings features, later | #19640 (reset auto on/off timers), #22537 (enable/disable inputs), #21798 (RSSI in dB), #20355 (add-on) | New channels, no PR slot now |
-| Investigation only | #23116, #23081 (BLU script and WS90 gaps), #21915 (RPC connection closed), #22130 (IP change, branch `shelly_dyniprestart`) | Waiting for logs or a field test |
+| Investigation only | #23116 (BLU script and WS90 gaps), #21915 (RPC connection closed), #22130 (IP change, branch `shelly_dyniprestart`) | Waiting for logs or a field test |
 | No action | #21651 (constants instead of quoted texts, big diff, conflict risk), #20953 (LoRa, waiting for lsiepel's answer) | |
 
 ## Fork branches without a PR (code kept on purpose)
