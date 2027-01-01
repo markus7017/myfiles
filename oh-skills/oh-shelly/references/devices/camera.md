@@ -200,6 +200,10 @@ Current plan (posted in issue #21865, 7707761858): PR 1 basic+storage (#22788) �
 - be6b2c6f9e `camera#visionState` (read-only day/night from status `vision.state`; moved here from the PR 2 plan). Created when status and `night_vision` config exist (Window Camera has none). `mergeStatus` keeps the last vision, so `getVisionState` returns UNDEF unless streamer=running and privacy off.
 - a1122241db `onvif.enable` parsed only (never user/pass); `isRtspLocked`: rtspEnabled OFF while ONVIF on → warn + restore ON, no RPC.
 - Full build 1714 green. Candidates still open: `streams` count (active viewers), `errors[]`.
+- Additions (2026-12-31): image setting channels (`imageBrightness` … `antiFlicker`, `ShellyComponentCameraVideo`) and `onvifEnabled` (ON also enables RTSP). This replaces the 2026-12-15 trade-off above for `video.*` and `onvif.enable`.
+- Live view URL: token is renewed in `initialize()` and `dispose()`, the servlet skips stopping Things, `getLogValue()` masks both URL channels in the binding's debug log. `events.log` and persistence still contain it (README says so).
+- `mergeFullStatus()` for a polled status (a missing `vision` clears the state), `mergeStatus()` for `NotifyStatus` deltas.
+- Open: the WebRTC session isn't released by the binding when the browser closes (`session_id` unused, three streams in total); testers were asked to reopen the live view several times.
 - API doc 2026-12: `Storage.UploadSound` exists (opus files under `sounds/`, played with `Camera.PlaySound file`) → PR 5 AudioSink is no longer blocked by a missing upload RPC (needs transcoding to Opus).
 
 ## Commit layout for cherry-picking (user request 2026-12-15)

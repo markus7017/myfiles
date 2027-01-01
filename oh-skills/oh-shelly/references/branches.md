@@ -48,7 +48,7 @@ All other branches are still on the 5.3 line and identical to the fork; rebase b
 | Branch | Issue | State | Note |
 |---|---|---|---|
 | `shelly_camera_pr2` | #21865 | On top of pr1: snapshot, activity, motion zones (updated from device status); head 7b6d46bade (2026-01-01, commit titles without `[shelly]`) | No PR until #22788 is merged (user decision). Jars `camerapr2` published |
-| `shelly_camera_pr3` | #21865 | On top of pr2: WebRTC live view (`webrtcUrlMain/Sub`, talk via `sendAudio` documented, untested), `visionState`, RTSP/ONVIF guard, offer size limit; head 3f0bdb93bd (2026-01-01, commit titles without `[shelly]`) | Stacked workflow in `devices/camera.md` |
+| `shelly_camera_pr3` | #21865 | On top of pr2: WebRTC live view (`webrtcUrlMain/Sub`, talk via `sendAudio` documented, untested), `visionState`, RTSP/ONVIF guard, offer size limit, image settings, `onvifEnabled`, live view URL masked in the debug log; reviewed by CodeRabbit CLI and Claude; head f2499836b9 (2026-12-31, commit titles without `[shelly]`). Jars `camerapr3` published, test request in #23155 | Stacked workflow in `devices/camera.md` |
 | `shelly_fix_blugwscript` | #23109, #23103 | BLU gateway script is only removed when the option changes from on to off | Confirmed by testers, open PR when allowed |
 | `shelly_camera` | #21865 | Pre-PR state of the camera (2026-10-09), superseded by `shelly_camera_pr1` | Candidate for deletion once #22788 is merged |
 | `shelly_fixlowbat` | #22429 | Gen1 CoIoT battery update re-evaluates `lowBattery`; dk8pn confirmed on Gen1 H&T (2026-12-15) | Rebase on 5.4 main, open PR |

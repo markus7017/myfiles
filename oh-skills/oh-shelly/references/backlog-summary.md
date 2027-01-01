@@ -70,6 +70,7 @@ Quick-scan overview. For full research notes, API sources, and implementation de
 | BACK-079 | Gen2 announcements handled twice (`_http._tcp` + `_shelly._tcp`) | P3 | C1 | Two participants → two discovery HTTP calls + two `onDeviceWakeup` per wake-up; dedupe at the source |
 | BACK-080 | mDNS discovery probes already-added Things over HTTP on every announcement | P3 | C2 | EOFException/connection reset on busy devices (Camera, PR #22788 field test); skip probe when the Thing exists, still call `onDeviceWakeup`; combine with BACK-079 |
 | BACK-081 | Hardening follow-ups | P2 | C2 | Details only in the private project notes (`.claude/security-review.md`, `SEC-xx`), never here |
+| BACK-082 | Failed command doesn't restore the Item state | P3 | C1 | `ShellyBaseHandler.handleCommand()` restores `oldValue` without force, the channel cache suppresses the unchanged value; use `updateChannel(id, value, true)`; affects all devices, found in the camera part 3 review |
 
 ---
 

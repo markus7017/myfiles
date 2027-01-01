@@ -30,6 +30,7 @@ In the worktree from `oh-generic/references/dev-builds.md §Shared Setup`:
    Branch code written against the Jetty 12 client after the migration isn't covered by the revert and fails with a missing `org.eclipse.jetty.client.ContentResponse`/`Request` (seen on `shelly_camera_pr2`, `Shelly2ApiRpc`, 2026-12-29). Switch those imports to `org.eclipse.jetty.client.api.*` and replace `request.headers(h -> h.add(name, value))` with `request.header(name, value)`.
    Save a branch's resolved legacy diff as `$SP/leg526.patch` and reuse it for its next legacy build instead of resolving the conflicts again.
    Since the Manager auth fix: keep the `org.openhab.core.io.rest.auth` dependency in pom.xml (drop only the Jetty ee10 one), keep `followRedirects(false)` in `ShellyManagerPage` with the Jetty 9 `request.header(...)`, and switch `ShellyManagerAuth` plus `ShellyManagerServletTest` from `jakarta.servlet`/`jakarta.ws` to `javax.*`. `ShellyManagerOtaPageTest` uses the Jetty 12 client API, so build with `-Dmaven.test.skip=true` instead of `-DskipTests`.
+   Camera part 3: in `ShellyCameraStreamServlet` also switch `org.osgi.service.servlet.whiteboard.propertytypes` to `org.osgi.service.http.whiteboard.propertytypes`. Afterwards check that the DS descriptor in the jar still has the pattern `/shelly/camera/*`.
 2. **Patch the 2-argument `updateStatus` overrides** (since #21904, 4783cad9cc). Core 5.2.x and 4.3 lack them:
    ```bash
    python3 ~/.claude/skills/oh-shelly/scripts/patch_status.py $SP/wt
@@ -75,3 +76,7 @@ The user's `myfiles/cp4.sh` copies straight from the working tree, which no long
 ## Cleanup
 
 After `git worktree remove`, restore the 4.x tree with `git checkout -- . && git clean -fd` in `~/Dev/openhab-4/...` if needed.
+
+## CodeRabbit CLI review (before the Claude review)
+
+`coderabbit review --agent --deep --committed --base-commit <sha> -c AGENTS.md`, run from the branch worktree. Three reviews per hour are included, never use `--use-credits`. No config file in the repo (it would end up in the PR). Verify every finding against the code.
