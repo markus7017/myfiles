@@ -248,7 +248,7 @@ Number:Dimensionless Garage_CO       "CO Garage [%.0f ppm]"    { channel="xsense
 With `liveUpdates` enabled, the `account` thing keeps a connection to the AWS IoT endpoint of the X-Sense cloud for every home, as the X-Sense app does.
 It receives the state changes the base stations report and whether they are connected, so alarms and other states change without waiting for the next poll.
 Polling continues as a fallback with the configured `refreshInterval`.
-If the live connection is lost, the binding reconnects on its own; the thing status does not change, because polling still works.
+If the live connection is lost, the binding reconnects on its own and then polls once to catch up on missed changes; the thing status does not change, because polling still works.
 
 The `events#event` trigger channel of the `home` thing passes every event the cloud sends for the home with its unchanged JSON payload.
 The format of these events is not documented, so check the payloads in the event log before using them in rules:
