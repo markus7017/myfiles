@@ -11,7 +11,7 @@ All other branches are still on the 5.3 line and identical to the fork; rebase b
 
 ## PR bundles (user decision 2027-01-01)
 
-The maintainers are the bottleneck: group the finished work into four themed PRs, one commit per fix, and keep at most 2 PRs open at the same time (camera pr1 #22788 counts). No PR is opened before the user says so.
+The maintainers are the bottleneck: group the finished work into four themed PRs, one commit per fix, and keep at most 5 PRs open at the same time (user decision 2027-01-01, overrides the earlier cap of 2; camera pr1 #22788 counts). No PR is opened before the user says so.
 
 | Order | Bundle | Content | Branch |
 |---|---|---|---|
@@ -29,7 +29,7 @@ The source branches stay as they are (fork, no PR) until their content is carrie
 
 | Branch | PR (issue) | State 2026-12-30 | Next step |
 |---|---|---|---|
-| `shelly_camera_pr1` | #22788 (#21865) | dk8pn confirmed part 1 (2026-12-30); CodeRabbit-reviewed, marked ready, lsiepel re-requested 2026-12-31 (head 882c5a5066) | Wait for lsiepel's review; rebase `shelly_camera_pr2/pr3` onto the new pr1 tip |
+| `shelly_camera_pr1` | #22788 (#21865) | dk8pn confirmed part 1 (2026-12-30); CodeRabbit-reviewed, marked ready, lsiepel re-requested 2026-12-31 (head bfc898c2cf, 2027-01-01: new commit reverts the unrelated light cleanups) | Wait for lsiepel's review; rebase `shelly_camera_pr2/pr3` onto the new pr1 tip |
 | `shelly_fix_alarm` | #22487 (#20467) | 2026-12-31: partial status updates keep the alarm state (mute sends only the changed field), first alarm after a restart triggers, Flood Gen4 Rain Mode doesn't trigger `FLOOD`; PR head 9acce32f18, jars `fixalarm` updated | matmai retest (mute, restart, Rain Mode), then lsiepel re-review of the two open threads; scheuerer to post the `STATUS_UPDATE` startup alarm log; Flood Gen4 buttons → separate issue |
 | `shelly_fix_relaycha` | #22486 (#21205) | lsiepel approved, alaub81 confirmed the latest build (2026-12-30) | CodeRabbit clean; LGTM comment posted, lsiepel re-requested 2026-12-31; wait for merge |
 | `shelly_fix_trv_targettemp` | #22488 (#16410) | CodeRabbit fix 2026-12-31 (head 7082d1dbe9, pending target sent before the status poll); no tester since 2026-11-28 | Find a TRV tester; rebuild `fixtrv_targettemp` jars before asking |
@@ -55,7 +55,6 @@ The source branches stay as they are (fork, no PR) until their content is carrie
 | #21915 | "RPC connection closed abnormally" | Analyse ErikDB87's logs in community thread t/170650 |
 | #23101 | Dimmer Gen3 brightness | sainot12 confirmed: Brightness Auto-ON was off; close (README text in #23128) |
 | #22496 | Plug-S no consumption | Reporter: OK after restart → close |
-| #20953 | LoRa | lsiepel asks to confirm #19006 covers everything or say what's missing |
 
 **Default jar set** when publishing: 5.4.0 + 5.2.6; 5.3.1 and 4.x only on explicit request (`dev-builds.md`).
 
@@ -80,8 +79,8 @@ lsiepel's concern in #20528 is the number of parallel PRs, long threads and conf
 
 | Branch | Issue | State | Note |
 |---|---|---|---|
-| `shelly_camera_pr2` | #21865 | On top of pr1: snapshot, activity, motion zones (updated from device status); head 7b6d46bade (2026-01-01, commit titles without `[shelly]`) | No PR until #22788 is merged (user decision). Jars `camerapr2` published |
-| `shelly_camera_pr3` | #21865 | On top of pr2: WebRTC live view (`webrtcUrlMain/Sub`, talk via `sendAudio` documented, untested), `visionState`, RTSP/ONVIF guard, offer size limit, image settings, `onvifEnabled`, live view URL masked in the debug log; reviewed by CodeRabbit CLI and Claude; head 944b4fa1cc (2027-01-01: cmdrestore commit replaced by `ee400009c8`, review findings 3-6 and CodeRabbit findings fixed, jars `camerapr3` updated, commit titles without `[shelly]`). Jars `camerapr3` published, test request in #23155 | Stacked workflow in `devices/camera.md` |
+| `shelly_camera_pr2` | #21865 | On top of pr1: snapshot, activity, motion zones (updated from device status); head 2ce718e876 (2027-01-01, rebased onto the new pr1, commit titles without `[shelly]`) | No PR until #22788 is merged (user decision). Jars `camerapr2` published |
+| `shelly_camera_pr3` | #21865 | On top of pr2: WebRTC live view (`webrtcUrlMain/Sub`, talk via `sendAudio` documented, untested), `visionState`, RTSP/ONVIF guard, offer size limit, image settings, `onvifEnabled`, live view URL masked in the debug log; reviewed by CodeRabbit CLI and Claude; head 723bb638dc (2027-01-01, rebased onto the new pr1; earlier 944b4fa1cc: cmdrestore commit replaced by `ee400009c8`, review findings 3-6 and CodeRabbit findings fixed, jars `camerapr3` updated, commit titles without `[shelly]`). Jars `camerapr3` published, test request in #23155 | Stacked workflow in `devices/camera.md` |
 | `shelly_fix_mgrsession` | #23102 | Manager login kept in the binding (own `HttpOnly` cookies `ShellyManagerLogin`/`ShellyManagerSession`, no `HttpSession`), idle timeout 10 min unchanged; root cause is Pax Web 11 dropping the root context's `SessionHandler` from the ID manager (alaub81 analysis); head ec8d22e850 (2027-01-01), jars `fixmgrsession` posted in #23102 | Wait for tester results (alaub81, Larsen-Locke, dk8pn), then PR. Login duration 10 min idle / 60 min token kept for now (user 2027-01-01); options (idle timeout setting, token check only at login via `UserRegistry`, refresh token, core `TOKEN_LIFETIME`) asked to lsiepel in #23102 comment 8282146637; own credential login screen rejected |
 | `shelly_fix_blugwscript` | #23109, #23103 | BLU gateway script is only removed when the option changes from on to off | Confirmed by testers, open PR when allowed |
 | `shelly_camera` | #21865 | Pre-PR state of the camera (2026-10-09), superseded by `shelly_camera_pr1` | Candidate for deletion once #22788 is merged |

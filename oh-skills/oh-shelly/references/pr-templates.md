@@ -98,7 +98,7 @@ Before opening a PR, scan `backlog-summary.md` (the index: one row per topic wit
 - Re-check each candidate on `origin/main` and in its issue thread first (it may be fixed, obsolete or already answered).
 - Name the added items and their issues in the PR summary (`Fixes #nnn`); for `SEC-xx` describe only the user-visible change.
 - Tell the user which items were added and which were left out, and remove merged items from the index.
-- Keep at most 2 Shelly PRs open at the same time, group by theme (`branches.md §PR bundles`); the maintainers are the bottleneck.
+- Keep at most 5 Shelly PRs open at the same time (user decision 2027-01-01), group by theme (`branches.md §PR bundles`); the maintainers are the bottleneck.
 - Bundle rules (one commit per fix, short description, breaking changes named, no scope creep) and the posting rules: `oh-generic` `git-workflow.md §Issue and Post Hygiene`.
 
 ## Pull Request — Shelly-Specific References
