@@ -9,6 +9,21 @@ Keep only current, actionable state here; history lives in git and the PR thread
 **Rebased onto `main` f802c002c1 and pushed 2026-12-29:** `shelly_camera_pr1..pr3`, `shelly_fix_alarm`, `shelly_fix_relaycha`, `shelly_pill`, `shelly_vcomponents`, `shelly_unipc`. Later commits are on top, see the rows below. The published 5.4.0 + 5.2.6 jars match these tips; testers were asked in each issue. No new PRs until the user says so.
 All other branches are still on the 5.3 line and identical to the fork; rebase before the next push (seime's #22905 changed the init path in `ShellyBaseHandler`, expect conflicts).
 
+## PR bundles (user decision 2027-01-01)
+
+The maintainers are the bottleneck: group the finished work into four themed PRs, one commit per fix, and keep at most 2 PRs open at the same time (camera pr1 #22788 counts). No PR is opened before the user says so.
+
+| Order | Bundle | Content | Branch |
+|---|---|---|---|
+| 1 | **B** Device fixes | `shelly_fix_blugwscript` (#23109/#23103), `shelly_pill` (#21874), `shelly_fixlowbat` (#22429), `shelly_fixtimestamp` (#20351), confirmed model IDs only (`S3PL-00110CN`, BACK-002; the rest waits for a real `Shelly.GetDeviceInfo`), README rows BACK-069 | new `shelly_bundle_devices` |
+| 2 | **A** Robustness | `shelly_fix_pollingstop` (077), `shelly_fixshutdown` (074), `shelly_fix_cmdrestore` (082, 084, 085), BACK-083 (timeout: don't restore, request a status refresh; restore only for HTTP 4xx/5xx/401/invalid JSON), BACK-086 (rejected command keeps the Thing ONLINE, own commit and own issue), null guards 052/053/056/076, fwversion 062, Gen1 auth 073, BACK-051 (Java to `Number:Time`/`Number:Dimensionless`, mention the possible breaking change in the PR body), BACK-054 (remove unused channel types only after checking the migration tables) | new `shelly_bundle_robust` |
+| 3 | **D** mDNS | BACK-079 + 080 (#21620) | new `shelly_fix_mdns` |
+| after #22788 | **C** Camera | pr2 then pr3 (`devices/camera.md`) | `shelly_camera_pr2/pr3` |
+
+Postponed until A and B are merged: BACK-017 (`channelsCreated`), BACK-061 (poll vs. WebSocket access to `profile.status`); both C3 with design work.
+Still to check before adding: BACK-049/050 (roller and DW2 event triggers) change what rules see; verify against the channel definitions first, then add to A as a separate commit or drop.
+The source branches stay as they are (fork, no PR) until their content is carried into the bundle branch; `shelly_fix_cmdrestore` also stays in the `camerapr3` jars until A is merged.
+
 ## Open PRs
 
 | Branch | PR (issue) | State 2026-12-30 | Next step |
