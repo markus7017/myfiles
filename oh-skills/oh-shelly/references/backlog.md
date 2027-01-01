@@ -11,42 +11,6 @@ Each entry preserves research findings, source URLs, and implementation notes.
 
 ---
 
-## Meter Features
-
-### BACK-008 · Energy consumption history — GetRecords (stored time-series only) · P3 · C3
-
-`created: 2026-06-20` · `researched: 2026-06-20` · `updated: 2026-07-16`
-
-**Status:** API 1 (live rolling buffer) is **DONE** — implemented in `shelly_extmeters` as `energyHistMin1`/`energyHistMin2`/`energyHistMin3` (independent per-minute samples) + `energyAvgLast3Min` (the true 3-minute average), sourced from `aenergy.by_minute[0..2]` on both the RPC live-status path and the polling path. Remaining scope is API 2 only (stored time-series records), which is a materially different feature — historical/persisted data export rather than a live rolling-average channel.
-
-**Context:** Shelly Gen2+ devices store energy history at regular intervals. Two distinct APIs exist.
-
-**API 1 — Live rolling buffer (switch:0 devices) — DONE, see Status above:**
-- `Switch.GetStatus` returns `aenergy.by_minute` — array of 3 elements (indices 0-2), last 3 completed minutes of Wh consumption, `by_minute[0]` = most recent
-- `aenergy.minute_ts` — Unix timestamp of the oldest entry
-- Available on: any device with `switch:0` (Plus 1PM, 2PM, plugs, etc.)
-- Useful for: short-term trending, sparkline charts
-
-**API 2 — Stored time-series records (EM/EMData devices) — remaining open scope:**
-- `EMData.GetRecords` / `EM1Data.GetRecords` — returns timestamped energy records
-- `EMData.GetData` — CSV export
-- `EMData.GetNetEnergies` — net import/export summary
-- Storage interval: 1 minute (Pro 3EM), 5 minutes (3EM Gen3/4)
-- Retention: depends on device flash capacity
-
-**Implementation approach:**
-- Could expose as `Number:Energy` channels with timestamp: `lastMinuteWh`, `lastHourWh`
-- Alternatively, trigger a `GetRecords` poll and push into openHAB persistence directly
-- `by_minute[0]` = most recent completed minute (trivial to expose as a channel)
-- Hourly/daily aggregation requires client-side summing
-
-**Sources:**
-- `docs/ComponentsAndServices/Switch.mdx` → `Switch.GetStatus` → `aenergy.by_minute`
-- `docs/ComponentsAndServices/EMData.mdx` → `EMData.GetRecords`, `EMData.GetData`, `EMData.GetNetEnergies`
-- `docs/ComponentsAndServices/EM1Data.mdx` → `EM1Data.GetRecords`
-
----
-
 ## Planned Features
 
 ### BACK-014 · KVS (Key-Value Store) integration · P3 · C3

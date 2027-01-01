@@ -13,7 +13,7 @@ The backlog is an **index**: one row per topic, the text lives in the linked iss
 | ID | Issue | Topic | Area | Bundle / status |
 |---|---|---|---|---|
 | BACK-002 | #23162 | Model IDs and registrations: Plug CN Gen3 (confirmed), Plug M US, Plug C/C PM Gen4, Alarm Bridge, Plug IT/UK, AZ H&T, 3EM/EM/EM63/i4 Gen4, Pro 1/1PM/1PM 40A/2/2PM Gen4 (2, 3, 4, 10, 18-20, 23, 26-28, 30, 34-38) | `ShellyDevices`, thing types | B: confirmed IDs only; rest waits for `Shelly.GetDeviceInfo` |
-| BACK-008 | #20155 | EM Data records / `GetRecords` (stored time series) | EMData, Gen2 notify | later; research in `backlog.md` |
+| BACK-008 | #20155 | EM Data records / `GetRecords` (stored time series) | EMData, Gen2 notify | later |
 | BACK-013 | #17756 | BLU TRV via BLU Gateway | BLU, gateway script | later; build plan in the private notes |
 | BACK-015 | #19007 | Virtual components | branch `shelly_vcomponents` | own PR after B; research in `backlog.md` |
 | BACK-016 | #21207 | Powered by Shelly (deps #21206) | new handler | later; plan in the private notes |

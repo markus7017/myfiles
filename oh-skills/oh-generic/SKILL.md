@@ -18,7 +18,7 @@ All paths below are relative to `references/`.
 | review own branch before push | `review/README.md` + `review/self-review.md` | profile by size |
 | review or re-review someone else's PR | `review/README.md` + `review/foreign.md` | profile by size |
 | answer review comments | `gh-tooling.md` | `review/self-review.md §7`, `§8` |
-| commit, issue, PR text, labels | `git-workflow.md` | |
+| commit, issue, PR text, labels, issue and post hygiene (short posts, edit only the newest post, close after merge, bundled PRs) | `git-workflow.md` | |
 | split or rewrite history before a PR | `git-history.md` | |
 | test jars | `dev-builds.md` | |
 
