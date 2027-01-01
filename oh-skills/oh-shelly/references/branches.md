@@ -65,8 +65,8 @@ lsiepel's concern in #20528 is the number of parallel PRs, long threads and conf
 
 | Proposal | Issues | Reason |
 |---|---|---|
-| Fold into one PR, close the duplicate afterwards | #22336 into #21620 (bundle D) | Same root cause: two participants, probe on every announcement |
-| One topic, one issue | #21272 (native firmware framework) and #23096 (firmware update check and local install) | Both firmware update; continue in #23096 (webcharlyx offered a PR), keep #21272 as the framework reference |
+| Done 2027-01-01 | #22336 closed as duplicate of #21620 (bundle D) | Same root cause: two participants, probe on every announcement; the unique information was carried over to #21620 |
+| Cross-linked, not merged (2027-01-01) | #21272 (core `FirmwareUpdateHandler` integration) and #23096 (Gen2+ update check, download proxy, local install) | Different designs; #21272 has an unfinished discussion, a member also pointed to #21262/#21278. Webcharlyx's question in #23096 is still unanswered |
 | Stays separate, tracked in the camera plan | #23082 (zone switches) in #23155 part 4 | Reporter scheuerer stays informed |
 | Follow-ups after the vcomponents PR | #21851, #21852, #23149 under #19007 | Same component family |
 | One "roller fixes" PR after A/B | #23129 (Gen1 quick reversal), #21932 (Plus 2PM end stop) | Roller position handling, no fix prepared yet |

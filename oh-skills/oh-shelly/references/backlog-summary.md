@@ -27,7 +27,7 @@ The backlog is an **index**: one row per topic, the text lives in the linked iss
 | BACK-071 | #21851 | Virtual Number: map `meta.ui.unit` | vcomponents | after the vcomponents PR; research in `backlog-channel-audit.md` |
 | BACK-072 | #21865, #23155 | Camera | `ShellyCameraHandler` | C; plan in `devices/camera.md` |
 | BACK-073 | #23179 | Gen1 basic auth activation fails the triggering request | `ShellyHttpClient` | A |
-| BACK-079 | #22336 | Gen2 mDNS announcements handled twice | discovery | D |
+| BACK-079 | #22336 (closed, duplicate of #21620) | Gen2 mDNS announcements handled twice | discovery | D |
 | BACK-080 | #21620 | mDNS probes already configured devices on every announcement | discovery | D |
 | BACK-082 | #23180 | Failed commands: restore Item (82), timeout refresh (83), `IllegalArgumentException` (84), dimmer REFRESH (85), rejected command keeps the Thing online (86) | `ShellyBaseHandler.handleCommand()` | A; 82 on `shelly_fix_cmdrestore` |
 
