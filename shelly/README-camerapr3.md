@@ -698,6 +698,10 @@ This is an in-place type change on the same channel ID, not a rename, so there i
 `white#temperature` and `lightN#temperature` were hybrid hybrid `Dimmer` and `Number:Temperature` channels and are now pure `Number:Temperature` only.
 So `Dimmer` type items that were linked to `...#temperature` need to be relinked to the counterpart `...#temperature-pct` channels.
 
+Also the `brightnessAutoOn` configuration parameter is removed.
+A brightness value greater than 0 now always switches the light ON.
+A value of 0 switches it OFF.
+
 ### Extra Channels Features for Lights according to openHAB Light Control Convention
 
 The Shelly lighting ecosystem exposes different mixes of channels for different light models according to their different capabilities.
@@ -2016,9 +2020,10 @@ The binding creates a `zones#motion<id>` channel for each enabled motion zone, l
 The live view uses WebRTC: the browser connects directly to the camera, openHAB only relays the connection setup.
 Add a video widget (`oh-video`) to a Main UI page, set the player type to `webrtc` and use the state of the item linked to `webrtcUrlMain` (or `webrtcUrlSub` for the lower resolution) as source, e.g. `=items.Garden_Camera_WebRTC.state`.
 The URL contains a random token instead of requiring an openHAB login and changes when the Thing is initialized or disabled, so always take it from the item instead of copying it.
-Everyone who can read the item state can open the live view.
+Everyone who can read the item state can open the live view and talk through the camera's speaker.
 The URL also appears in `events.log` and in persisted data, remove it before sharing logs.
 Disable and enable the Thing to get a new URL, a live view that is already open isn't closed by this.
+The live view is only available while the Thing is online.
 The browser must be able to reach the camera directly (same network or VPN), and the live view isn't available in privacy mode.
 To talk through the camera's speaker, enable `sendAudio` in the video widget: the browser sends its microphone in the same WebRTC session.
 Browsers allow microphone access only if the Main UI is opened via HTTPS.
