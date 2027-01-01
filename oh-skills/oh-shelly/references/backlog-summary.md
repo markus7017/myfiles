@@ -20,7 +20,7 @@ The backlog is an **index**: one row per topic, the text lives in the linked iss
 | BACK-021 | #15403 | Pro Dual Cover PM | branch `shelly_procover2pm` | later |
 | BACK-025 | #21874 | The Pill | branch `shelly_pill` | B |
 | BACK-040 | #23176 | Undervoltage and EM limit conditions as alarms | Gen2 status, `device#alarm` | after A/B |
-| BACK-042 | #23177 | Dimmer gamma correction and warmup (42, 43) | `Light.SetConfig` | after A/B |
+| BACK-042 | #23177 (closed 2027-01-01) | Dimmer gamma correction and warmup (42, 43) | `Light.SetConfig` | Declined by the user: very specific, nobody reacted; reopen if someone asks |
 | BACK-044 | #23178 | Switch lifecycle counters | `Switch.GetStatus.counts` | after A/B |
 | BACK-045 | #21204 | Local Network Messaging (LNM) push transport | new receiver | hold: wire protocol still preview; plan in the private notes |
 | BACK-065 | #20351 | `ShellyUtils.getTimestamp()` time zone | `ShellyUtils` | B (`shelly_fixtimestamp`); research in `backlog-channel-audit.md` |
