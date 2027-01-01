@@ -22,6 +22,9 @@ Quick-scan overview. For full research notes, API sources, and implementation de
 | BACK-084 | IllegalArgumentException doesn't restore the Item | P3 | C1 | Pre-existing |
 | BACK-085 | REFRESH returns nothing for dimmer brightness | P3 | C1 | Split channel `brightness$Value` |
 | BACK-086 | Rejected command takes the Thing offline | P2 | C2 | Decided: keep the Thing ONLINE for 4xx/5xx on a command; bundle A, own commit + issue |
+| BACK-087 | Failed light command leaves other channels and the light model changed | P2 | C2 | Duo/bulb/RGBW: power and brightness show the failed values, the same command again sends nothing; roll the model back |
+| BACK-088 | Camera commands with a wrong type or value aren't rejected | P3 | C1 | Anything but ON counts as OFF (also `armed`); night vision mode and motion sensitivity pass any string |
+| BACK-089 | Camera config change restored although it was applied | P3 | C1 | `SetConfig` succeeds, following `GetConfig` fails; handle with BACK-083 |
 | BACK-013 | BLU TRV Gen3 gateway support | P2 | C3 | Build plan: `.claude/plans/blu-trv-build-plan.md` (canonical, delete after MVP lands) |
 | BACK-014 | KVS (Key-Value Store) integration | P3 | C3 | Dynamic keys, polling-only |
 | BACK-015 | Virtual Component integration | P2 | C3 | Plan: `.claude/plans/powered_by_shelly/`; issue #19007; implemented on `shelly_vcomponents`, no PR yet |
