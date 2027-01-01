@@ -236,3 +236,8 @@ From the Shelly API docs (Camera, CameraZone, Storage) and aioshelly/HA; mirrore
 
 - openHAB core `AudioTranscoder` (`org.openhab.core.audio.transcode`, used by `AudioManagerImpl` and the voice dialog) is pure Java and handles only WAV, PCM (signed/unsigned/A-law/µ-law) and FLAC as source and target. `AudioFormat` has no Opus codec (MP3, Vorbis, AAC only as labels). So core can't produce the Opus the camera plays.
 - ffmpeg or any external encoder is not an option (user decision). The remaining route is a pure Java Opus encoder plus an Ogg writer as new binding dependencies (not verified: library choice, license, size, openHAB dependency rules); not moderate, so no part 7 is planned.
+
+## Decision: Settings as Channels (2026-01-01)
+
+The setting additions in the plan (#23155: night vision light threshold and sensitivity, on-screen display, video settings, stream resolution/bitrate, ONVIF) become channels, not app-only settings (user decision).
+The part 3 README still says these settings are "not mapped to channels, configure them in the Shelly app": replace that sentence in the same commit that adds the first of these channels.
