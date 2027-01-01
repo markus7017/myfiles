@@ -278,51 +278,6 @@ character-class edit; add a unit test asserting
 
 ---
 
-### BACK-065 · `ShellyUtils.getTimestamp(zone, timestamp)` may double-apply timezone offset · P3 · C2 · needs device data
-
-`created: 2026-07-16`
-
-**Context:** [Issue #20351](https://github.com/openhab/openhab-addons/issues/20351)
-— raised during #20347 (SAT/DST cleanup) as a design question, not a
-reproduced bug report; flagging here so it isn't lost, not because it's
-confirmed broken.
-
-**The method (`ShellyUtils.java:309`):**
-```java
-public static DateTimeType getTimestamp(String zone, long timestamp) {
-    try {
-        ZoneId zoneId = zone.isEmpty() ? ZoneId.systemDefault() : ZoneId.of(zone);
-        Instant instant = Instant.ofEpochSecond(timestamp);
-        int delta = zoneId.getRules().getOffset(instant).getTotalSeconds();
-        return new DateTimeType(Instant.ofEpochSecond(timestamp - delta));
-    } catch (DateTimeException e) {
-        return getTimestamp(); // falls back to *now*, not UNDEF
-    }
-}
-```
-Callers (all three in `ShellyComponents.java:260,446,704`) pass
-`profile.settings.timezone` and a Gen1 `meter.timestamp`/similar field. If
-that device field is already a normal UTC Unix epoch (the standard
-assumption, and what `Instant.ofEpochSecond(timestamp)` treats it as), then
-subtracting `delta` a second time shifts the result by a full timezone
-offset — wrong by up to ±14h depending on zone. The method only makes sense
-if Shelly Gen1 devices report meter timestamps as a "local epoch" (seconds
-since 1970 *as if* in local civil time) — plausible given Gen1's
-long-documented quirky time handling, but **not confirmed from a real device
-payload** in this pass. Two more design smells noted by the original
-reporter: (1) invalid zone silently falls back to `now()` instead of
-`UNDEF`/`null`, which could mask a bad `timezone` setting as a plausible
-timestamp; (2) truncation to whole seconds is inherent to
-`Instant.ofEpochSecond` and not actually a bug.
-
-**Before touching this:** capture a real Gen1 device's `/status` meter
-`timestamp` field alongside its wall-clock time and `settings.timezone`, to
-confirm whether the value is UTC epoch or local-epoch. Fixing blindly risks
-trading one timestamp bug for another (this already happened once per
-#20347's DST fix).
-
----
-
 ### BACK-068 · `oh-blu-scanner.js` silently drops a truncated known-type BTHome buffer with no log/alarm · P3 · C2
 
 `created: 2026-07-21`
@@ -470,43 +425,6 @@ page, not a primary-source quote).
 
 ---
 
-
-### BACK-071 · Virtual Number: map `meta.ui.unit` to UoM item types · P3 · C2
-
-`created: 2026-10-03` · `researched: 2026-10-03` (feasibility check only, nothing implemented) · issue #21851
-
-**Scope extended (issue):** also map the display type (`meta.ui.view`: Field/Slider/Progress bar/Label/Hidden per device UI) — Label/Progress bar → read-only, Slider → min/max/step (Dimmer for % 0..100), Hidden → still create the channel as advanced. JSON values beyond `field` unconfirmed, capture from a device first.
-
-**Idea:** a Virtual Number component with a unit (e.g. °C) should become a `Number:Temperature` channel, `%` a Dimmer, and other simple units their matching dimension, instead of the plain `Number` (`vcompNumber`) created today on branch `shelly_vcomponents`.
-
-**Findings:**
-- No new XML channel types are needed: openHAB core 5.2.1 `ChannelBuilder.withAcceptedItemType(String)` sets the item type per channel. Keep `vcompNumber` and set e.g. `Number:Temperature` in `createVirtualComponentChannels`. Main UI linking uses the channel's item type. Not yet verified on a running instance.
-- The API docs (`/gen2/DynamicComponents/Virtual/Number`) list `meta.ui.unit` as a plain string (example `"$"`). They don't say whether it is free text and don't list the `view` values (only `field` documented; captures show `button`, `dropdown`). No real device sample with a unit exists. Treat the unit as user text and map through an explicit whitelist (trim, ignore case), never by trusting the openHAB unit parser.
-- Trap: openHAB parses bare `C` as coulomb and `F` as farad. Special-case them to °C/°F. `°C`, `°F`, `%`, `W`, `kW`, `Wh`, `kWh`, `V`, `A`, `lx`, `s`, `min`, `h` parse correctly. Currency (`$`, `€`) stays plain `Number`.
-- `%` → Dimmer only when min/max fit 0..100 (1:1), otherwise `Number:Dimensionless`. Don't scale an arbitrary min/max range onto Dimmer: the existing state description (min/max/step) already gives a slider in Main UI, and scaling hides the real value (a 15..30 set point of 22 would show as 47 %) and can drift on round-trip.
-
-| Device unit   | Item type                                  |
-| ------------- | ------------------------------------------ |
-| °C, C         | Number:Temperature                         |
-| °F, F         | Number:Temperature                         |
-| % (0..100)    | Dimmer                                     |
-| % (other)     | Number:Dimensionless                       |
-| W / kW        | Number:Power                               |
-| Wh / kWh      | Number:Energy                              |
-| V / A         | Number:ElectricPotential / ElectricCurrent |
-| lx            | Number:Illuminance                         |
-| s / min / h   | Number:Time                                |
-| anything else | Number (as today)                          |
-
-**Touch points:**
-- `ShellyChannelDefinitions.createVirtualComponentChannels`: set the item type from the unit.
-- `ShellyVirtualComponents.updateVirtualComponents`: today replaces a channel only on a label change. Also replace it when the item type changes (unit edited on the device). Linked items must then be relinked; no migration, since Things are re-created.
-- `updateVirtualComponentChannel`: publish `QuantityType`/`PercentType` instead of `DecimalType`.
-- `handleVirtualComponentCommand`: convert the command to the device unit (`toUnit`) before the min/max check and `Number.Set`.
-- `getStateDescription`: pattern `%.2f %unit%` for mapped types, literal unit for plain Number.
-- README table plus parameterized tests for mapping, state publishing and command conversion.
-
-**Placement:** fold into C3 ("Provide Enum options and Number range of Virtual Components") or add a separate C6.
 
 ### BACK-074 · `ShellyHttpClient.innerRequest()` swallows the thread interrupt · P3 · C1
 

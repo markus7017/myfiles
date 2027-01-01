@@ -89,7 +89,7 @@ Every `GetStatus`/`GetConfig` field across all 6 types was cross-checked against
 
 ### Open ideas
 
-- BACK-071 (`backlog.md`), issue #21851: map a Virtual Number's `meta.ui.unit` to UoM item types per channel, and its display type (`meta.ui.view`) to read-only/slider behavior (feasibility checked 2026-10-03, not implemented).
+- BACK-071 (`backlog-archive.md`), issue #21851: map a Virtual Number's `meta.ui.unit` to UoM item types per channel, and its display type (`meta.ui.view`) to read-only/slider behavior (feasibility checked 2026-10-03, not implemented).
 - Display types offered by the device UI for a Number (2026-10-03 screenshot): Field, Slider, Progress bar, Label, Hidden. Only `field` is in the API docs; capture the real JSON values from a device before mapping them.
 - User tutorial tracked by issue #21852 (Task, label documentation): setup, Main UI slider/stepper walkthrough, Button in rules, scripts on the device updating components, restrictions.
 

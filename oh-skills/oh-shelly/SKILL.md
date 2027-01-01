@@ -70,7 +70,7 @@ Run from the repo root (`~/Dev/openhab-5.4/git/openhab-addons`, 5.4.0-SNAPSHOT);
 | PR/issue template specifics, review comment mechanics | `pr-templates.md` |
 | open PRs, branches, issues needing action | `branches.md` |
 | open/merged PR overview reports | `open-prs-overview-buildplan.md`, `merged-prs-overview-buildplan.md` |
-| backlog (quick / detail / channel-audit findings) | `backlog-summary.md` / `backlog.md` / `backlog-channel-audit.md` |
+| backlog (quick / detail / channel-audit findings / archive) | `backlog-summary.md` / `backlog.md` / `backlog-channel-audit.md` / `backlog-archive.md` |
 | HA Shelly integration ideas | `ha-inspiration.md` |
 | Crowdin / `shelly.properties` | `translations.md` |
 | community post (`create community message`) | `community-message.md` |

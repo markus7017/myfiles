@@ -2,7 +2,7 @@
 
 <!-- KEYWORDS: backlog index, backlog summary, tier 1, BACK-001, issue index, open items, PR scope check, PR bundles -->
 
-The backlog is an **index**: one row per topic, the text lives in the linked issue. Details of items without an issue are in `backlog.md` (features) and `backlog-channel-audit.md` (channel and bug findings).
+The backlog is an **index**: one row per topic, the text lives in the linked issue. Details of items without an issue are in `backlog.md` (features) and `backlog-channel-audit.md` (channel and bug findings); research of removed rows is in `backlog-archive.md`.
 **Rules:** an entry is removed when its issue or PR is merged; when an issue exists, the entry only links to it (research that isn't in the issue stays in the detail file until it is moved); new findings get an issue first if they will not be fixed in a planned PR bundle right away.
 **Before every PR:** scan this index for rows whose *Area* or *Bundle* matches the PR and fold in what fits the scope, without widening it (`branches.md §PR bundles`).
 
@@ -15,16 +15,12 @@ The backlog is an **index**: one row per topic, the text lives in the linked iss
 | BACK-002 | #23162 (parked, closed 2027-01-01) | Model IDs and registrations: Plug CN Gen3 (confirmed), Plug M US, Plug C/C PM Gen4, Alarm Bridge, Plug IT/UK, AZ H&T, 3EM/EM/EM63/i4 Gen4, Pro 1/1PM/1PM 40A/2/2PM Gen4 (2, 3, 4, 10, 18-20, 23, 26-28, 30, 34-38) | `ShellyDevices`, thing types | B: confirmed IDs only; rest waits for `Shelly.GetDeviceInfo` |
 | BACK-008 | #20155 (parked, closed 2027-01-01) | EM Data records / `GetRecords` (stored time series) | EMData, Gen2 notify | later |
 | BACK-013 | #17756 | BLU TRV via BLU Gateway | BLU, gateway script | later; build plan in the private notes |
-| BACK-015 | #19007 | Virtual components | branch `shelly_vcomponents` | own PR after B; research in `backlog.md` |
-| BACK-016 | #21207 (closed 2027-01-01) | Powered by Shelly (deps #21206) | new handler | Declined by the user: very specific, nobody reacted; reopen if someone asks |
 | BACK-021 | #15403 | Pro Dual Cover PM | branch `shelly_procover2pm` | later |
 | BACK-025 | #21874 | The Pill | branch `shelly_pill` | B |
 | BACK-040 | #23176 (parked, closed 2027-01-01) | Undervoltage and EM limit conditions as alarms | Gen2 status, `device#alarm` | after A/B |
 | BACK-042 | #23177 (closed 2027-01-01) | Dimmer gamma correction and warmup (42, 43) | `Light.SetConfig` | Declined by the user: very specific, nobody reacted; reopen if someone asks |
 | BACK-044 | #23178 (parked, closed 2027-01-01) | Switch lifecycle counters | `Switch.GetStatus.counts` | after A/B |
 | BACK-045 | #21204 (parked, closed 2027-01-01) | Local Network Messaging (LNM) push transport | new receiver | hold: wire protocol still preview; plan in the private notes |
-| BACK-065 | #20351 | `ShellyUtils.getTimestamp()` time zone | `ShellyUtils` | B (`shelly_fixtimestamp`); research in `backlog-channel-audit.md` |
-| BACK-071 | #21851 | Virtual Number: map `meta.ui.unit` | vcomponents | after the vcomponents PR; research in `backlog-channel-audit.md` |
 | BACK-072 | #21865, #23155 | Camera | `ShellyCameraHandler` | C; plan in `devices/camera.md` |
 | BACK-073 | #23179 (parked, closed 2027-01-01) | Gen1 basic auth activation fails the triggering request | `ShellyHttpClient` | A |
 | BACK-079 | #22336 (closed, duplicate of #21620) | Gen2 mDNS announcements handled twice | discovery | D |
@@ -72,6 +68,8 @@ Reopen or recreate when the PR is planned. Bundles as in `branches.md §PR bundl
 | BACK-078 | Plus Smoke (fw 2.0.3) never connects outbound WebSocket | P2 | C2 | needs `Ws.GetConfig`; PR #21960 merged, no issue |
 | BACK-081 | Hardening follow-ups | P2 | C2 | Details only in the private project notes (`.claude/security-review.md`, `SEC-xx`), never here |
 | BACK-087 | Gen2 `errors` loop in `Shelly2ApiClient` overwrites the flags per entry, with several errors only the last one counts | P2 | C1 | A (mentioned in #23176) |
+
+Removed from the index on 2027-01-02 (issue or branch carries the topic, research in `backlog-archive.md`): BACK-015 (#19007), 016 (#21207, declined), 065 (#20351, `shelly_fixtimestamp`), 071 (#21851).
 
 Dropped on 2027-01-01: BACK-049 (won't fix, only the UI options of the roller `event` trigger are wrong), BACK-066 (obsolete, #21015 closed, the raw packets carry no lux value).
 
