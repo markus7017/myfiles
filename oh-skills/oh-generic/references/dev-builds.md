@@ -9,8 +9,8 @@ Naming, myfiles folder and `push.sh` hand-off → §Publish Test Jars below.
 ## Lines
 
 Since 2026-12-29 `main` is 5.4.0-SNAPSHOT; 5.3 lives in the upstream branch `5.3.x` (5.3.1-SNAPSHOT), 5.2 in `5.2.x` (5.2.6-SNAPSHOT).
-**Default jar set: 5.4.0 + 5.2.6.** 5.3.1 and 4.x jars only on explicit request (user decision 2026-12-29).
-A DEV build ships one jar per runtime line the users run, built from the same branch tip.
+**Default jar set: 5.4.0 only**, the regular DEV build based on `main` (user decision 2027-01-01). Jars for 5.3.1, 5.2.x, 5.1 and 4.x are built only on explicit request of a tester or the user; the recipes below stay for that case.
+Posts mention once that builds for older openHAB versions are provided on request, and offer no 5.2.x, 5.1 or 4.x link.
 
 | Line  | `<ver>` in the jar name | `-Dohc.version`                                                              |
 |-------|-------------------------|------------------------------------------------------------------------------|
@@ -19,7 +19,7 @@ A DEV build ships one jar per runtime line the users run, built from the same br
 | 5.2.x | `5.2.6`                 | `5.2.6-SNAPSHOT`                                                             |
 | 4.3.x | `4.3.12`                | `4.3.11` (Java 17)                                                           |
 
-- Label jars in posts by the openHAB version they run on: the `5.4.0` jar as "openHAB 5.3.x / 5.4 snapshot", the `5.2.6` jar as "openHAB 5.2.x" only; never offer the 5.2.6 jar for 5.3 (user correction 2026-12-29).
+- Label the jar in posts by the openHAB version it runs on: the `5.4.0` jar as "openHAB 5.3.x / 5.4 snapshot". A jar built on request for 5.2.x is labeled "openHAB 5.2.x" only and is never offered for 5.3 (user correction 2026-12-29).
 - Maven names the artifact after the tree version (`5.4.0-SNAPSHOT` on main), so rename the jar on copy.
 - Remove jars of a line nobody runs any more, and a branch's jars/README once its PR is merged or closed.
 - Check core availability first: `curl -s -o /dev/null -w '%{http_code}' https://openhab.jfrog.io/openhab/libs-snapshot/org/openhab/core/bom/org.openhab.core.bom.compile/<ver>/maven-metadata.xml`.

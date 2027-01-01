@@ -98,7 +98,7 @@ Detail and incident history: `cross-cutting-rules.md`.
 - **Change-gate:** before pushing a shared-dispatch refactor while a sibling PR is open, diff structurally against the other branch.
 - **Build:** `spotless:apply` + full `clean install` before every push; grep compile output for `Unsafe|Null pointer|never read`; `rm -rf target` before the first post-resume compile; on a spurious `testCompile` "cannot be resolved" retry `mvn -o install`.
 - **Self-review before push:** `oh-generic` → `review/self-review.md` and the 9-item checklist `review/openhab-base.md §13`.
-- **Default jar set: 5.4.0 + 5.2.6.** Build 5.3.1 or 4.x jars only when the user explicitly asks. Recipe, naming, myfiles `push.sh` flow: `dev-builds.md`, `oh-generic` → `dev-builds.md §Publish Test Jars`.
+- **Default jar set: 5.4.0 only** (regular DEV build from `main`, user 2027-01-01). Build 5.3.1, 5.2.x, 5.1 or 4.x jars only on explicit request. Recipe, naming, myfiles `push.sh` flow: `dev-builds.md`, `oh-generic` → `dev-builds.md §Publish Test Jars`.
 - **`initializeThingSerialized()` reruns** after restarts/recovery: reset per-session stats in `initialize()`, not there.
 - **`NotifyStatus` is a delta:** gate `sys` utilization on one `ramSize != null` check; handle standalone delta fields separately.
 - **Watchdog** restarts only on a successful poll or device message, never on mDNS; out-of-band `refreshStatus()` must also `startUpdateJob()`; never auto-retry CONFIGURATION_ERROR on device activity.

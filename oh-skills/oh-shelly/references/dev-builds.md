@@ -3,7 +3,7 @@
 # DEV Builds — Shelly Specifics
 
 Generic multi-line recipe (lines, `-Dohc.version`, Gson import range, worktree, `package` vs `install`, verify, 4.3 Java 17) → `oh-generic/references/dev-builds.md`.
-This file holds only the Shelly naming and legacy patches.
+This file holds only the Shelly naming and legacy patches. Legacy builds (5.3.1, 5.2.x, 5.1, 4.x) are made only on request, the default is the 5.4.0 jar (user 2027-01-01).
 
 ## Variants and naming
 

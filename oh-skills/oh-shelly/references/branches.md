@@ -56,7 +56,7 @@ The source branches stay as they are (fork, no PR) until their content is carrie
 | #23101 | Dimmer Gen3 brightness | sainot12 confirmed: Brightness Auto-ON was off; close (README text in #23128) |
 | #22496 | Plug-S no consumption | Reporter: OK after restart → close |
 
-**Default jar set** when publishing: 5.4.0 + 5.2.6; 5.3.1 and 4.x only on explicit request (`dev-builds.md`).
+**Default jar set** when publishing: 5.4.0 only; 5.3.1, 5.2.x, 5.1 and 4.x only on explicit request (`dev-builds.md`).
 
 ## Issue consolidation (proposal 2027-01-01, nothing closed or merged yet)
 

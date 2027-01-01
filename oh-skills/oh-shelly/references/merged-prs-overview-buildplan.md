@@ -88,7 +88,7 @@ category (oldest first).
 ## Footer
 
 End the report with a single link to the current "regular" (non-topic-suffixed) DEV build
-artifacts, since those replace all the deleted per-PR links (`<ver>` = current main line, e.g. `5.4.0`; add the legacy lines from `dev-builds.md` if they were built):
+artifacts, since those replace all the deleted per-PR links (`<ver>` = current main line, e.g. `5.4.0`; add a legacy line from `dev-builds.md` only if it was built on request):
 
 ```
 ---
