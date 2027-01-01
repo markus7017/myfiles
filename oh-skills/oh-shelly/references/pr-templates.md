@@ -91,12 +91,14 @@ genuine participant to invite.
 
 ## Backlog Check Before Every PR
 
-Before opening a PR, go through `backlog-summary.md` and the private `SEC-xx` list and pick small items that fit into it.
+Before opening a PR, scan `backlog-summary.md` (the index: one row per topic with its issue, area and bundle) and the private `SEC-xx` list for items that match the PR, and check the open `[shelly]` issues for the same area (`gh issue list -R openhab/openhab-addons --search "[shelly] in:title" --state open`).
 
 - Same type only: bug fixes into a bug PR, features into a feature PR. Never mix.
-- Small items only (C1, or a few lines in code the PR already touches), each as its own commit with a test.
-- Name the added items in the PR summary; for `SEC-xx` describe only the user-visible change.
-- Tell the user which items were added and which were left out, and remove merged items from the backlog.
+- Small items only (C1, or a few lines in code the PR already touches), each as its own commit with a test. Don't widen the scope; what doesn't fit stays in the index.
+- Re-check each candidate on `origin/main` and in its issue thread first (it may be fixed, obsolete or already answered).
+- Name the added items and their issues in the PR summary (`Fixes #nnn`); for `SEC-xx` describe only the user-visible change.
+- Tell the user which items were added and which were left out, and remove merged items from the index.
+- Keep at most 2 Shelly PRs open at the same time, group by theme (`branches.md §PR bundles`); the maintainers are the bottleneck.
 
 ## Pull Request — Shelly-Specific References
 

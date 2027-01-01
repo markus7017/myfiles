@@ -39,13 +39,13 @@ done, not yet merged/PR'd as of 2026-09-13).
 
 ---
 
-## 3. BLU TRV — Climate Thing Type (Priority: High) — superseded by `backlog.md` BACK-013
+## 3. BLU TRV — Climate Thing Type (Priority: High) — superseded by issue #17756 (BACK-013)
 
 **What HA does:** models BLU TRV (`SBTR-001AEUV`) as a climate entity — `current_temperature`/`target_C`,
 HVAC action from valve position, external-temperature override, HEAT-only mode, BLE-MAC unique ID.
 
 Still genuinely unimplemented (confirmed 2026-09-13: `ShellyBluApi.java` explicitly ignores BLU TRV
-status fields with a "we don't support BLU TRV yet" comment) — but **`backlog.md`'s BACK-013 is now the
+status fields with a "we don't support BLU TRV yet" comment) — but **issue #17756 (BACK-013, build plan in the private notes) is now the
 authoritative source**, not the sketch below: it has a real device API dump, a corrected RPC method
 name (`Trv.*`, not `TRV.*`), the actual nested response shape, and an explicit MVP-scoped build plan.
 This section's original HA-side description remains useful background; treat the old "Binding action"

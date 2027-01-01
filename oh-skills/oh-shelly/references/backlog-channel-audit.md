@@ -10,28 +10,6 @@ Found via the full-binding cross-check documented in the `oh-shelly` skill's
 each needs its own branch. See `channel-audit.md` for the general audit
 methodology these were found with.
 
-### BACK-049 · Roller `#event` trigger wired to `system:button` instead of `eventTrigger` · P2 · C1
-
-`created: 2026-07-10`
-
-**Problem:** `ShellyChannelDefinitions.java` registers `CHANNEL_EVENT_TRIGGER` for
-`CHGR_ROLLER` against typeId `"system:button"` (core Button-trigger type), while
-`ShellyBaseHandler.java` posts raw string payloads `ROLLER_OPEN`/`ROLLER_CLOSE`/
-`ROLLER_STOP` to it. A purpose-built type `eventTrigger` already exists in
-`shellyGen1_relay.xml` declaring exactly those option values, but is never
-referenced from Java — dead code sitting right next to the bug.
-
-**Fix:** change the `.add()` call for `CHGR_ROLLER`/`CHANNEL_EVENT_TRIGGER` to use
-typeId `"eventTrigger"` instead of `"system:button"`. Compiles either way (no
-exception), so this needs an actual rule/trigger test on a roller Thing to verify
-the corrected payload options are exposed, not just a build pass.
-
-**Impact:** rules bound to roller open/close/stop events likely never fire
-correctly today since the payload doesn't match what a `system:button` trigger
-channel's UI/rule tooling expects.
-
----
-
 ### BACK-050 · DW2 temp-over/under alarm trigger channel never created · P2 · C1
 
 `created: 2026-07-10`
@@ -345,70 +323,6 @@ trading one timestamp bug for another (this already happened once per
 
 ---
 
-### BACK-066 · BLU H&T Display ZB never gets a numeric illuminance channel · P2 · C2 · work in progress
-
-`created: 2026-07-16` · `updated: 2026-07-16`
-
-**Context:** [Issue #21015](https://github.com/openhab/openhab-addons/issues/21015)
-(related: #20317) — only `sensors#illuminance` (string category) shows up
-for the H&T Display ZB; no `sensors#lux` (numeric) channel.
-
-`ShellyBluApi.java:251-258`:
-```java
-if (e.blu.illuminance != null) {
-    sensorData.lux.isValid = true;
-    sensorData.lux.value = (double) e.blu.illuminance;   // → numeric sensors#lux channel
-}
-if (e.blu.lightLevel != null) {
-    sensorData.lux.isValid = true;
-    sensorData.lux.illumination = ... "dark"/"twilight"/"bright"/"unknown";  // → string sensors#illuminance channel
-}
-```
-Both channels are wired and gated independently on `sdata.lux.isValid`
-(`ShellyComponents.java:595-599`) — the numeric-channel code path itself
-works for other BLU devices.
-
-**2026-07-16 correction — my first pass was too quick to blame the device.**
-BLU/BTHome advertisements are payload-size-constrained: a single event does
-**not** necessarily carry every field the device supports, and Shelly BLU
-devices are known to rotate which optional fields are included across
-successive advertisements/events rather than sending a full snapshot every
-time. So "field absent in the event(s) captured so far" does **not**
-distinguish "device doesn't have this sensor" from "device has it but this
-batch of events didn't happen to include it." Channel creation
-(`ShellyChannelDefinitions`, gated by the same `channelsCreated` mechanism
-as BACK-017) only runs off whatever fields happen to be present in the
-event(s) seen up to that point — if `illuminance` simply never coincided
-with a channel-creation pass, the channel is permanently missing even
-though the hardware may genuinely support it. This is the same family of
-bug as BACK-017, but specific to BLU's fundamentally event-partial (not
-full-poll) update model.
-
-**Two fix directions to weigh once data comes back (not yet decided):**
-1. **Static/capability-based:** create the numeric lux channel whenever
-   `isBLU && isSensor` (or a per-model capability flag, if H&T Display ZB
-   is the only BLU sensor type with a light sensor) regardless of whether
-   any event has shown `illuminance` yet — channel exists from discovery,
-   simply stays `UNDEF` until the first real reading arrives. Simple, but
-   risks a per-model capability list if not all BLU sensors have a light
-   sensor.
-2. **Sticky/latching flag (preferred direction, pending confirmation):**
-   track "have we ever seen `illuminance` from this device" as a
-   persistent flag (like `channelsCreated` itself, or similar to the addon
-   hot-plug case in BACK-017's "Enhancement" note) and create the channel
-   the first time it's seen, on any event — not just the specific event
-   that happens to run channel creation. Self-adapts to whatever the
-   device actually sends, no per-model table needed, but needs a home for
-   the sticky state (per-Thing, survives across polls/events).
-
-**Data needed before implementing either:** multiple TRACE-level captures
-of `NotifyEvent`/`e.blu.*` payloads over time (not just one) from a real
-H&T Display ZB, to see whether `illuminance` ever appears across a longer
-window, and confirm the rotating-field hypothesis generally. Requested from
-the reporter on the issue.
-
----
-
 ### BACK-068 · `oh-blu-scanner.js` silently drops a truncated known-type BTHome buffer with no log/alarm · P3 · C2
 
 `created: 2026-07-21`
@@ -594,18 +508,6 @@ page, not a primary-source quote).
 
 **Placement:** fold into C3 ("Provide Enum options and Number range of Virtual Components") or add a separate C6.
 
-### BACK-073 · Gen1 basic-auth auto-activation fails the request that succeeded · P2 · C1
-
-`created: 2026-10-09` · `researched: 2026-10-09`
-
-**Context:** found while reviewing `ShellyHttpClient` for PR #20386 (`shelly_refapi2rc`); out of that PR's thread-safety scope.
-
-`ShellyHttpClient.httpRequest()` catches a 401 from a Gen1 device, sets `basicAuth = true` and retries with `innerRequest()`.
-When the retry succeeds, the following rethrow condition still holds (`!e.isTimeout() && !apiResult.isHttpServerError() && !apiResult.isNotFound()`), so the original 401 exception is thrown.
-The first request after auto-activation (after restart or password change) therefore fails; the next poll works because `basicAuth` stays set.
-
-**Fix:** return `apiResult.response` directly after the successful basic-auth retry.
-
 ### BACK-074 · `ShellyHttpClient.innerRequest()` swallows the thread interrupt · P3 · C1
 
 `created: 2026-10-09` · `researched: 2026-10-09`
@@ -650,19 +552,12 @@ Any `RuntimeException` therefore suppresses all further runs silently; the Thing
 
 **Next:** get `Ws.GetConfig` (enable, server URL/port, ssl_ca) from the device and compare with what the binding installs during init. Fix the root cause first; "poll an ONLINE battery Thing on wake-up if no push arrived" is only a workaround.
 
-### BACK-079 · Gen2 mDNS announcements are handled twice · P3 · C1
+---
 
-`created: 2026-11-05`
+### BACK-087 · Gen2 `errors` loop overwrites the flags per entry · P2 · C1
 
-**Context:** PR #21960. Gen2 devices announce under `_http._tcp` and `_shelly._tcp`, each with its own participant, so `createResult` runs twice per announcement: two discovery HTTP calls and two `onDeviceWakeup()` calls (the second refresh is dropped by `statusRefreshRunning`).
+`created: 2027-01-01`
 
-**Fix:** handle the announcement in one participant only, or dedupe per service name within a short window.
-
-### BACK-080 · mDNS discovery probes already-added Things on every announcement · P3 · C2
-
-`created: 2026-12-12`
-
-**Context:** PR #22788 field test (scheuerer, Shelly Camera fw 2.3.99-cam14): repeated `EOFException` on `GET /shelly` / `POST /rpc` and `Connection reset by peer` during discovery, camera Thing stays online. `ShellyMDNSDiscoveryParticipant.createResult` → `ShellyBasicDiscoveryService.createResult` runs `getDeviceInfo()` + `getDeviceProfile()` for each announcement, also when a Thing for the service name already exists; the inbox ignores that result anyway. Busy devices with little RAM (camera with RTSP + WebSocket) close the extra connection. EOF is classified by `isConnectionError()` and never retried. Analysis from code; tester's TRACE log pending.
-
-**Fix idea:** when `thingTable` already has a Thing for the service name, skip the HTTP probe and only call `handleAnnouncement()`/`onDeviceWakeup()` (today it runs only when a result was built). Check that core doesn't need the result for known Things. Handle together with BACK-079 (double announcement). Separate PR, not camera scope; wait for user go.
-
+`Shelly2ApiClient` (around line 785) sets `rstatus.overpower`, `status.overload` and `status.overtemperature` once per entry of the `errors` array, each time to the result of the comparison with the current entry.
+With several errors at the same time (e.g. `overpower` and `overtemp`) only the last entry counts. `undervoltage` is not mapped at all (#23176).
+**Fix:** set a flag only to `true` when its error is present (reset before the loop), test with a status that carries two errors.

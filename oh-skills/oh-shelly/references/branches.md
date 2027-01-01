@@ -15,9 +15,9 @@ The maintainers are the bottleneck: group the finished work into four themed PRs
 
 | Order | Bundle | Content | Branch |
 |---|---|---|---|
-| 1 | **B** Device fixes | `shelly_fix_blugwscript` (#23109/#23103), `shelly_pill` (#21874), `shelly_fixlowbat` (#22429), `shelly_fixtimestamp` (#20351), confirmed model IDs only (`S3PL-00110CN`, BACK-002; the rest waits for a real `Shelly.GetDeviceInfo`), README rows BACK-069 | new `shelly_bundle_devices` |
-| 2 | **A** Robustness | `shelly_fix_pollingstop` (077), `shelly_fixshutdown` (074), `shelly_fix_cmdrestore` (082, 084, 085), BACK-083 (timeout: don't restore, request a status refresh; restore only for HTTP 4xx/5xx/401/invalid JSON), BACK-086 (rejected command keeps the Thing ONLINE, own commit and own issue), null guards 052/053/056/076, fwversion 062, Gen1 auth 073, BACK-051 (Java to `Number:Time`/`Number:Dimensionless`, mention the possible breaking change in the PR body), BACK-054 (remove unused channel types only after checking the migration tables) | new `shelly_bundle_robust` |
-| 3 | **D** mDNS | BACK-079 + 080 (#21620) | new `shelly_fix_mdns` |
+| 1 | **B** Device fixes | `shelly_fix_blugwscript` (#23109/#23103), `shelly_pill` (#21874), `shelly_fixlowbat` (#22429), `shelly_fixtimestamp` (#20351), confirmed model IDs only (`S3PL-00110CN`, BACK-002; the rest waits for a real `Shelly.GetDeviceInfo`), README rows BACK-069 | new `shelly_bundle_devices`; BLU candidates: #23127 (KVS keys with a dot, same script as `blugwscript`) and #23016 (BLU readings of batched events applied to the wrong Things) if the fix stays small |
+| 2 | **A** Robustness (issues #23179, #23180, #23176 in part) | `shelly_fix_pollingstop` (077), `shelly_fixshutdown` (074), `shelly_fix_cmdrestore` (082, 084, 085), BACK-083 (timeout: don't restore, request a status refresh; restore only for HTTP 4xx/5xx/401/invalid JSON), BACK-086 (rejected command keeps the Thing ONLINE, own commit and own issue), null guards 052/053/056/076, fwversion 062, Gen1 auth 073, BACK-051 (Java to `Number:Time`/`Number:Dimensionless`, mention the possible breaking change in the PR body), BACK-054 (remove unused channel types only after checking the migration tables) | new `shelly_bundle_robust` |
+| 3 | **D** mDNS | BACK-079 + 080 (#21620, #22336) | new `shelly_fix_mdns` |
 | after #22788 | **C** Camera | pr2 then pr3 (`devices/camera.md`) | `shelly_camera_pr2/pr3` |
 
 Postponed until A and B are merged: BACK-017 (`channelsCreated`), BACK-061 (poll vs. WebSocket access to `profile.status`); both C3 with design work.
@@ -58,6 +58,22 @@ The source branches stay as they are (fork, no PR) until their content is carrie
 | #20953 | LoRa | lsiepel asks to confirm #19006 covers everything or say what's missing |
 
 **Default jar set** when publishing: 5.4.0 + 5.2.6; 5.3.1 and 4.x only on explicit request (`dev-builds.md`).
+
+## Issue consolidation (proposal 2027-01-01, nothing closed or merged yet)
+
+lsiepel's concern in #20528 is the number of parallel PRs, long threads and conflicts, so new issues and PRs are kept to a minimum. Open `[shelly]` issues: 56 before 2027-01-01.
+
+| Proposal | Issues | Reason |
+|---|---|---|
+| Fold into one PR, close the duplicate afterwards | #22336 into #21620 (bundle D) | Same root cause: two participants, probe on every announcement |
+| One topic, one issue | #21272 (native firmware framework) and #23096 (firmware update check and local install) | Both firmware update; continue in #23096 (webcharlyx offered a PR), keep #21272 as the framework reference |
+| Stays separate, tracked in the camera plan | #23082 (zone switches) in #23155 part 4 | Reporter scheuerer stays informed |
+| Follow-ups after the vcomponents PR | #21851, #21852, #23149 under #19007 | Same component family |
+| One "roller fixes" PR after A/B | #23129 (Gen1 quick reversal), #21932 (Plus 2PM end stop) | Roller position handling, no fix prepared yet |
+| One "light fixes" PR after A/B | #22509 (Gen1 dimmer jumps to 100 %), #23068 (time-dependent brightness), #21897 (Plus RGBW PM light profile 404), #22514 (RGBW2 modes) | Light handler; no fix prepared yet, #23068 is a regression of PR #21286 |
+| Switch settings features, later | #19640 (reset auto on/off timers), #22537 (enable/disable inputs), #21798 (RSSI in dB), #20355 (add-on) | New channels, no PR slot now |
+| Investigation only | #23116, #23081 (BLU script and WS90 gaps), #21915 (RPC connection closed), #22130 (IP change, branch `shelly_dyniprestart`) | Waiting for logs or a field test |
+| No action | #21651 (constants instead of quoted texts, big diff, conflict risk), #20953 (LoRa, waiting for lsiepel's answer) | |
 
 ## Fork branches without a PR (code kept on purpose)
 
