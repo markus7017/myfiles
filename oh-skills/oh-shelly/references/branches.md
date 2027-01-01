@@ -58,7 +58,7 @@ All other branches are still on the 5.3 line and identical to the fork; rebase b
 | `shelly_dyniprestart` | #22130 | Reconnect a Thing when its device reports a new IP, 4 commits | Field test of the offline symptom still open |
 | `shelly_fix_pollingstop` | BACK-077 | Keep retrying when a status update fails unexpectedly | Review, open PR |
 | `shelly_fixshutdown` | BACK-074 | Keep the thread interrupt, don't retry Gen1 after interrupt | Reviewed, open PR |
-| `shelly_fix_cmdrestore` | BACK-082 | Restore the Item state after a failed command (forced publish past the channel cache), with test | No jars yet; open PR when allowed |
+| `shelly_fix_cmdrestore` | BACK-082 | Restore the Item state after a failed command (forced publish past the channel cache), with test | Also cherry-picked onto `shelly_camera_pr3` and in the `camerapr3` jars (2026-12-31); drop it there once merged separately |
 | `shelly_fixtimestamp` | #20351 | Motion timestamp UTC, Gen1 meter local epoch DST-safe; alaub81 confirmed BLU Motion (2026-10-10) | Rebase, open PR; supersedes fork branch `shelly_fixtz` |
 | `shelly_thermostat_schedule` | — | Wall Display thermostat schedule and profile, 3 commits | Continue or open PR |
 | `shelly_procover2pm` | #15403 | Pro Dual Cover PM; seimenb posted `Shelly.GetStatus` (2026-11-11) | Check the posted data, confirm UID/mDNS |
