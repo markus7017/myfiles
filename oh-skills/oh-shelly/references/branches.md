@@ -21,7 +21,8 @@ The maintainers are the bottleneck: group the finished work into four themed PRs
 | after #22788 | **C** Camera | pr2 then pr3 (`devices/camera.md`) | `shelly_camera_pr2/pr3` |
 
 Postponed until A and B are merged: BACK-017 (`channelsCreated`), BACK-061 (poll vs. WebSocket access to `profile.status`); both C3 with design work.
-Still to check before adding: BACK-049/050 (roller and DW2 event triggers) change what rules see; verify against the channel definitions first, then add to A as a separate commit or drop.
+BACK-049 is dropped (won't fix); BACK-050 (DW2 trigger channel) follows after A and B, only if a DW2 user needs it.
+Before asking users for data in an issue, re-check the backlog item on `origin/main` and the issue thread (BACK-066 was obsolete, #21015 closed).
 The source branches stay as they are (fork, no PR) until their content is carried into the bundle branch; `shelly_fix_cmdrestore` also stays in the `camerapr3` jars until A is merged.
 
 ## Open PRs

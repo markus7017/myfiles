@@ -52,8 +52,8 @@ Quick-scan overview. For full research notes, API sources, and implementation de
 | BACK-044 | Switch operational counters (fw 2.0) | P2 | C2 | `switchCount` + `totalOnTime` channels; fw 2.0 only |
 | BACK-045 | LNM UDP multicast push transport (fw 2.0) | P2 | C3 | Hold: wire protocol still Preview (fw 2.0 itself is stable since 2026-07-13); plan: `.claude/plans/lnm-build-plan.md` |
 | BACK-047 | Consolidate meter/emeter channel-update code | P3 | C3 | Cross-cutting refactor |
-| BACK-049 | Roller `#event` trigger wired to `system:button` not `eventTrigger` | P2 | C1 | Rules on roller open/close/stop likely never fire correctly |
-| BACK-050 | DW2 temp-over/under alarm trigger channel never created | P2 | C1 | Shares constant with BACK-049; sensor group needs the channel added |
+| BACK-049 | Roller `#event` trigger typed `system:button` | P4 | C1 | Decided 2027-01-01: won't fix. Triggers fire, only the UI options are wrong; a type change needs a builder change and may affect existing Things |
+| BACK-050 | DW2 temp-over/under trigger channel never created | P3 | C1 | Decided 2027-01-01: after bundles A/B, and only if a DW2 user needs it (re-check the issue state first); new `sensor#event` trigger channel + README + test |
 | BACK-051 | itemType mismatches: `uptime`/`sensorSleepTime`/`sensorPPM` | P3 | C1 | Java uses plain `Number`, XML wants `Number:Time`/`Number:Dimensionless` |
 | BACK-052 | Unguarded `ds.ison = value.output` in dimmer/RGBW WS parsers | P2 | C1 | Missing null guard vs relay/breaker siblings |
 | BACK-053 | CoIoT `case "6103"` missing `break;`, falls into `case "6106"` | P2 | C1 | `Shelly1CoIoTVersion2.java` |
