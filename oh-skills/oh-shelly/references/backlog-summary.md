@@ -12,24 +12,37 @@ The backlog is an **index**: one row per topic, the text lives in the linked iss
 
 | ID | Issue | Topic | Area | Bundle / status |
 |---|---|---|---|---|
-| BACK-002 | #23162 | Model IDs and registrations: Plug CN Gen3 (confirmed), Plug M US, Plug C/C PM Gen4, Alarm Bridge, Plug IT/UK, AZ H&T, 3EM/EM/EM63/i4 Gen4, Pro 1/1PM/1PM 40A/2/2PM Gen4 (2, 3, 4, 10, 18-20, 23, 26-28, 30, 34-38) | `ShellyDevices`, thing types | B: confirmed IDs only; rest waits for `Shelly.GetDeviceInfo` |
-| BACK-008 | #20155 | EM Data records / `GetRecords` (stored time series) | EMData, Gen2 notify | later |
+| BACK-002 | #23162 (parked, closed 2027-01-01) | Model IDs and registrations: Plug CN Gen3 (confirmed), Plug M US, Plug C/C PM Gen4, Alarm Bridge, Plug IT/UK, AZ H&T, 3EM/EM/EM63/i4 Gen4, Pro 1/1PM/1PM 40A/2/2PM Gen4 (2, 3, 4, 10, 18-20, 23, 26-28, 30, 34-38) | `ShellyDevices`, thing types | B: confirmed IDs only; rest waits for `Shelly.GetDeviceInfo` |
+| BACK-008 | #20155 (parked, closed 2027-01-01) | EM Data records / `GetRecords` (stored time series) | EMData, Gen2 notify | later |
 | BACK-013 | #17756 | BLU TRV via BLU Gateway | BLU, gateway script | later; build plan in the private notes |
 | BACK-015 | #19007 | Virtual components | branch `shelly_vcomponents` | own PR after B; research in `backlog.md` |
 | BACK-016 | #21207 (closed 2027-01-01) | Powered by Shelly (deps #21206) | new handler | Declined by the user: very specific, nobody reacted; reopen if someone asks |
 | BACK-021 | #15403 | Pro Dual Cover PM | branch `shelly_procover2pm` | later |
 | BACK-025 | #21874 | The Pill | branch `shelly_pill` | B |
-| BACK-040 | #23176 | Undervoltage and EM limit conditions as alarms | Gen2 status, `device#alarm` | after A/B |
+| BACK-040 | #23176 (parked, closed 2027-01-01) | Undervoltage and EM limit conditions as alarms | Gen2 status, `device#alarm` | after A/B |
 | BACK-042 | #23177 (closed 2027-01-01) | Dimmer gamma correction and warmup (42, 43) | `Light.SetConfig` | Declined by the user: very specific, nobody reacted; reopen if someone asks |
-| BACK-044 | #23178 | Switch lifecycle counters | `Switch.GetStatus.counts` | after A/B |
-| BACK-045 | #21204 | Local Network Messaging (LNM) push transport | new receiver | hold: wire protocol still preview; plan in the private notes |
+| BACK-044 | #23178 (parked, closed 2027-01-01) | Switch lifecycle counters | `Switch.GetStatus.counts` | after A/B |
+| BACK-045 | #21204 (parked, closed 2027-01-01) | Local Network Messaging (LNM) push transport | new receiver | hold: wire protocol still preview; plan in the private notes |
 | BACK-065 | #20351 | `ShellyUtils.getTimestamp()` time zone | `ShellyUtils` | B (`shelly_fixtimestamp`); research in `backlog-channel-audit.md` |
 | BACK-071 | #21851 | Virtual Number: map `meta.ui.unit` | vcomponents | after the vcomponents PR; research in `backlog-channel-audit.md` |
 | BACK-072 | #21865, #23155 | Camera | `ShellyCameraHandler` | C; plan in `devices/camera.md` |
-| BACK-073 | #23179 | Gen1 basic auth activation fails the triggering request | `ShellyHttpClient` | A |
+| BACK-073 | #23179 (parked, closed 2027-01-01) | Gen1 basic auth activation fails the triggering request | `ShellyHttpClient` | A |
 | BACK-079 | #22336 (closed, duplicate of #21620) | Gen2 mDNS announcements handled twice | discovery | D |
 | BACK-080 | #21620 | mDNS probes already configured devices on every announcement | discovery | D |
-| BACK-082 | #23180 | Failed commands: restore Item (82), timeout refresh (83), `IllegalArgumentException` (84), dimmer REFRESH (85), rejected command keeps the Thing online (86) | `ShellyBaseHandler.handleCommand()` | A; 82 on `shelly_fix_cmdrestore` |
+| BACK-082 | #23180 (parked, closed 2027-01-01) | Failed commands: restore Item (82), timeout refresh (83), `IllegalArgumentException` (84), dimmer REFRESH (85), rejected command keeps the Thing online (86) | `ShellyBaseHandler.handleCommand()` | A; 82 on `shelly_fix_cmdrestore` |
+
+## Parked issues (closed 2027-01-01, text in `backlog-parked-issues.md`)
+
+Reopen or recreate when the PR is planned. Bundles as in `branches.md §PR bundles`.
+
+| Issue | Topic | Bundle |
+|---|---|---|
+| #23163 | Shelly Nolus series | new device, later |
+| #23158 | Wall Display: trigger channel for motion events | later |
+| #23149 | Button events for Flood Gen4 and Virtual Components (trigger channel) | later |
+| #23129 | Gen1 roller position wrong after a quick reversal | A |
+| #23127 | BLU scanner log level: KVS keys with a dot | B |
+| #21852 | Tutorial: Virtual Components with openHAB | documentation, later |
 
 ## No issue yet
 
