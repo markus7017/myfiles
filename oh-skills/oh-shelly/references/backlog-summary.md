@@ -80,6 +80,12 @@ Quick-scan overview. For full research notes, API sources, and implementation de
 | BACK-081 | Hardening follow-ups | P2 | C2 | Details only in the private project notes (`.claude/security-review.md`, `SEC-xx`), never here |
 | BACK-082 | Failed command doesn't restore the Item state | P3 | C1 | Fixed on `shelly_fix_cmdrestore` (no PR yet): `ShellyBaseHandler.handleCommand()` restores `oldValue` without force, the channel cache suppresses the unchanged value; use `updateChannel(id, value, true)`; affects all devices, found in the camera part 3 review |
 
+## Relevance check 2027-01-01 (against `origin/main` 420b75a2e1)
+
+- **Still open, confirmed in code:** BACK-002/003/004/010/018/019/020/023/026/027/028/030/034-038 (mDNS names and model IDs not registered; #23162), 013 (no BLU TRV), 021, 025 (Pill not on main), 039 (`THING_TYPE_CAP_NUM_METERS` still used), 040 (no EM over/under alarms), 042/043 (no warmup/gamma), 044 (no `switchCount`/`totalOnTime`), 045 (CoIoT multicast only, no LNM), 051 (Java `Number`, XML `Number:Time`/`Number:Dimensionless`), 052 (`Shelly2ApiClient.java:1415`), 053 (missing `break` at `case "6103"`), 073 (Gen1 auth 401 after a successful retry), 076 (`ShellyBluApi` `inputs.get(bttnIdx)` unchecked), 077 (`refreshStatusSerialized()` catches only `ShellyApiException`), 079/080 (two mDNS participants, probe on every announcement), 082-086.
+- **Obsolete or changed:** BACK-066 (obsolete, #21015 closed, no lux in the raw packets), BACK-049 (won't fix), BACK-062 (#20948 closed by #21228, re-check the `-g<hash>` case first).
+- **Not re-verified in depth:** BACK-008, 014, 015 (branch `shelly_vcomponents`), 016, 017, 047, 054, 056, 059 (needs a core check), 060 (no open issue found, EM Gen3 `S3EM-002CXCEU` is registered as `shellyemg3`), 061, 068, 069 (BLU H&T README table has no `firmware` row), 071, 072, 078 (PR #21960 merged, no open issue found), 081.
+
 ---
 
 Merged/done items are removed from both backlog files (last clean-up 2026-12-29); their history is in the myfiles git log.
