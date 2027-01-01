@@ -203,7 +203,7 @@ Current plan (posted in issue #21865, 7707761858): PR 1 basic+storage (#22788) �
 - Additions (2026-12-31): image setting channels (`imageBrightness` … `antiFlicker`, `ShellyComponentCameraVideo`) and `onvifEnabled` (ON also enables RTSP). This replaces the 2026-12-15 trade-off above for `video.*` and `onvif.enable`.
 - Live view URL: token is renewed in `initialize()` and `dispose()`, the servlet skips stopping Things, `getLogValue()` masks both URL channels in the binding's debug log. `events.log` and persistence still contain it (README says so).
 - `mergeFullStatus()` for a polled status (a missing `vision` clears the state), `mergeStatus()` for `NotifyStatus` deltas.
-- Open: the WebRTC session isn't released by the binding when the browser closes (`session_id` unused, three streams in total); testers were asked to reopen the live view several times.
+- Live view session end: `oh-video` closes its peer connection directly with the camera and never calls the servlet, so the binding can't notice a closed browser. The Shelly docs describe `Streamer.StopStream {session_id}` but no session timeout, auto-release or stream limit ("three streams in total", as written in #23155, has no documented source). Decision 2026-12-31: no code change, the reopen test in #23155 shows whether the camera frees sessions; `Camera.GetStatus.streams` gives the active count.
 - API doc 2026-12: `Storage.UploadSound` exists (opus files under `sounds/`, played with `Camera.PlaySound file`) → PR 5 AudioSink is no longer blocked by a missing upload RPC (needs transcoding to Opus).
 
 ## Commit layout for cherry-picking (user request 2026-12-15)
