@@ -217,6 +217,52 @@ Bridge xsense:account:myaccount "My X-Sense Account" [ email="user@example.com",
 }
 ```
 
+Items for the example:
+
+```java
+Switch Kitchen_Smoke "Kitchen Smoke Alarm" { channel="xsense:smoke:myaccount:h1a2b3:sbs50:kitchen:alarm#smoke" }
+Number:Dimensionless Kitchen_Battery "Kitchen Battery" { channel="xsense:smoke:myaccount:h1a2b3:sbs50:kitchen:device#battery" }
+Number:Temperature Living_Temperature "Living Room Temperature" { channel="xsense:thermohygro:myaccount:h1a2b3:sbs50:living:sensor#temperature" }
+String Station_SafeMode "Security Mode" { channel="xsense:station:myaccount:h1a2b3:sbs50:security#safeMode" }
+Switch Home_MuteAll "Mute All Alarms" { channel="xsense:home:myaccount:h1a2b3:control#muteAll" }
+```
+
+Example rules:
+
+```java
+rule "Smoke alarm"
+when
+    Item Kitchen_Smoke changed to ON
+then
+    logWarn("xsense", "Smoke alarm in the kitchen")
+    sendBroadcastNotification("Smoke alarm in the kitchen!")
+end
+
+rule "Detector state unknown"
+when
+    Item Kitchen_Smoke changed to UNDEF for 30 minutes
+then
+    sendBroadcastNotification("The kitchen smoke detector has not reported for 30 minutes")
+end
+
+rule "Arm when the last person leaves"
+when
+    Item Presence changed to OFF
+then
+    Station_SafeMode.sendCommand("Away")
+end
+
+rule "Disarm and mute when someone arrives"
+when
+    Item Presence changed to ON
+then
+    Station_SafeMode.sendCommand("Disarmed")
+    Home_MuteAll.sendCommand(ON)
+end
+```
+
+`Presence` is an item of your own setup, for example a group of presence sensors.
+
 ## Channels
 
 All things except the `account` bridge provide the following channel:
