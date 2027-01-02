@@ -76,4 +76,6 @@ All paths below are relative to `references/`.
 - **Ask when unclear:** thing model, channel semantics, identifiers, breaking changes → ask with concrete options and a recommendation, never assume.
 - **Spotless + full build** before every push; check the build's return code, not grep output.
 - **No banner comments, no PR/issue numbers in code.**
+- **No hard-coded strings in production code (user rule 2027-01-02):** use declared constants (reuse existing ones first, add new `static final` constants only where none fits). Excluded: log and exception messages, Javadoc, README, test data. Check this in every new change, before the self-review.
+- **Do only what was asked:** don't reopen, close, label or change the status of issues and PRs, and don't start implementations, without the user's explicit go (user, 2027-01-02).
 - **Binding skills** hold only binding-specific content and never depend on each other (`skill-optimizer.md §Standard Layout`).
