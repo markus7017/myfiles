@@ -93,7 +93,6 @@ lsiepel's concern in #20528 is the number of parallel PRs, long threads and conf
 | `shelly_fixshutdown` | BACK-074 | Keep the thread interrupt, don't retry Gen1 after interrupt | Reviewed, open PR |
 | `shelly_fix_cmdrestore` | BACK-082 | Restore the Item state after a failed command (forced publish past the channel cache), also for HTTP 4xx/5xx/401/invalid JSON and the dimmer brightness (`brightness$Value`), with tests; head ee400009c8 (2027-01-01) | Also cherry-picked onto `shelly_camera_pr3` and in the `camerapr3` jars (2026-12-31); drop it there once merged separately |
 | `shelly_fixtimestamp` | #20351 | Motion timestamp UTC, Gen1 meter local epoch DST-safe; alaub81 confirmed BLU Motion (2026-10-10) | Rebase, open PR; supersedes fork branch `shelly_fixtz` |
-| `shelly_thermostat_schedule` | — | Wall Display thermostat schedule and profile, 3 commits | Continue or open PR |
 | `shelly_procover2pm` | #15403 | Pro Dual Cover PM; seimenb posted `Shelly.GetStatus` (2026-11-11) | Check the posted data, confirm UID/mDNS |
 | `shelly_extaddon` | #20355 | Sensor/Plus Addon channels for Dimmers | Rebase, open PR |
 | `shelly_fixfw20` | — | Carve-out source; only unique commit: dedicated thread pool | Pick the thread pool commit or drop |
