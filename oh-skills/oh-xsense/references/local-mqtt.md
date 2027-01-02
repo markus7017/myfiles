@@ -25,7 +25,7 @@ Checked 2026-12-30 from source and READMEs; nothing tested on our own hardware.
 - `homeassistant/<component>/<node>/<node>_<entity>/config` and `.../state`
 - `homeassistant/siren/SBS50<sn>/SBS50<sn>_fire_drill/config` (station)
 - `xsense/sbs50/SBS50<sn>/availability` = `online`/`offline`
-- The station subscribes to `homeassistant/status`; a retained `online` makes it republish.
+- The station subscribes to `homeassistant/status`. The binding's birth message `online` is published not retained (Home Assistant convention; a retained message would be delivered to every new subscriber and trigger re-publishing in other integrations); the reaction of the SBS50 is unverified (option `requestLocalReports`, default off).
 - It subscribes to command topics about 40 s after connecting.
 - Status repeats every 15 min; Homey marks a device stale after 35 min.
 
@@ -49,6 +49,7 @@ Water leak detectors are not published (Homey, Homebridge).
 - Retained state may raise an alarm but never clear one.
 - Alarm clear counts only while the detector reports online.
 - A cloud alarm wins over a local clear.
+- Binding freshness rule: a report repeating a retained one counts as live only if it changed, arrives >= 60 s later, or arrives >= 3 s (grace period) after the PUBACK of the report request; Paho delivers messages and completed tokens on separate queues, so the PUBACK can overtake queued retained messages. A station going `offline` drops its topics from the request.
 - Behaviour without internet is not established by the HA client; Homebridge claims it works offline.
 
 ## Provisioning the broker through the cloud
